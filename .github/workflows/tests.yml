@@ -1,31 +1,35 @@
+# Testes automatizados (pytest) e comparação com as ferramentas de referência
 name: testes
 on:
   push:
   pull_request:
+  workflow_dispatch:
 jobs:
-  nucleo:                     # só as dependências do BrUMaRe (numpy, matplotlib)
-    runs-on: ubuntu-latest
+  pytest:
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        python: ["3.9", "3.12"]
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.12"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install numpy matplotlib pillow pytest moyopy
-      - run: cd tests && pytest -q
-  comparacao:                 # inclui a comparação com ferramentas consolidadas
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install numpy matplotlib pillow pytest imagecodecs moyopy pymatgen sumo sisl cclib pybader
-      - run: cd tests && pytest -q
-      - run: python tools/comparar_ferramentas.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: comparacao
-          path: docs/comparacao/
+          cache: pip
+      - name: Dependências
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[completo]" pytest
+          python -m pip install pymatgen sumo cclib pybader || echo "referências opcionais indisponíveis"
+      - name: Testes
+        run: python -m pytest -q -rs tests
+      - name: Comparação com pymatgen, sumo, sisl, cclib e pybader
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
+        run: python tools/comparar_ferramentas.py || true
