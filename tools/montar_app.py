@@ -33,6 +33,7 @@ def offline(html):
     html = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', "", html)
     html = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', FONTES, html)
     html = html.replace("<html lang=\"pt-BR\"", "<html lang=\"pt-BR\" data-app=\"desktop\"", 1)
+    html = html.replace("https://wwws.cnpq.br/cvlattesweb/pkg_util_img.show_foto?v_cod=K4494050P3", "", 1)   # sem internet: aba Sobre usa as iniciais
     return html, n0
 
 

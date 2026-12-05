@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 2.0.2  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 2.0.3  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,32 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "2.0.2"
+VERSAO = "2.0.3"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "2.0.3",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Correção: o programa para computador não abria a janela no Windows (travava no WebView2 via pythonnet, sem erro)",
+   "Janela nova: o Edge (Windows) ou o Chrome/Chromium (Linux) em modo aplicativo, sem barra de endereço; pywebview fica de reserva e o navegador padrão por último",
+   "Tudo local: páginas, bibliotecas e análise em Python servidas em 127.0.0.1, com chave de acesso; nenhum pedido à internet, nem a foto da aba Sobre",
+   "Versão de computador com cara de programa: selo \"programa local · sem internet\", menu só com BrUMaRe e Tutorial; links da internet abrem no navegador do sistema",
+   "Análise local: resultados ao lado dos arquivos (nunca na pasta do programa); janelas de abrir e salvar do próprio sistema",
+   "Windows portátil: na primeira vez oferece criar atalhos (ou BrUMaRe.exe --atalhos); o .zip portátil é o download recomendado",
+   "--teste-janela e --motor auto|app|webview; o GitHub testa a janela de verdade antes de publicar. Registro mais completo em brumare.log"
+  ]
+ },
+ {
+  "versao": "2.0.2",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Correção: no console do Windows (cp1252), o autoteste e o programa para computador paravam ao escrever planos como (1̄10)",
+   "Publicação em um passo: Actions → \"Publicar versão\" pergunta a versão e publica PyPI, .exe e Release juntos",
+   "Release no GitHub com instalador, versão portátil (.zip), .whl e .tar.gz, e as notas do CHANGELOG",
+   "PyPI: versão já publicada é pulada em vez de dar erro 400"
+  ]
+ },
  {
   "versao": "2.0.1",
   "data": "dezembro de 2026",
@@ -52,7 +75,6 @@ HISTORICO = [
    "Análise: coluna de rótulos sem quebra letra a letra; malha do SCF indicada como malha, não como caminho k",
    "Visual do site: cores, fontes locais, cabeçalho, topo com bandas animadas; logos anteriores animadas (polvo e M) e descrição em forma de terminal",
    "Correção: figuras de Δρ com muitos planos estouravam a pilha do JavaScript",
-   "Correção: no console do Windows (cp1252), o autoteste e o programa para computador paravam ao escrever planos como (1̄10)",
    "Web, programa para computador, .exe e linha de comando na mesma versão",
    "Histórico de todas as versões: brumare --log (ou --log 1.3) e aba Sobre"
   ]
