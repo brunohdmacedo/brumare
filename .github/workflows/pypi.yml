@@ -1,23 +1,217 @@
-# Publica no PyPI a cada tag v* (Trusted Publishing: configure o projeto "brumare" no PyPI para este repositório)
-name: pypi
+# Publicar versão: pergunta o número da versão e publica TUDO de uma vez —
+#   1) põe a versão nos arquivos (se ainda não estiver) e cria a tag vX.Y.Z;
+#   2) Python: pacote no PyPI (Trusted Publishing; versão que já existe no PyPI é pulada, sem erro);
+#   3) Windows: BrUMaRe.exe + brumare-cli.exe, testados no próprio Windows, instalador e versão portátil;
+#   4) Release no GitHub com as notas do CHANGELOG.md, o instalador, o .zip portátil, o .whl e o .tar.gz.
+# Como usar: Actions → "Publicar versão" → Run workflow → digite a versão (ex.: 2.0.2).
+# Também roda sozinho quando alguém envia uma tag v* (git push origin v2.0.2).
+# O arquivo continua chamado pypi.yml porque o Trusted Publishing do PyPI está ligado a este nome.
+name: Publicar versão
+
 on:
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: "Versão a publicar (ex.: 2.0.2). Precisa ter uma seção '## 2.0.2' no CHANGELOG.md."
+        required: true
+        type: string
+      pypi:
+        description: "Publicar o pacote Python no PyPI"
+        type: boolean
+        default: true
+      windows:
+        description: "Compilar e publicar o programa para Windows (.exe)"
+        type: boolean
+        default: true
+      rascunho:
+        description: "Criar o Release como rascunho (para revisar antes de aparecer)"
+        type: boolean
+        default: false
   push:
     tags: ["v*"]
-  workflow_dispatch:
+
+concurrency:
+  group: publicar-${{ github.event.inputs.versao || github.ref_name }}
+  cancel-in-progress: false
+
 jobs:
-  publicar:
+  preparar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      versao: ${{ steps.v.outputs.versao }}
+      tag: ${{ steps.v.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Conferir a versão
+        id: v
+        env:
+          ENTRADA: ${{ github.event.inputs.versao }}
+        run: |
+          V="${ENTRADA:-$GITHUB_REF_NAME}"; V="${V#v}"; V="$(echo "$V" | tr -d '[:space:]')"
+          if ! echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+((a|b|rc)[0-9]+)?$'; then
+            echo "::error::Versão inválida: '$V'. Use números como 2.0.2 (ou 2.1.0rc1)."; exit 1
+          fi
+          grep -q "^## $V" CHANGELOG.md || echo "::warning::O CHANGELOG.md não tem a seção '## $V': o Release vai sair sem notas."
+          echo "versao=$V" >> "$GITHUB_OUTPUT"; echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          echo "### Publicando o BrUMaRe $V" >> "$GITHUB_STEP_SUMMARY"
+      - name: Pôr a versão nos arquivos e criar a tag
+        env:
+          V: ${{ steps.v.outputs.versao }}
+        run: |
+          ATUAL=$(python -c "import re;print(re.search(r'^VERSAO = \"([^\"]+)\"', open('brumare.py', encoding='utf-8').read(), re.M).group(1))")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            if [ "$ATUAL" != "$V" ]; then echo "::error::A tag v$V aponta para um código na versão $ATUAL. Rode 'python tools/versao.py $V', faça commit e crie a tag de novo, ou use Run workflow."; exit 1; fi
+            exit 0
+          fi
+          if [ "$ATUAL" != "$V" ]; then
+            python tools/versao.py "$V"
+            git add -A && git commit -m "Versão $V" && git push origin "HEAD:${{ github.event.repository.default_branch }}"
+          fi
+          git tag -f "v$V"
+          git push -f origin "v$V"      # se a tag já existia, passa a apontar para este código
+
+  pypi:
+    needs: preparar
+    if: github.event_name == 'push' || github.event.inputs.pypi == 'true'
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
       id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.preparar.outputs.tag }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Pacote
         run: |
-          python -m pip install --upgrade pip build
+          python -m pip install --upgrade pip build twine
           python tools/montar_app.py
           python -m build
-      - uses: pypa/gh-action-pypi-publish@release/v1
+          python -m twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrUMaRe-Python
+          path: dist/*
+      - name: Publicar no PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          skip-existing: true      # a mesma versão não pode ser enviada duas vezes ao PyPI: pula em vez de dar 400
+
+  windows:
+    needs: preparar
+    if: github.event_name == 'push' || github.event.inputs.windows == 'true'
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.preparar.outputs.tag }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy matplotlib pillow scipy scikit-image moyopy imagecodecs "pywebview>=5" pythonnet pyinstaller
+      - name: Interface offline
+        run: python tools/montar_app.py
+      - name: Autoteste em Python (antes de compilar)
+        run: python brumare_gui.py --autoteste
+      - name: Compilar (PyInstaller --onedir)
+        shell: pwsh
+        run: |
+          $comum = @("--noconfirm", "--clean", "--onedir", "--icon", "assets\brumare.ico",
+                     "--collect-submodules", "skimage.measure", "--collect-data", "skimage", "--collect-data", "lazy_loader",
+                     "--collect-all", "moyopy", "--collect-all", "imagecodecs",
+                     "--exclude-module", "pandas", "--exclude-module", "IPython", "--exclude-module", "PyQt5", "--exclude-module", "PyQt6",
+                     "--exclude-module", "PySide2", "--exclude-module", "PySide6", "--exclude-module", "notebook", "--exclude-module", "sympy")
+          python -m PyInstaller @comum --windowed --name BrUMaRe --add-data "brumare_app\web;brumare_app\web" --add-data "assets;assets" `
+            --collect-all webview --collect-all clr_loader --hidden-import clr brumare_gui.py
+          python -m PyInstaller @comum --console --name brumare-cli brumare.py
+      - name: Autoteste do .exe compilado
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\BrUMaRe\BrUMaRe.exe" -ArgumentList "--autoteste" -Wait -PassThru -NoNewWindow
+          Get-Content "$env:LOCALAPPDATA\BrUMaRe\brumare.log" -Tail 40 -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { throw "autoteste do BrUMaRe.exe falhou ($($p.ExitCode))" }
+      - name: Análise real com o .exe da linha de comando
+        shell: pwsh
+        run: |
+          Copy-Item tests\data\castep_MgH2_Fe\* $env:RUNNER_TEMP
+          python tools\densidade_teste.py tests\data\bader_MgH2_Fe\CHGCAR tests\data\castep_MgH2_Fe\mgh2_Fe Fe $env:RUNNER_TEMP
+          Push-Location $env:RUNNER_TEMP
+          & "$env:GITHUB_WORKSPACE\dist\brumare-cli\brumare-cli.exe" mgh2_Fe --no-split --density CHGCAR_def --puro CHGCAR_puro --diff-formatos png --diff-dpi 150 --outdir saida
+          if ($LASTEXITCODE -ne 0) { throw "brumare-cli.exe falhou" }
+          & "$env:GITHUB_WORKSPACE\dist\brumare-cli\brumare-cli.exe" --log "${{ needs.preparar.outputs.versao }}"
+          if ($LASTEXITCODE -ne 0) { throw "brumare-cli.exe --log falhou" }
+          foreach ($f in "mgh2_Fe_resumo.txt", "mgh2_Fe_diferenca_figura_artigo.png", "mgh2_Fe_diferenca_plano_110.png") { if (-not (Test-Path "saida\$f")) { throw "faltou $f" } }
+          Pop-Location
+      - name: Instalador (Inno Setup) e versão portátil
+        shell: pwsh
+        run: |
+          $v = "${{ needs.preparar.outputs.versao }}"
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" packaging\windows\brumare.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup falhou" }
+          Copy-Item -Recurse dist\brumare-cli\* dist\BrUMaRe\ -Force
+          Compress-Archive -Path dist\BrUMaRe -DestinationPath "dist\BrUMaRe-$v-Windows-portatil.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrUMaRe-Windows
+          path: |
+            dist/BrUMaRe-Setup-*.exe
+            dist/BrUMaRe-*-Windows-portatil.zip
+
+  release:
+    needs: [preparar, pypi, windows]
+    if: always() && needs.preparar.result == 'success' && needs.pypi.result != 'failure' && needs.windows.result != 'failure' && needs.pypi.result != 'cancelled' && needs.windows.result != 'cancelled'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.preparar.outputs.tag }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: pacotes
+      - name: Notas do Release (CHANGELOG.md)
+        env:
+          V: ${{ needs.preparar.outputs.versao }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          v = os.environ["V"]; txt = open("CHANGELOG.md", encoding="utf-8").read()
+          m = re.search(rf"^## {re.escape(v)}\b.*?$(.*?)(?=^## |\Z)", txt, re.S | re.M)
+          corpo = m.group(1).strip() if m else "Notas desta versão no CHANGELOG.md."
+          corpo += ("\n\n---\n**Windows:** baixe `BrUMaRe-Setup-" + v + ".exe` (instalador) ou `BrUMaRe-" + v + "-Windows-portatil.zip` (sem instalar).\n"
+                    "**Python:** `pip install \"brumare[completo]==" + v + "\"`, depois `brumare` (linha de comando) ou `brumare-gui` (janela).\n"
+                    "**Web:** https://brunohdmacedo.tech/brumare/")
+          open("notas.md", "w", encoding="utf-8").write(corpo)
+          PY
+          ls -R pacotes
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.preparar.outputs.tag }}
+          name: BrUMaRe ${{ needs.preparar.outputs.versao }}
+          body_path: notas.md
+          draft: ${{ github.event.inputs.rascunho == 'true' }}
+          make_latest: true
+          overwrite_files: true
+          fail_on_unmatched_files: false
+          files: |
+            pacotes/BrUMaRe-Windows/*
+            pacotes/BrUMaRe-Python/*

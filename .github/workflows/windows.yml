@@ -1,9 +1,10 @@
-# Programa para Windows: compila (PyInstaller, pasta), testa no próprio Windows e gera o instalador (Inno Setup)
-name: windows
+# Teste de compilação para Windows (sem publicar). Para lançar uma versão use "Publicar versão" (pypi.yml),
+# que pergunta o número da versão e cria o Release com o .exe e o pacote Python.
+name: windows (teste)
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
+  pull_request:
+    paths: ["brumare_gui.py", "brumare.py", "packaging/**", ".github/workflows/windows.yml"]
 jobs:
   build:
     runs-on: windows-latest
@@ -64,8 +65,3 @@ jobs:
           path: |
             dist/BrUMaRe-Setup-*.exe
             dist/BrUMaRe/
-      - name: Publicar no release da tag
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: dist/BrUMaRe-Setup-*.exe
