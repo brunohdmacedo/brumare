@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 1.3.0  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 2.0.1  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,7 +36,101 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "1.3.0"
+VERSAO = "2.0.1"
+# <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
+HISTORICO = [
+ {
+  "versao": "2.0.1",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Caixa \"Nível de Fermi em 0 eV\" nas abas de bandas e DOS; desmarcada, sem ajuste (--ef-zero na linha de comando)",
+   "Todos os gaps no topo das abas de bandas e DOS: efetivo (E_N+1 − E_N), total, direto mínimo, matriz hospedeira (E_CBM − E_VBM), puro e corrigido",
+   "Gap da matriz hospedeira pelas projeções (bandas com > 20 % no dopante = níveis de defeito), com a lista dos níveis no gap",
+   "Nova aba \"Δρ em 2D e 3D\": planos marcados ou digitados, ex. (110) e (-110), uma figura grande por plano",
+   "Abas em quatro grupos: eletrônica | estrutura e densidade | defeito e comparação | Análise, Teoria e Sobre (separadas, no fim)",
+   "Gráfico de deslocamentos ao lado das opções da aba Defeito; opções 3D da Comparação numa coluna própria",
+   "Análise: coluna de rótulos sem quebra letra a letra; malha do SCF indicada como malha, não como caminho k",
+   "Visual do site: cores, fontes locais, cabeçalho, topo com bandas animadas; logos anteriores animadas (polvo e M) e descrição em forma de terminal",
+   "Correção: figuras de Δρ com muitos planos estouravam a pilha do JavaScript",
+   "Web, programa para computador, .exe e linha de comando na mesma versão",
+   "Histórico de todas as versões: brumare --log (ou --log 1.3) e aba Sobre"
+  ]
+ },
+ {
+  "versao": "1.52.00",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Malha do SCF não vira \"estrutura de bandas\": um .bands com os k-pontos da malha Monkhorst-Pack (não um caminho) é detectado (Python: eh_malha",
+   "Gap total com spin: passa a ser min(CBM) − max(VBM) nas energias absolutas dos dois spins",
+   "Polarização em E_F: \"não definida\" quando E_F está no gap dos dois spins (N(E_F) viria só do alargamento σ)",
+   "Massas efetivas: valores acima de 5 mₑ são marcados como banda plana (nível localizado do defeito ou banda dobrada da supercélula), não massa de portador livre",
+   "Δρ com rigor: a diferença de densidade só é calculada com a mesma célula (|ΔL|/L ≤ 10⁻³)",
+   "Separação dos cálculos pelo conteúdo: uma densidade cujo número de elétrons não bate com o .bands do mesmo nome vira um cálculo separado, com aviso (ex.: a densidade de…",
+   "Referências: --gerar-referencias também escreve <seed>_densidade (single point do próprio defeito para gravar a densidade) e fixa SPIN no .param (spin do cálculo…",
+   "Abas Bandas/DOS escolhem por padrão o cálculo com caminho e projeções; a comparação usa ρ(defeito) − ρ(puro) como a aba de Δρ",
+   "Δρ: duas densidades idênticas (ex.: o .den_fmt e um CHGCAR convertido dele) são recusadas, e a aba lista os cálculos carregados sem densidade (ex.: MgH₂:Cu só com bandas)",
+   "Arquivos carregados depois completam o cálculo de mesmo nome (ex.: mgh2Cu.den_fmt num segundo envio vai para mgh2Cu, com a estrutura dele) em vez de criar \"mgh2Cu (2)\"…",
+   "Δρ bloqueada mostra o botão \"Mostrar mesmo assim (prévia)\"; figuras forçadas levam a marca \"PRÉVIA\" (página e Python)",
+   "Comparação: DOS e bandas de cálculos com E_F↑ ≠ E_F↓ num eixo comum aos dois spins (antes cada spin era deslocado pelo seu E_F); malha do SCF fora do painel de bandas",
+   "Novas traduções (6 idiomas); tools/densidade_teste.py (par sintético só para o CI do Windows); 83 testes"
+  ]
+ },
+ {
+  "versao": "1.51.00",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Diferença de densidade pronta para artigo: Δρ = ρ(defeito) − ρ(puro) (ou o sentido inverso, --diff-sign) em mapas 2D nos planos (110) e (1̄10) que passam pelo defeito e…",
+   "Linha de comando: brumare seed --puro puro.den_fmt gera tudo em PNG/TIFF a 600 dpi, PDF e SVG, os dados de cada plano (.dat), malhas das isosuperfícies (.obj para…",
+   "Site e programa: novo bloco \"Figura para artigo (2D + 3D)\" na aba de diferença de densidade, com os mesmos planos, escala e contornos, e exportação PNG 4× + SVG",
+   "Cada plano sai em figura própria (2D e 3D) com cores azul–branco–vermelho vivas (padrão vivo",
+   "Autoteste do programa instalado verifica as figuras 2D/3D; novo teste automatizado com Δρ conhecido (81 testes)"
+  ]
+ },
+ {
+  "versao": "1.50.01",
+  "data": "novembro de 2026",
+  "itens": [
+   "Programa para Windows refeito e testado: compilação em pasta (PyInstaller --onedir) com pythonnet/WebView2",
+   "Aba \"Análise local\": (só no programa instalado, Windows, Linux e macOS): motor Python completo direto do disco, lotes de pastas, vários formatos, pastas recentes…",
+   "Identificação pelo conteúdo: cada cálculo é nomeado pelos átomos da célula (MgH₂:Ni, MgH₂:Cu, Fe₂O₃), com defeito provável em supercélulas",
+   "Nova identidade visual: o polvo dentro da bruma, cada braço uma aplicação do sistema"
+  ]
+ },
+ {
+  "versao": "1.3.0",
+  "data": "novembro de 2026",
+  "itens": [
+   "Aba Zona de Brillouin: (site, aplicativo e --zona-brillouin na linha de comando): 1.ª zona por construção de Wigner–Seitz, tipo de rede pela forma da zona com tolerância…",
+   "Simetria e estruturas: grupo espacial, Wyckoff e células padronizadas pelo moyo (spglib) no site e no Python",
+   "Interface modernizada: abas com ícones, notificações, tela de boas-vindas e atalhos de teclado (tecla ?)",
+   "PDF de teoria completa (docs/teoria/teoria-brumare.pdf)",
+   "Bader com refinamento das bordas: (near-grid",
+   "Correção do gap: tesoura (Δ informado ou gap de referência) e modelo empírico PBE → G₀W₀ (Morales-García, Valero e Illas, 2017), no site, no aplicativo e na linha de…",
+   "Nível de Fermi: energias originais por padrão, com linha traço-ponto e valor de E_F; a opção E − E_F continua disponível",
+   "Quantum ESPRESSO e ORCA: leitura de data-file-schema.xml e de saídas .out (moléculas, com gap HOMO–LUMO e cálculos com spin)",
+   "Formatos de figura: PNG, JPG, JXL (JPEG XL, sem perdas idêntico ao PNG), WEBP, SVG e \"todos\" (.zip); --format aceita vários e --qualidade ajusta JPG/WEBP/JXL",
+   "Seis idiomas: interface, tutorial (página e PDF), portfólio e ajuda -h em português, inglês, espanhol, francês, italiano e latim",
+   "Testes automatizados (pytest, 80 testes) e comparação com pymatgen, sumo, sisl, cclib e pybader (tools/comparar_ferramentas.py), executados por integração contínua",
+   "Nome oficial BrUMaRe (Brillouin-zone Utilities for Materials Research) e nova logo"
+  ]
+ },
+ {
+  "versao": "1.2.0",
+  "data": "",
+  "itens": [
+   "Aplicativo de computador (mesma interface do site, offline), instalador para Windows e pacote pip install brumare",
+   "Leitura de VASP e SIESTA; comparação entre cálculos de programas diferentes; citação automática (.bib)"
+  ]
+ },
+ {
+  "versao": "1.1.0 e anteriores",
+  "data": "",
+  "itens": [
+   "Ferramenta web e script Python para CASTEP: bandas, DOS, PDOS, bandas projetadas, defeitos, termodinâmica e densidade de carga"
+  ]
+ }
+]
+# </historico>
 DESCRICAO = "Brillouin-zone Utilities for Materials Research: bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA"
 AUTOR = "Bruno Henrique Dourado Macedo"
 AFILIACAO = "Engenheiro Físico (UNILA) e mestrando em Física Aplicada (PPGFISA/UNILA), bolsista CNPq"
@@ -217,6 +311,7 @@ seedname de um calculo de DOS separado (malha MP densa). Padrao: usa o mesmo do 
 alargamento gaussiano da DOS (eV) ¦ Gaussian broadening of the DOS (eV) ¦ ensanchamiento gaussiano de la DOS (eV) ¦ élargissement gaussien de la DOS (eV) ¦ allargamento gaussiano della DOS (eV) ¦ dilatatio Gaussiana DOS (eV)
 passo da DOS (eV) ¦ DOS step (eV) ¦ paso de la DOS (eV) ¦ pas de la DOS (eV) ¦ passo della DOS (eV) ¦ gradus DOS (eV)
 referencia de energia: 'original' (padrao) = energias do programa, sem deslocar, com linha traco-ponto em E_F; 'spin' = E - E_F de cada canal; 'up'/'down'/'mean' = E - E_F comum; 'none' = energias absolutas sem linha de E_F rotulada ¦ energy reference: 'original' (default) = code energies, unshifted, with a dash-dot line at E_F; 'spin' = E - E_F of each channel; 'up'/'down'/'mean' = E - common E_F; 'none' = absolute energies without a labeled E_F line ¦ referencia de energía: 'original' (por defecto) = energías del programa, sin desplazar, con línea de trazo y punto en E_F; 'spin' = E - E_F de cada canal; 'up'/'down'/'mean' = E - E_F común; 'none' = energías absolutas sin línea de E_F rotulada ¦ référence d’énergie : 'original' (par défaut) = énergies du code, non décalées, avec une ligne tiret-point à E_F ; 'spin' = E - E_F de chaque canal ; 'up'/'down'/'mean' = E - E_F commun ; 'none' = énergies absolues sans ligne de E_F étiquetée ¦ riferimento di energia: 'original' (predefinito) = energie del programma, non traslate, con linea tratto-punto a E_F; 'spin' = E - E_F di ogni canale; 'up'/'down'/'mean' = E - E_F comune; 'none' = energie assolute senza linea di E_F etichettata ¦ relatio energiae: 'original' (praefinitum) = energiae programmatis, non translatae, cum linea ductus-puncti ad E_F; 'spin' = E - E_F cuiusque canalis; 'up'/'down'/'mean' = E - E_F communis; 'none' = energiae absolutae sine linea E_F inscripta
+poe o nivel de Fermi em 0 eV nas bandas, DOS e PDOS (E - E_F medio; escolha outro E_F com --fermi-ref); sem esta opcao as energias ficam como o programa escreveu ¦ puts the Fermi level at 0 eV in bands, DOS and PDOS (E - mean E_F; pick another E_F with --fermi-ref); without this option energies stay as the code wrote them ¦ pone el nivel de Fermi en 0 eV en bandas, DOS y PDOS (E - E_F medio; elija otro E_F con --fermi-ref); sin esta opcion las energias quedan como las escribio el programa ¦ place le niveau de Fermi a 0 eV dans les bandes, DOS et PDOS (E - E_F moyen ; autre E_F avec --fermi-ref) ; sans cette option les energies restent telles que le code les a ecrites ¦ mette il livello di Fermi a 0 eV in bande, DOS e PDOS (E - E_F medio; scegli un altro E_F con --fermi-ref); senza questa opzione le energie restano come le ha scritte il programma ¦ gradum Fermi ad 0 eV in tactis, DOS et PDOS ponit (E - E_F medium; aliud E_F per --fermi-ref elige); sine hac optione energiae manent ut programma scripsit
 rotulos dos pontos k, ex: G,X,M,G,Z,R,A,Z ¦ k-point labels, e.g. G,X,M,G,Z,R,A,Z ¦ etiquetas de los puntos k, ej.: G,X,M,G,Z,R,A,Z ¦ étiquettes des points k, ex. : G,X,M,G,Z,R,A,Z ¦ etichette dei punti k, es.: G,X,M,G,Z,R,A,Z ¦ tituli punctorum k, e.g. G,X,M,G,Z,R,A,Z
 png, pdf, svg, eps... ¦ png, pdf, svg, eps... ¦ png, pdf, svg, eps... ¦ png, pdf, svg, eps... ¦ png, pdf, svg, eps... ¦ png, pdf, svg, eps...
 pasta de saida (padrao: <seed>_plots) ¦ output folder (default: <seed>_plots) ¦ carpeta de salida (por defecto: <seed>_plots) ¦ dossier de sortie (par défaut : <seed>_plots) ¦ cartella di output (predefinito: <seed>_plots) ¦ capsa exitus (praefinitum: <seed>_plots)
@@ -588,6 +683,22 @@ def special_points(lat_ang):
         typ, P = "generica", {}
     G.update(P)
     return typ, G
+
+
+def eh_malha(kfrac, lat_ang):
+    """True quando os k-pontos sao a malha do SCF (Monkhorst-Pack) e nao um caminho de bandas.
+    Um caminho tem poucos saltos (so nos '|'); a malha reduzida pela simetria salta a cada linha da grade."""
+    k = np.asarray(kfrac, float)
+    if len(k) < 6:
+        return False
+    rec = 2 * np.pi * np.linalg.inv(lat_ang).T
+    st = np.linalg.norm(np.diff(k @ rec, axis=0), axis=1)
+    med = np.median(st[st > 1e-8]) if np.any(st > 1e-8) else 1.0
+    saltos = int(np.sum(st > 4.0 * med))
+    return saltos >= max(4, int(0.08 * len(k)))
+
+
+MALHA = {"v": False}
 
 
 def kpath(kfrac, lat_ang, user_labels=None):
@@ -1628,6 +1739,7 @@ def calc_settings(seed):
         st["func"] = next((k for p, k in FUNC_MAP if re.search(p, st["func_raw"])), "PBE")
         c = g(r"basis set cut-off\s*:\s*([\d.]+)"); st["cutoff"] = float(c) if c else None
         st["spin"] = bool(re.search(r"treating system as spin-polarized", t, re.I))
+        ns_ = g(r"net spin\s+of system\s*:\s*([-\d.]+)"); st["netspin"] = float(ns_) if ns_ else None
         st["fbc"] = g(r"finite basis set correction\s*:\s*(\S+)")
         e = g(r"total energy / atom convergence tol\.\s*:\s*([\d.E+-]+)"); st["etol"] = float(e) if e else None
         st["nonmetal"] = "Treating system as non-metallic" in t
@@ -1694,10 +1806,14 @@ def write_cell_file(fn, title, lat, sp, fr, S, kg, spin=None, fixcell=False, sym
             f.write("\n%BLOCK HUBBARD_U\n" + "\n".join(hub) + "\n%ENDBLOCK HUBBARD_U\n")
 
 
-def write_param_file(fn, title, S, metal=False, spin=False, varcell=True, molecule=False, task="GeometryOptimization"):
+def write_param_file(fn, title, S, metal=False, spin=False, varcell=True, molecule=False, task="GeometryOptimization", netspin=None):
     L = [f"! {title}", "! Mesmos funcional, corte, tolerancia e spin do calculo original. Confira antes de rodar.", "",
          f"TASK                    : {task}", f"XC_FUNCTIONAL           : {S['func']}",
-         f"CUT_OFF_ENERGY          : {S['cutoff'] or 500} eV", f"SPIN_POLARIZED          : {'true' if spin else 'false'}",
+         f"CUT_OFF_ENERGY          : {S['cutoff'] or 500} eV", f"SPIN_POLARIZED          : {'true' if spin else 'false'}"]
+    if spin and netspin is not None:
+        L += [f"SPIN                    : {netspin:g}    ! spin total (hbar/2) fixado como no calculo original" if netspin else
+              "SPIN                    : 0      ! hospedeiro de camada fechada"]
+    L += [
          f"FINITE_BASIS_CORR       : {0 if not S['fbc'] or 'none' in S['fbc'].lower() else 2}",
          f"ELEC_ENERGY_TOL         : {(S['etol'] or 1e-7):.1e} eV", "MAX_SCF_CYCLES          : 300"]
     if metal:
@@ -1734,7 +1850,8 @@ def generate_references(seed, a, outdir):
         write_cell_file(os.path.join(d, name + ".cell"), title, lat, sp, fr, S, kg, spin=kw.pop("spins", None),
                         fixcell=kw.get("fixcell", False), symmetry=kw.get("symmetry", False), notes=kw.get("notes", ()))
         write_param_file(os.path.join(d, name + ".param"), title, S, metal=kw.get("metal", False), spin=spin,
-                         varcell=not kw.get("fixcell", False), molecule=kw.get("molecule", False), task=kw.get("task", "GeometryOptimization"))
+                         varcell=not kw.get("fixcell", False), molecule=kw.get("molecule", False), task=kw.get("task", "GeometryOptimization"),
+                         netspin=kw.get("netspin"))
         log.append((name, title, kw.get("use", ""), kw.get("notes", ()), kg))
     C = res.get("C")
     sp = list(dft["sp"]); fr = dft["f"]
@@ -1749,7 +1866,11 @@ def generate_references(seed, a, outdir):
             calc(f"{base}_puro", f"{base}: supercelula pura ({dft['label'][C['atom']]} -> {host})", dft["lat"], s2, fr,
                  notes=["Relaxe: as posicoes partem do defeito."], use="--ref (estrutura pura)")
             calc(f"{base}_dif_puro_fixo", f"{base}: hospedeiro puro na geometria do defeito ({dft['label'][C['atom']]} -> {host}), single point", dft["lat"], s2, fr,
-                 task="SinglePoint", fixcell=True, notes=["Nao relaxe: mesmas posicoes e celula do defeito."], use="--field diff --subtract <...>_dif_puro_fixo.den_fmt")
+                 task="SinglePoint", fixcell=True, netspin=0.0 if S.get("spin") else None,
+                 notes=["Nao relaxe: mesmas posicoes e celula do defeito."], use="--puro <...>_dif_puro_fixo.den_fmt (Delta rho = rho(defeito) - rho(puro))")
+        calc(f"{base}_densidade", f"{base}: o proprio defeito, geometria final, single point (escreve {base}_densidade.den_fmt)", dft["lat"], sp, fr,
+             task="SinglePoint", fixcell=True, netspin=S.get("netspin") if S.get("spin") else None,
+             notes=["Mesma geometria final do calculo com defeito; so para escrever a densidade."], use="--density <...>_densidade.den_fmt (rho do defeito)")
         X = sp[C["atom"]]; keep = [i for i in range(len(sp)) if i != C["atom"]]
         calc(f"{base}_dif_sem_{X}", f"{base} sem {dft['label'][C['atom']]}, geometria do defeito, single point", dft["lat"], [sp[i] for i in keep], fr[keep],
              task="SinglePoint", fixcell=True, notes=["Nao relaxe: vacancia no sitio do dopante."], use="1o termo subtraido da densidade de ligacao")
@@ -1864,7 +1985,7 @@ def read_density(fn):
     if fn.endswith(".RHO"):
         return read_siesta_rho(fn)
     b = os.path.basename(fn)
-    if re.match(r"^(CHGCAR|CHG|AECCAR\d|PARCHG)", b, re.I) or b.lower().endswith((".vasp", ".chgcar")):
+    if re.search(r"(^|[._-])(CHGCAR|CHG|AECCAR\d|PARCHG)([._-]|$)", b, re.I) or b.lower().endswith((".vasp", ".chgcar")):
         return read_chgcar(fn)
     if fn.endswith(".cube"):
         L = open(fn).read().splitlines()
@@ -1876,7 +1997,10 @@ def read_density(fn):
         vals = np.array(" ".join(L[start:]).split(), float)[: n[0] * n[1] * n[2]].reshape(n) / BOHR2ANG ** 3
         V = abs(np.linalg.det(lat))
         return dict(lat=lat, n=n, rho=vals, spin=None, V=V, Nel=vals.mean() * V)
-    txt = open(fn).read(); e = txt.index("END header")
+    txt = open(fn).read()
+    if "END header" not in txt[:20000]:                    # sem cabecalho de .den_fmt: tenta CHGCAR (ex.: saida do den2vasp)
+        return read_chgcar(fn)
+    e = txt.index("END header")
     H = txt[:e].splitlines(); k = next(i for i, l in enumerate(H) if "Real Lattice" in l)
     lat = np.array([[float(x) for x in H[k + j].split()[:3]] for j in (1, 2, 3)])
     n = [int(x) for x in next(l for l in H if "fine FFT grid" in l).split()[:3]]
@@ -1907,6 +2031,38 @@ def interp(G, arr, F):
     return out
 
 
+def compat_densidades(G, H, nomeG, nomeH, st=None, st_ref=None, ic=None, tol_rede=1e-3, tol_pos=0.02):
+    """Rigor da diferenca de densidade: Delta rho so tem sentido fisico com a MESMA celula e as MESMAS posicoes
+    (fora do sitio do defeito). Devolve (ok, mensagens): ok = False se as celulas diferem; posicoes diferentes so avisam."""
+    msgs, ok = [], True
+    dL = float(np.abs(np.asarray(G["lat"]) - np.asarray(H["lat"])).max())
+    rel = dL / float(np.linalg.norm(G["lat"], axis=1).min())
+    if rel > tol_rede:
+        ok = False
+        a1 = np.linalg.norm(G["lat"], axis=1); a2 = np.linalg.norm(H["lat"], axis=1)
+        msgs.append(f"celulas diferentes: {nomeG} a,b,c = {a1[0]:.4f}, {a1[1]:.4f}, {a1[2]:.4f} A x {nomeH} a,b,c = {a2[0]:.4f}, {a2[1]:.4f}, {a2[2]:.4f} A "
+                    f"(max |dL| = {dL:.4f} A, {100 * rel:.2f} %).")
+    if st is not None and st_ref is not None and len(st.get("f", [])) and len(st_ref.get("f", [])):
+        Fa, Fb = np.mod(st["f"], 1.0), np.mod(st_ref["f"], 1.0)
+        dmax, d2, idx = 0.0, [], None
+        for i, fa in enumerate(Fa):
+            if ic is not None and i == ic:
+                continue
+            d = fa - Fb; d -= np.round(d); dd = np.linalg.norm(d @ st["lat"], axis=1); j = int(np.argmin(dd))
+            d2.append(dd[j]) 
+            if dd[j] > dmax:
+                dmax, idx = float(dd[j]), i
+        if d2:
+            rms = float(np.sqrt(np.mean(np.square(d2))))
+            if dmax > tol_pos:
+                msgs.append(f"posicoes atomicas diferentes: deslocamento max {dmax:.3f} A ({st['label'][idx] if 'label' in st else idx}), rms {rms:.3f} A. "
+                            "Delta rho vai mostrar dipolos de deslocamento em volta dos atomos que se moveram, nao so a redistribuicao de carga.")
+    nG, nH = G.get("Nel"), H.get("Nel")
+    if nG is not None and nH is not None and abs(nG - nH) > 30:
+        msgs.append(f"numero de eletrons muito diferente ({nG:.1f} x {nH:.1f}): confira se sao o defeito e o hospedeiro do mesmo sistema.")
+    return ok, msgs
+
+
 def density_report(seed, a, outdir):
     fn = a.density or next((seed + e for e in (".den_fmt", ".cube") if _vexists(seed + e)), None)
     if not fn or not _vexists(fn):
@@ -1916,6 +2072,13 @@ def density_report(seed, a, outdir):
         planes_report(seed, a, outdir)              # celula e galeria so com os atomos
         return
     G = read_density(fn); st = struct_of(seed); base = os.path.basename(seed)
+    try:                                                   # a densidade e do mesmo calculo que o .bands? (eletrons)
+        if _vexists(seed + ".bands") and G.get("Nel") is not None:
+            ne_ = sum(read_bands(seed + ".bands")["hdr"]["nelec"])
+            if abs(ne_ - G["Nel"]) > 0.5:
+                print(f" AVISO: {os.path.basename(fn)} integra {G['Nel']:.2f} eletrons, mas {base}.bands tem {ne_:g}: a densidade parece ser de OUTRO calculo.")
+    except Exception:
+        pass
     if "chg_sp" in G:
         # posicoes e celula do proprio CHGCAR; do .cell so os elementos (mesma ordem), se o CHGCAR nao os tiver
         sp = list(G["chg_sp"])
@@ -1945,9 +2108,41 @@ def density_report(seed, a, outdir):
     if field == "diff":
         if not (a.subtract or "").strip():
             print(" AVISO: --field diff sem --subtract: informe a densidade pura, ex: --subtract mgh2_puro.den_fmt")
+        refs_ = []
         for other in (a.subtract or "").split(","):
-            if other.strip():
-                H = read_density(other.strip())
+            if not other.strip():
+                continue
+            H = read_density(other.strip()); seed_r = re.sub(r"\.(den_fmt|cube|chgcar|vasp)$", "", other.strip(), flags=re.I)
+            st_r = None
+            try:
+                st_r = struct_of(seed_r) if (_vexists(seed_r + ".castep") or _vexists(seed_r + ".cell")) else (
+                    dict(f=H["chg_f"], lat=H["lat"]) if "chg_f" in H else None)
+            except Exception:
+                st_r = None
+            ic_ = None
+            try:
+                if st is not None and st.get("sp"):
+                    ic_ = (analyze_defect(st, None, "").get("C") or {}).get("atom")
+            except Exception:
+                pass
+            if os.path.abspath(other.strip()) == os.path.abspath(fn) or (list(H["n"]) == list(G["n"]) and np.array_equal(H["rho"], G["rho"])):
+                print(f" ERRO (Delta rho): {os.path.basename(fn)} e {os.path.basename(other.strip())} sao a MESMA densidade (Delta rho = 0).\n"
+                      "       Informe a densidade do defeito em --density e a do material puro em --puro.")
+                return
+            ok_, msgs_ = compat_densidades(G, H, os.path.basename(fn), os.path.basename(other.strip()), st, st_r, ic_)
+            for m_ in msgs_:
+                print(f" {('AVISO (--diff-forcar)' if getattr(a, 'diff_forcar', False) else 'ERRO') if not ok_ and m_.startswith('celulas') else 'AVISO'} (Delta rho): {m_}")
+            if not ok_ and getattr(a, "diff_forcar", False):
+                DF_PREVIA["v"] = True
+            if not ok_ and not getattr(a, "diff_forcar", False):
+                print(" ERRO: diferenca de densidade NAO calculada. Para Delta rho com rigor, as duas densidades precisam da mesma celula\n"
+                      "       e das mesmas posicoes: rode o hospedeiro puro em single point na geometria final do defeito\n"
+                      f"       (brumare {base} --gerar-referencias escreve {base}_dif_puro_fixo.cell/.param e {base}_densidade.cell/.param).\n"
+                      "       Para calcular mesmo assim, em coordenadas fracionarias (nao recomendado para publicacao): --diff-forcar")
+                return
+            refs_.append((other.strip(), H))
+        for other, H in refs_:
+            if True:
                 if list(H["n"]) != list(G["n"]):
                     fr_ = (np.indices(G["n"]).reshape(3, -1).T / np.array(G["n"]))
                     arr -= interp(H, H["rho"], fr_).reshape(G["n"])
@@ -1997,6 +2192,8 @@ def density_report(seed, a, outdir):
             voronoi_report(seed, a, G, st, out("cargas_voronoi.txt" if field != "diff" else "transferencia_carga_voronoi.txt"), arr if field == "diff" else None)
         if field == "diff":
             diff_report(base, a, G, st, arr, out, sgn)
+            if getattr(a, "diff_figs", True):
+                diff_figures(base, a, G, st, arr, out, sgn, [x.strip() for x in (a.subtract or "").split(",") if x.strip()])
         if getattr(a, "bader", False) and field != "diff":
             zion = _virt(seed + ".castep", "zion") or {}
             if not zion and _vexists(seed + ".castep"):
@@ -2102,7 +2299,8 @@ def plane_hkl(B, hkl, p0, off=0.0):
     if e2 @ a2[2] < 0:
         e2 = -e2
     perp = abs(a2[2] @ a1[2]) / np.linalg.norm(a2[2]) / np.linalg.norm(a1[2]) < 0.02
-    return dict(o=p0 + n * off, e1=e1, e2=e2, n=n, d=d, lab1=miller_str(a1[1], "[]"), lab2=miller_str(a2[1], "[]") if perp else "⊥ " + miller_str(a1[1], "[]"))
+    return dict(o=p0 + n * off, e1=e1, e2=e2, n=n, d=d, lab1=miller_str(a1[1], "[]"), lab2=miller_str(a2[1], "[]") if perp else "⊥ " + miller_str(a1[1], "[]"),
+                u1=list(a1[1]), u2=list(a2[1]) if perp else None)
 
 
 def cell_section(L, pl):
@@ -2127,7 +2325,7 @@ def cell_section(L, pl):
 def oriented_plane(st, B, hkl, p0, off=0.0):
     pl = plane_hkl(B, hkl, p0, off); sec = cell_section(st["lat"], pl)
     if sec is not None and (sec["yr"][1] - sec["yr"][0]) > 1.05 * (sec["xr"][1] - sec["xr"][0]):
-        pl = dict(pl, e1=pl["e2"], e2=pl["e1"], n=-pl["n"], lab1=pl["lab2"], lab2=pl["lab1"]); sec = cell_section(st["lat"], pl)
+        pl = dict(pl, e1=pl["e2"], e2=pl["e1"], n=-pl["n"], lab1=pl["lab2"], lab2=pl["lab1"], u1=pl.get("u2"), u2=pl.get("u1")); sec = cell_section(st["lat"], pl)
     return pl, sec
 
 
@@ -2784,7 +2982,8 @@ def bz_relatorio(A, base, a_args, out_fn, st=None):
     USADOS.add("setyawan2010")
     Z, C, notas, d = bz_completo(A, st, getattr(a_args, "symprec", 0.01), getattr(a_args, "zb_exata", False))
     pts, seg = bz_path(Z, C, getattr(a_args, "zb_densidade", 30.0)); T, mp = bz_textos(Z, C, pts, seg, getattr(a_args, "zb_dk", 0.2))
-    L = [f"ZONA DE BRILLOUIN ({base})", f"Rede: {C['nome']} ({C['tipo']}) | faces {len(Z['faces'])}, arestas {len(Z['edges'])}, vertices {len(Z['verts'])}",
+    _I = ident_comp(list(st["sp"])) if st is not None else None
+    L = [f"ZONA DE BRILLOUIN: {ident_texto(_I, base)}", f"Rede: {C['nome']} ({C['tipo']}) | faces {len(Z['faces'])}, arestas {len(Z['edges'])}, vertices {len(Z['verts'])}",
          f"V real = {abs(Z['V']):.4f} A^3 | V_ZB = (2pi)^3/V = {Z['VBZ']:.4f} A^-3 (geometrico {Z['vol']:.4f})"]
     if notas:
         L.append("Rede idealizada (tolerancia de simetria): " + "; ".join(notas))
@@ -2978,6 +3177,128 @@ def celula_texto(c, fmt, titulo="BrUMaRe"):
             "".join(f"{s}{i + 1} {s} {x[0]:.8f} {x[1]:.8f} {x[2]:.8f}\n" for i, (s, x) in enumerate(zip(sp, f))))
 
 
+FORMULA = {"v": "", "ident": None}       # identidade do cálculo pela composição (ident_comp)
+
+
+# =========================================================================== #
+#   IDENTIDADE DO SISTEMA PELA COMPOSIÇÃO (igual à versão web)               #
+# =========================================================================== #
+ELNEG = {"H": 2.2, "He": 0, "Li": 0.98, "Be": 1.57, "B": 2.04, "C": 2.55, "N": 3.04, "O": 3.44, "F": 3.98, "Na": 0.93, "Mg": 1.31, "Al": 1.61, "Si": 1.9, "P": 2.19, "S": 2.58, "Cl": 3.16, "K": 0.82, "Ca": 1.0, "Sc": 1.36, "Ti": 1.54, "V": 1.63, "Cr": 1.66, "Mn": 1.55, "Fe": 1.83, "Co": 1.88, "Ni": 1.91, "Cu": 1.9, "Zn": 1.65, "Ga": 1.81, "Ge": 2.01, "As": 2.18, "Se": 2.55, "Br": 2.96, "Kr": 3.0, "Rb": 0.82, "Sr": 0.95, "Y": 1.22, "Zr": 1.33, "Nb": 1.6, "Mo": 2.16, "Tc": 1.9, "Ru": 2.2, "Rh": 2.28, "Pd": 2.2, "Ag": 1.93, "Cd": 1.69, "In": 1.78, "Sn": 1.96, "Sb": 2.05, "Te": 2.1, "I": 2.66, "Xe": 2.6, "Cs": 0.79, "Ba": 0.89, "La": 1.1, "Ce": 1.12, "Pr": 1.13, "Nd": 1.14, "Sm": 1.17, "Eu": 1.2, "Gd": 1.2, "Tb": 1.1, "Dy": 1.22, "Ho": 1.23, "Er": 1.24, "Tm": 1.25, "Yb": 1.1, "Lu": 1.27, "Hf": 1.3, "Ta": 1.5, "W": 2.36, "Re": 1.9, "Os": 2.2, "Ir": 2.2, "Pt": 2.28, "Au": 2.54, "Hg": 2.0, "Tl": 1.62, "Pb": 2.33, "Bi": 2.02, "Po": 2.0, "U": 1.38}
+
+
+def _hill(n):
+    org = n.get("C", 0) > 0 and n.get("H", 0) > 0
+    ks = [e for e in n if n[e] > 0]
+    ks.sort(key=lambda e: ((0 if e == "C" else 1 if e == "H" else 2), e) if org else (ELNEG.get(e, 2.0), e))
+    return "".join(e + (str(n[e]) if n[e] > 1 else "") for e in ks)
+
+
+def _reduzida(n):
+    from math import gcd
+    from functools import reduce
+    g = reduce(gcd, [v for v in n.values() if v > 0], 0) or 1
+    return _hill({e: v // g for e, v in n.items() if v > 0}), g
+
+
+def ident_comp(especies):
+    """Nome do sistema pela composição: fórmula reduzida, Z e, em supercélulas, o defeito provável."""
+    n = {}
+    for e in especies:
+        n[e] = n.get(e, 0) + 1
+    els = [e for e in n if n[e] > 0]; nat = sum(n.values()); red, Z = _reduzida(n)
+    out = dict(cel=_hill(n), red=red, Z=Z, nat=nat, rotulo=red, defeito=None)
+    if nat < 16 or Z > 1:
+        return out
+    def simples(m):
+        r, g = _reduzida(m)
+        return r if g >= 4 else None
+    for x in sorted([e for e in els if n[e] <= 3], key=lambda e: n[e]):
+        for y in [e for e in els if e != x]:
+            m = dict(n); m[y] += m.pop(x); h = simples(m)
+            if h:
+                out.update(rotulo=f"{h}:{x}", defeito=dict(tipo="substitucional", el=x, sitio=y, k=n[x])); return out
+        m = dict(n); m.pop(x); h = simples(m) if len(els) > 1 else None
+        if h:
+            out.update(rotulo=f"{h} + {x}", defeito=dict(tipo="intersticial", el=x, k=n[x])); return out
+    for y in els:
+        for k in (1, 2, 3):
+            m = dict(n); m[y] += k; h = simples(m)
+            if h:
+                out.update(rotulo=f"{h} (vac. {y}{'x' + str(k) if k > 1 else ''})", defeito=dict(tipo="vacancia", el=y, k=k)); return out
+    return out
+
+
+def ident_texto(I, nome):
+    if not I:
+        return nome
+    det = (f"supercelula {I['cel']}" if I["defeito"] else (f"celula {I['cel']} (Z = {I['Z']})" if I["Z"] > 1 else I["cel"]))
+    return f"{I['rotulo']}  [{det}, {I['nat']} atomos; arquivos: {nome}]"
+
+
+LIM_DEF = 0.2      # peso minimo no dopante para uma banda contar como nivel de defeito
+GAPS_CTX = {}      # P (pesos do .pdos_bin), O (orbitais), seed e seed puro, preenchidos antes do resumo
+
+
+def _n_ocup(h):
+    ns = h["ns"]; N = [h["nelec"][s] / (2 if ns == 1 else 1) for s in range(ns)]
+    return None if any(abs(n - round(n)) > 1e-3 for n in N) else [int(round(n)) for n in N]
+
+
+def gaps_extras(B, edges):
+    """Gap direto minimo, gap da matriz hospedeira (pulando bandas com peso > LIM_DEF no dopante)
+    e gap do calculo puro, se houver. Energias em eV, absolutas."""
+    h = B["hdr"]; ns = h["ns"]; N = _n_ocup(h); out = {}
+    if not N:
+        return out
+    E = [np.asarray(B["eig"][s]) * HA2EV for s in range(ns)]
+    out["direto"] = [float(np.nanmin(E[s][:, N[s]] - E[s][:, N[s] - 1])) for s in range(ns)]
+    seed, rseed = GAPS_CTX.get("seed"), GAPS_CTX.get("ref")
+    st = struct_of(seed) if seed else None
+    cont = {}
+    for x in (st or {}).get("sp", []):
+        el = re.match(r"[A-Z][a-z]?", str(x)).group(0); cont[el] = cont.get(el, 0) + 1
+    dop = None
+    if rseed:
+        sr = struct_of(rseed)
+        if sr:
+            fora = [e for e in cont if e not in {re.match(r"[A-Z][a-z]?", str(x)).group(0) for x in sr["sp"]}]
+            dop = fora[0] if len(fora) == 1 else None
+        if _vexists(rseed + ".bands"):
+            try:
+                RB = read_bands(rseed + ".bands"); NR = _n_ocup(RB["hdr"])
+                if NR:
+                    ER = [np.asarray(RB["eig"][s]) * HA2EV for s in range(RB["hdr"]["ns"])]
+                    out["matriz_ref"] = (min(float(np.nanmin(ER[s][:, NR[s]])) for s in range(len(ER))) -
+                                         max(float(np.nanmax(ER[s][:, NR[s] - 1])) for s in range(len(ER))), os.path.basename(rseed))
+            except Exception:
+                pass
+    if dop is None and cont and sum(cont.values()) >= 8 and len(cont) > 1:
+        el, n = min(cont.items(), key=lambda t: t[1])
+        dop = el if n <= 2 else None
+    P, O = GAPS_CTX.get("P"), GAPS_CTX.get("O")
+    if dop and P is not None and O is not None and P.get("w") is not None:
+        mask = np.array([re.match(r"[A-Z][a-z]?", str(e)).group(0) == dop if e is not None else False for e in O["el"]])
+        if mask.any():
+            vb, cb, dfs = [], [], []
+            for s in range(ns):
+                W = np.asarray(P["w"][s])                      # (nk, ne, norb)
+                tot = W.sum(axis=(0, 2)); fr = np.divide(W[:, :, mask].sum(axis=(0, 2)), tot, out=np.zeros_like(tot), where=tot > 0)
+                b = N[s] - 1
+                while b > 0 and fr[b] > LIM_DEF and N[s] - 1 - b < 12:
+                    dfs.append((s, b, True, fr[b])); b -= 1
+                c = N[s]
+                while c < len(fr) - 1 and fr[c] > LIM_DEF and c - N[s] < 12:
+                    dfs.append((s, c, False, fr[c])); c += 1
+                vb.append(b); cb.append(c)
+            vbm = max(float(np.nanmax(E[s][:, vb[s]])) for s in range(ns))
+            cbm = min(float(np.nanmin(E[s][:, cb[s]])) for s in range(ns))
+            out["matriz"] = dict(gap=cbm - vbm, vb=vb, cb=cb, dop=dop,
+                                 niveis=[(s, b, oc, f, float(np.nanmin(E[s][:, b])) - vbm, float(np.nanmax(E[s][:, b])) - vbm) for s, b, oc, f in dfs])
+    elif not dop:
+        out["matriz"] = dict(gap=min(e["cbm"] for e in edges) - max(e["vbm"] for e in edges), vb=None, cb=None, dop=None, niveis=[])
+    return out
+
+
 def write_summary(fn, base, dname, B, D, X, species, lat, typ, dist, ticks, labels,
                   ef_ha, ef_ev, egrid, dos_tot, dos_g, groups, efpos, sites, a):
     """Escreve resumo.txt e mostra no terminal os numeros principais."""
@@ -2990,6 +3311,12 @@ def write_summary(fn, base, dname, B, D, X, species, lat, typ, dist, ticks, labe
     ang = lambda u, v: np.degrees(np.arccos(np.dot(u, v) / np.linalg.norm(u) / np.linalg.norm(v)))
     w(f"RESUMO DA ANALISE: {base}   (DOS calculada a partir de: {dname})")
     w("=" * 74)
+    if FORMULA["ident"]:
+        I = FORMULA["ident"]
+        w(f"Sistema: {I['rotulo']}   (celula {I['cel']}, {I['nat']} atomos, Z = {I['Z']}; arquivos: {base})")
+        if I["defeito"]:
+            dd = I["defeito"]
+            w(f"  Defeito provavel pela composicao: {dd['tipo']} de {dd['el']}" + (f" no sitio de {dd['sitio']}" if dd.get("sitio") else "") + f" (x{dd['k']})")
     w(f"k-pontos no .bands: {h['nk']}   spins: {ns}   autovalores: {h['neig']}")
     w(f"Rede: {typ}  a={an:.4f} b={bn:.4f} c={cn:.4f} A  alfa={ang(lat[1], lat[2]):.2f} "
       f"beta={ang(lat[0], lat[2]):.2f} gama={ang(lat[0], lat[1]):.2f} graus")
@@ -3015,16 +3342,18 @@ def write_summary(fn, base, dname, B, D, X, species, lat, typ, dist, ticks, labe
             w(f"  HOMO = {e['vbm']:.4f} eV (orbital {e['vb'] + 1}) | LUMO = {e['cbm']:.4f} eV (orbital {e['cb'] + 1})")
             w(f"  Gap HOMO-LUMO = {e['gap']:.4f} eV")
         else:
-            w(f"  Gap banda N -> N+1 no caminho = {e['gap']:.4f} eV "
-              f"({'direto' if e['direct'] else 'indireto'})")
-        if B.get("pre") is None and not e["inside"]:
+            w(f"  Gap banda N -> N+1 {'na malha do SCF' if MALHA['v'] else 'no caminho'} = {e['gap']:.4f} eV "
+              f"({'direto' if e['direct'] else 'indireto'}{'; amostragem da malha, nao do caminho' if MALHA['v'] else ''})")
+        if B.get("pre") is None and not e["inside"] and not MALHA["v"]:
             Es = B["eig"][s] * HA2EV
             me = massas_efetivas(Es, dist, ticks, e["cb"], e["ck"], +1)
             mh = massas_efetivas(Es, dist, ticks, e["vb"], e["vk"], -1)
+            plana = " [banda plana: provavel nivel localizado (defeito) ou banda dobrada da supercelula; nao e massa de portador livre]"
             if me:
-                w(f"  m* eletron no CBM ({e['ckl']}) = " + " ; ".join(f"{x:.3f}" for x in me) + " m_e (ajuste parabolico ao longo do caminho)")
+                w(f"  m* eletron no CBM ({e['ckl']}) = " + " ; ".join(f"{x:.3f}" for x in me) + " m_e (ajuste parabolico ao longo do caminho)"
+                  + (plana if max(abs(x) for x in me) > 5 else ""))
             if mh:
-                w(f"  m* buraco no VBM ({e['vkl']}) = " + " ; ".join(f"{x:.3f}" for x in mh) + " m_e")
+                w(f"  m* buraco no VBM ({e['vkl']}) = " + " ; ".join(f"{x:.3f}" for x in mh) + " m_e" + (plana if max(abs(x) for x in mh) > 5 else ""))
         w("  E_F dentro de banda: " + ("; ".join(f"sim, banda {b + 1} (largura {wd:.1f} meV)"
                                                 for b, wd in e["inside"]) or "nao"))
         w(f"  N(E_F) = {dos_tot[s][i0]:.4f} estados/eV")
@@ -3035,19 +3364,53 @@ def write_summary(fn, base, dname, B, D, X, species, lat, typ, dist, ticks, labe
         for x in GAPCORR["avisos"]:
             w(f"  Aviso: {x}")
     if ns == 2:
-        vb = max(e["vbm"] - ef_ev[s] for s, e in enumerate(edges))
-        cb = min(e["cbm"] - ef_ev[s] for s, e in enumerate(edges))
+        # energias absolutas dos dois spins (mesma escala do Hamiltoniano); com momento de spin fixo E_F(up) != E_F(down)
+        vb = max(e["vbm"] for e in edges)
+        cb = min(e["cbm"] for e in edges)
         nu, nd = [dos_tot[s][int(np.argmin(np.abs(egrid - efpos[s])))] for s in (0, 1)]
-        w(f"Gap considerando os dois spins = {cb - vb:.4f} eV")
-        if nu + nd > 0.05:
+        w(f"Gap considerando os dois spins = {cb - vb:.4f} eV (min CBM - max VBM nas energias absolutas)")
+        if abs(ef_ha[0] - ef_ha[1]) * HA2EV > 0.01:
+            w("  E_F(up) != E_F(down): calculo com momento de spin fixo (SPIN no .param); a diferenca e o campo de vinculo,\n"
+              "  nao um deslocamento fisico das bandas. Os gaps por spin acima sao os de cada canal.")
+        if nu + nd > 0.05 and any(e["inside"] for e in edges):
             w(f"Polarizacao de spin em E_F = {100 * (nu - nd) / (nu + nd):.2f} %")
+        elif nu + nd > 0.05:
+            w(f"Polarizacao de spin em E_F: nao definida (E_F no gap dos dois spins; N(E_F) = {nu + nd:.2f} estados/eV vem so do alargamento sigma)")
         else:
             w(f"Polarizacao de spin em E_F: nao definida (N(E_F) = {nu + nd:.2e} estados/eV: E_F no gap)")
         w(f"E_F(up) - E_F(down) = {(ef_ha[0] - ef_ha[1]) * HA2EV * 1000:.3f} meV")
         if "spin" in X["info"]:
             w(f"Spin integrado = {float(X['info']['spin']):.5f} hbar/2 "
               f"(momento = {float(X['info']['spin']):.5f} muB);  |spin| = {X['info'].get('abs_spin', '-')}")
-    w("Obs.: bordas e gap vem so dos k-pontos do caminho; N(E_F) depende de sigma e da malha k.")
+    try:
+        GX = gaps_extras(B, edges)
+    except Exception as e:                          # noqa: BLE001
+        GX = {}; print(f" AVISO: gaps extras nao calculados ({e})")
+    if GX:
+        w("")
+        w("GAPS")
+        w("-" * 74)
+        w("Gap efetivo / de defeito  E_g^efetivo = E_N+1 - E_N: " + " | ".join(f"spin{sp_(s)} {e['gap']:.4f} eV ({'direto' if e['direct'] else 'indireto'} {e['vkl']}->{e['ckl']})" for s, e in enumerate(edges)))
+        if "direto" in GX:
+            w("Gap direto minimo  min_k [E_N+1(k) - E_N(k)]: " + " | ".join(f"spin{sp_(s)} {x:.4f} eV" for s, x in enumerate(GX["direto"])))
+        M = GX.get("matriz")
+        if M:
+            if M["dop"]:
+                w(f"Gap fundamental da matriz hospedeira  E_g^matriz = E_CBM - E_VBM = {M['gap']:.4f} eV "
+                  f"(bandas com mais de {LIM_DEF * 100:.0f} % do peso em {M['dop']} tratadas como niveis de defeito; bandas do hospedeiro VBM/CBM: "
+                  + ", ".join(f"{M['vb'][s] + 1}/{M['cb'][s] + 1}" for s in range(ns)) + ")")
+                for s_, b_, oc, fr, e1, e2 in M["niveis"]:
+                    w(f"  nivel de {M['dop']}: spin{sp_(s_)} banda {b_ + 1} {'ocupada' if oc else 'vazia'}, E - E_VBM(hospedeiro) = {e1:.3f} a {e2:.3f} eV ({fr * 100:.0f} % em {M['dop']})")
+                if not M["niveis"]:
+                    w("  nenhum nivel do dopante no gap: E_g^matriz = E_g^efetivo")
+            else:
+                w(f"Gap fundamental da matriz hospedeira = {M['gap']:.4f} eV (sem dopante identificado: igual ao gap N -> N+1)")
+        elif not GAPS_CTX.get("P"):
+            w("Gap da matriz hospedeira: precisa das projecoes (.pdos_bin) ou do calculo puro (--ref seed_puro com .bands).")
+        if "matriz_ref" in GX:
+            w(f"Gap do calculo puro {GX['matriz_ref'][1]} = {GX['matriz_ref'][0]:.4f} eV")
+        w("E_g^efetivo inclui os niveis do defeito (e o gap do sistema dopado); E_g^matriz e a distancia entre as bordas do hospedeiro.")
+    w("Obs.: bordas e gap vem so dos k-pontos do arquivo (caminho ou malha); N(E_F) depende de sigma e da malha k.")
     if groups:
         w("")
         w("OCUPACAO INTEGRADA DA PDOS ATE E_F (eletrons, soma sobre os atomos)")
@@ -4103,6 +4466,549 @@ def diff_report(base, a, G, st, arr, out, sgn):
     print(f" -> {out('diferenca_resumo.txt')}  (saldo {pos + neg:.3f} e, redistribuida {absT / 2:.3f} e, |p| {np.linalg.norm(dip):.3f} e*A)")
 
 
+# ---------------------------------------------------------------------------
+# Figuras de diferenca de densidade para artigos: mapas 2D nos planos (h k l)
+# pelo defeito (padrao (110) e (-110)) e isosuperficies 3D com os mesmos planos.
+# ---------------------------------------------------------------------------
+_DF_TXT = {
+    "pt": dict(defeito="defeito", puro="puro", plano="plano", iso="isosuperfície", acum="acúmulo", depl="depleção",
+               planos3d="planos", caixa="caixa"),
+    "en": dict(defeito="defect", puro="pristine", plano="plane", iso="isosurface", acum="accumulation", depl="depletion",
+               planos3d="planes", caixa="box"),
+    "es": dict(defeito="defecto", puro="puro", plano="plano", iso="isosuperficie", acum="acumulación", depl="agotamiento",
+               planos3d="planos", caixa="caja"),
+}
+
+
+_DF_CMAPS = {   # divergentes: azul = deplecao, branco = 0, vermelho = acumulo (iguais aos do site)
+    "vivo": ["#00007f", "#0000e6", "#2b6cff", "#9cc3ff", "#ffffff", "#ffaa9a", "#ff3a1f", "#d10000", "#7f0000"],
+}
+
+
+def _df_cmap(nome):
+    from matplotlib.colors import LinearSegmentedColormap
+    if nome in _DF_CMAPS:
+        return LinearSegmentedColormap.from_list(nome, _DF_CMAPS[nome], N=512)
+    return plt.get_cmap({"rdbu": "RdBu_r"}.get(nome, nome))
+
+
+def miller_tex(v, br="()"):
+    """Indices de Miller em mathtext: (1 -1 0) -> $(1\\bar{1}0)$."""
+    if v is None:
+        return ""
+    return "$" + (r"\langle" if br == "<>" else br[0]) + "".join(rf"\bar{{{-x}}}" if x < 0 else str(x) for x in v) + \
+        (r"\rangle" if br == "<>" else br[1]) + "$"
+
+
+def _df_periodo(L, e, nmax=4):
+    """Menor vetor da rede (supercelula) paralelo a e: periodo do mapa ao longo de e (A)."""
+    import itertools
+    best = np.inf
+    for ijk in itertools.product(range(-nmax, nmax + 1), repeat=3):
+        if not any(ijk):
+            continue
+        v = np.array(ijk, float) @ L; lv = np.linalg.norm(v)
+        if lv < best and abs(abs(v @ e) / lv - 1) < 2e-3:
+            best = lv
+    return best
+
+
+def _df_direcao(vec, B, nmax=6):
+    """Indices [u v w] (celula B) de uma direcao cartesiana, se houver um vetor pequeno paralelo."""
+    import itertools
+    e = vec / np.linalg.norm(vec); best = None
+    for uvw in itertools.product(range(-nmax, nmax + 1), repeat=3):
+        if not any(uvw) or np.gcd.reduce(uvw) != 1:
+            continue
+        c = np.array(uvw, float) @ B
+        if c @ e / np.linalg.norm(c) > 1 - 2e-3:
+            k = (sum(map(abs, uvw)), sum(x < 0 for x in uvw))
+            if best is None or k < best[0]:
+                best = (k, list(uvw))
+    return best[1] if best else None
+
+
+class _Amostrador:
+    """Interpolacao periodica da grade (spline cubica pelo scipy, ou trilinear sem ele)."""
+
+    def __init__(self, G, arr, ordem=3):
+        self.G, self.arr, self.inv, self.n = G, arr, np.linalg.inv(G["lat"]), np.array(G["n"])
+        self.coef, self.ordem = None, ordem
+        try:
+            from scipy.ndimage import spline_filter
+            self.coef = spline_filter(np.asarray(arr, float), order=ordem, mode="grid-wrap") if ordem > 1 else np.asarray(arr, float)
+        except Exception:
+            self.coef = None
+
+    def __call__(self, P):
+        F = P.reshape(-1, 3) @ self.inv
+        if self.coef is not None:
+            from scipy.ndimage import map_coordinates
+            v = map_coordinates(self.coef, (np.mod(F, 1) * self.n).T, order=self.ordem, mode="grid-wrap", prefilter=False)
+        else:
+            v = interp(self.G, self.arr, F)
+        return v.reshape(P.shape[:-1])
+
+
+def _df_atomos(st, p0, R):
+    """Imagens periodicas dos atomos: posicoes relativas a p0 (cartesianas) e indices; R (3x3) projeta no referencial local."""
+    F = np.mod(st["f"], 1.0)
+    img = np.array([[i, j, k] for i in range(-2, 3) for j in range(-2, 3) for k in range(-2, 3)], float)
+    P = ((F[None, :, :] + img[:, None, :]) @ st["lat"] - p0).reshape(-1, 3)
+    idx = np.tile(np.arange(len(F)), len(img))
+    return P @ R.T, P, idx
+
+
+def _df_elem(s):
+    m = re.match(r"[A-Z][a-z]?", str(s))
+    return m[0] if m else "X"
+
+
+DF_PREVIA = {"v": False}
+
+
+def _df_salvar(fig, nome, dpi, lista):
+    feitos = []
+    if DF_PREVIA["v"] and not getattr(fig, "_previa", False):
+        fig.text(0.5, 0.999, "PRÉVIA: células/geometrias diferentes (--diff-forcar) — não usar em publicação", ha="center", va="top",
+                 fontsize=7, color="#b00020", fontweight="bold"); fig._previa = True
+    for ext in lista:
+        k = dict(dpi=dpi, bbox_inches="tight", pad_inches=0.03)
+        if ext in ("tif", "tiff"):
+            k["pil_kwargs"] = {"compression": "tiff_lzw"}
+        if ext in ("jpg", "jpeg"):
+            k["pil_kwargs"] = {"quality": 95}
+        _savefig_original(fig, f"{nome}.{ext}", **k); feitos.append(ext)
+    return feitos
+
+
+def _df_poligonos_esfera(c, r, nu=18, nv=12):
+    u = np.linspace(0, 2 * np.pi, nu + 1); v = np.linspace(0, np.pi, nv + 1)
+    X = c[0] + r * np.outer(np.cos(u), np.sin(v)); Y = c[1] + r * np.outer(np.sin(u), np.sin(v)); Z = c[2] + r * np.outer(np.ones_like(u), np.cos(v))
+    P = np.stack([X, Y, Z], -1)
+    quads = np.stack([P[:-1, :-1], P[1:, :-1], P[1:, 1:], P[:-1, 1:]], 2).reshape(-1, 4, 3)
+    return quads
+
+
+def _df_poligonos_cilindro(a, b, r, nseg=10):
+    d = b - a; L = np.linalg.norm(d)
+    if L < 1e-6:
+        return np.zeros((0, 4, 3))
+    d = d / L; t = np.cross(d, [0, 0, 1.0])
+    if np.linalg.norm(t) < 1e-3:
+        t = np.cross(d, [0, 1.0, 0])
+    t /= np.linalg.norm(t); s = np.cross(d, t)
+    ang = np.linspace(0, 2 * np.pi, nseg + 1)
+    ring = np.array([r * (np.cos(x) * t + np.sin(x) * s) for x in ang])
+    return np.array([[a + ring[i], a + ring[i + 1], b + ring[i + 1], b + ring[i]] for i in range(nseg)])
+
+
+def _df_sombrear(polys, rgba, luz, amb=0.38):
+    """Sombreamento de Lambert (dos dois lados) + brilho especular leve, por poligono."""
+    v = polys
+    n = np.cross(v[:, 1] - v[:, 0], v[:, 2] - v[:, 0])
+    if v.shape[1] > 3:
+        n = n + np.cross(v[:, 2] - v[:, 0], v[:, 3] - v[:, 0])
+    nn = np.linalg.norm(n, axis=1, keepdims=True); n = np.divide(n, nn, out=np.zeros_like(n), where=nn > 0)
+    dif = np.abs(n @ luz)
+    spec = dif ** 24 * 0.22
+    out = rgba.copy()
+    out[:, :3] = np.clip(rgba[:, :3] * (amb + (1 - amb) * dif)[:, None] + spec[:, None], 0, 1)
+    return out
+
+
+def diff_figures(base, a, G, st, arr, out, sgn, nomes_sub=()):
+    """Mapas 2D de Delta rho nos planos (h k l) pelo defeito e isosuperficies 3D, prontos para artigo.
+
+    Saidas (prefixo <seed>_diferenca_):
+      plano_<hkl>.{png,pdf,svg,tiff} e .dat   mapa 2D de cada plano (dados x, y, Delta rho)
+      planos_2d.*                             os planos lado a lado, mesma escala de cor
+      3d_isosuperficie.*                      isosuperficies +/- iso com atomos e o contorno dos planos
+      3d_planos.*                             os planos coloridos por Delta rho em 3D
+      figura_artigo.*                         painel (a)-(d): 2D + 3D
+      3d_interativo.html                      cena 3D interativa (Plotly) para girar e exportar
+      iso_pos.obj / iso_neg.obj               malhas das isosuperficies (Blender, ParaView)
+      vesta.vasp                              Delta rho em formato CHGCAR (VESTA: Edit > Lattice Planes (110))
+      legenda.txt                             valores usados e legenda sugerida (PT/EN)
+    """
+    from matplotlib.colors import TwoSlopeNorm, SymLogNorm, to_rgba
+    from matplotlib.patches import Circle
+    from matplotlib.ticker import MultipleLocator, ScalarFormatter
+    T = _DF_TXT.get(LANG["v"], _DF_TXT["en"])
+    dpi = max(int(getattr(a, "diff_dpi", 600) or 600), 150)
+    fmts = [x.strip().lower() for x in (getattr(a, "diff_formatos", "png,pdf,svg,tiff") or "png").split(",") if x.strip()]
+    res = analyze_defect(st, None, "") if st["sp"] else {}
+    C = res.get("C") or {}
+    p0 = st["f"][C["atom"]] @ st["lat"] if "atom" in C else (np.array(C["f"]) @ st["lat"] if "f" in C else np.full(3, .5) @ st["lat"])
+    clab = st["label"][C["atom"]] if "atom" in C else C.get("label", "centro")
+    cel = _df_elem(st["sp"][C["atom"]]) if "atom" in C else ""
+    shell = res.get("shell") or []
+    r_shell = max((x["d"] for x in shell), default=0.0)
+    m = detect_multiplicity(st)
+    B = st["lat"] if getattr(a, "hkl_base", "base") == "super" else st["lat"] / np.array(m)[:, None]
+    planos = [parse_hkl(x) for x in (getattr(a, "diff_planes", None) or "1 1 0; -1 1 0").split(";") if x.strip()]
+    samp = _Amostrador(G, arr, 3)
+    rot = getattr(a, "diff_rotulos", "elemento")
+    escala = getattr(a, "diff_escala", "lin")
+    sub = " + ".join(os.path.basename(x) for x in nomes_sub) if nomes_sub else T["puro"]
+    expr = (rf"$\Delta\rho = \rho_{{\mathrm{{{T['defeito']}}}}} - \rho_{{\mathrm{{{T['puro']}}}}}$" if sgn > 0 else
+            rf"$\Delta\rho = \rho_{{\mathrm{{{T['puro']}}}}} - \rho_{{\mathrm{{{T['defeito']}}}}}$")
+    cbl = r"$\Delta\rho$ (e Å$^{-3}$)"
+    rc = {"font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9.5, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 7.5,
+          "axes.linewidth": 0.8, "xtick.direction": "in", "ytick.direction": "in", "xtick.major.size": 3,
+          "ytick.major.size": 3, "xtick.top": True, "ytick.right": True, "mathtext.default": "regular", "savefig.transparent": False,
+          "font.family": getattr(a, "font", None) or "DejaVu Sans"}
+    prefixo = lambda n: out(f"diferenca_{n}")
+    arquivos = []
+
+    # ---------------- 2D -------------------------------------------------------
+    mapas = []
+    for hk in planos:
+        pl, sec = oriented_plane(st, B, hk, p0)
+        e1, e2, nrm = pl["e1"], pl["e2"], pl["n"]
+        # eixo vertical: o que estiver mais perto de c (como nas figuras de rutilo); horizontal: o outro
+        if abs(e1 @ st["lat"][2]) / np.linalg.norm(st["lat"][2]) > abs(e2 @ st["lat"][2]) / np.linalg.norm(st["lat"][2]) + 1e-6:
+            e1, e2 = e2, e1; nrm = -nrm; u1, u2 = pl.get("u2"), pl.get("u1")
+        else:
+            u1, u2 = pl.get("u1"), pl.get("u2")
+        if e2 @ st["lat"][2] < -1e-6:
+            e2 = -e2; nrm = -nrm; u2 = [-x for x in u2] if u2 else None
+        jan = float(getattr(a, "diff_janela", 0) or 0)
+        hx = jan or min(6.0, 0.5 * _df_periodo(st["lat"], e1)); hy = jan or min(6.0, 0.5 * _df_periodo(st["lat"], e2))
+        hx, hy = (hx if np.isfinite(hx) else 6.0), (hy if np.isfinite(hy) else 6.0)
+        passo = float(getattr(a, "diff_passo", 0.02) or 0.02)
+        x = np.linspace(-hx, hx, int(round(2 * hx / passo)) + 1); y = np.linspace(-hy, hy, int(round(2 * hy / passo)) + 1)
+        P = p0 + x[None, :, None] * e1 + y[:, None, None] * e2
+        Z = samp(P)
+        R = np.array([e1, e2, nrm])
+        loc, cart, idx = _df_atomos(st, p0, R)
+        ok = (np.abs(loc[:, 2]) <= float(getattr(a, "diff_tol", 0.5))) & (np.abs(loc[:, 0]) <= hx + 0.3) & (np.abs(loc[:, 1]) <= hy + 0.3)
+        at = [(st["label"][i], _df_elem(st["sp"][i]), *loc[k, :2]) for k, i in zip(np.where(ok)[0], idx[ok])]
+        lab1 = miller_tex(u1, "[]") if u1 else "→"
+        lab2 = miller_tex(u2, "[]") if u2 else ("⊥ " + lab1)
+        nome_hkl = "".join(("m" + str(-v)) if v < 0 else str(v) for v in hk)
+        write_table(prefixo(f"plano_{nome_hkl}.dat"), [f"Delta rho no plano {miller_str(hk)} ({'supercelula' if a.hkl_base == 'super' else 'celula base'}) "
+                                                     f"pelo {clab}; x ao longo de {miller_str(u1, '[]') if u1 else 'e1'}, y ao longo de {miller_str(u2, '[]') if u2 else 'e2'}; origem no defeito",
+                                                     ("rho(defeito) - rho(puro)" if sgn > 0 else "rho(puro) - rho(defeito)") + " (e/A^3)"],
+                    ["x(A)", "y(A)", "delta_rho(e/A3)"], np.column_stack([np.tile(x[::2], len(y[::2])), np.repeat(y[::2], len(x[::2])), Z[::2, ::2].ravel()]), fmt="%.5e")
+        mapas.append(dict(hkl=hk, x=x, y=y, Z=Z, at=at, lab1=lab1, lab2=lab2, e1=e1, e2=e2, n=nrm, hx=hx, hy=hy, nome=nome_hkl, d=pl["d"]))
+    if not mapas:
+        return
+    todos = np.concatenate([np.abs(M["Z"]).ravel() for M in mapas])
+    lim = float(getattr(a, "diff_lim", 0) or 0) or float(f"{np.percentile(todos, float(getattr(a, 'diff_contraste', 99.0) or 99.0)):.2g}") or 1e-3
+    zmax = float(todos.max())
+    if zmax < 1e-6:
+        print(" AVISO: Delta rho ~ 0 nos planos: a densidade com defeito e a pura sao iguais? (confira --density e --puro)")
+    if escala == "symlog":
+        lt = lim / 50; norm2d = SymLogNorm(linthresh=lt, linscale=0.6, vmin=-max(zmax, lim), vmax=max(zmax, lim), base=10)
+    else:
+        norm2d = TwoSlopeNorm(0.0, -lim, lim)
+    niveis = [lim / 16 * 2 ** k for k in range(12) if lim / 16 * 2 ** k <= max(zmax, lim) * 1.0001]
+    cmap = _df_cmap(getattr(a, "diff_cmap", None) or "vivo")
+
+    def desenha2d(ax, M, painel=None, barra=False):
+        x, y, Z = M["x"], M["y"], M["Z"]
+        im = ax.imshow(Z, origin="lower", extent=(x[0], x[-1], y[0], y[-1]), cmap=cmap, norm=norm2d, interpolation="bilinear", rasterized=True)
+        ax.contour(x, y, Z, levels=niveis, colors="k", linewidths=0.45, linestyles="solid", alpha=0.65)
+        ax.contour(x, y, Z, levels=[-v for v in niveis[::-1]], colors="k", linewidths=0.45, linestyles="dashed", alpha=0.65)
+        # ligacoes do defeito com a 1a camada que esta no plano
+        if r_shell:
+            for lb, el, xa, ya in M["at"]:
+                d_ = np.hypot(xa, ya)
+                if 0.1 < d_ <= r_shell + 0.05:
+                    ax.plot([0, xa], [0, ya], color="k", lw=1.1, solid_capstyle="round", zorder=4)
+        for lb, el, xa, ya in sorted(M["at"], key=lambda t: COVR.get(t[1], 1.0)):
+            r = 0.16 + 0.22 * COVR.get(el, 1.0)
+            ax.add_patch(Circle((xa, ya), r, facecolor=CPKC.get(el, "#ff1493"), edgecolor="k", lw=0.6, zorder=5))
+            centro = abs(xa) < 1e-3 and abs(ya) < 1e-3
+            vizinho = 0.1 < np.hypot(xa, ya) <= r_shell + 0.05
+            if rot != "nenhum" and (centro or (vizinho and rot in ("elemento", "rotulo", "todos")) or rot == "todos"):
+                txt = lb if rot in ("rotulo", "todos") else el
+                ax.annotate(txt, (xa, ya), xytext=(0, r * 72 / 1.6 + 2) if not centro else (0, 0), textcoords="offset points",
+                            ha="center", va="bottom" if not centro else "center", fontsize=7.5 if not centro else 7, zorder=6,
+                            color="k", fontweight="bold" if centro else "normal",
+                            bbox=dict(boxstyle="round,pad=0.12", fc=(1, 1, 1, 0.72), ec="none") if not centro else None)
+        ax.set_xlim(x[0], x[-1]); ax.set_ylim(y[0], y[-1]); ax.set_aspect("equal")
+        ax.set_xlabel(f"{M['lab1']} (Å)"); ax.set_ylabel(f"{M['lab2']} (Å)")
+        ax.xaxis.set_major_locator(MultipleLocator(2)); ax.yaxis.set_major_locator(MultipleLocator(2))
+        tit = f"{T['plano']} {miller_tex(M['hkl'])}"
+        ax.set_title((f"({painel}) " if painel else "") + tit, fontsize=9.5, loc="left")
+        if barra:
+            asp_ = (y[-1] - y[0]) / (x[-1] - x[0])
+            cb = ax.figure.colorbar(im, ax=ax, fraction=0.046 * asp_, pad=0.03, extend="both" if (escala != "symlog" and zmax > lim) else "neither")
+            cb.set_label(cbl)
+        return im
+
+    with plt.rc_context(rc):
+        for M in mapas:
+            asp = M["hy"] / M["hx"]
+            fig, ax = plt.subplots(figsize=(4.0, 3.4 * asp + 0.75), constrained_layout=True)
+            desenha2d(ax, M, barra=True)
+            arquivos += [prefixo(f"plano_{M['nome']}")]; _df_salvar(fig, arquivos[-1], dpi, fmts); plt.close(fig)
+        # painel com os planos lado a lado (mesma escala de cor)
+        nP = len(mapas); asp = max(M["hy"] / M["hx"] for M in mapas)
+        fig, axs = plt.subplots(1, nP, figsize=(7.0, 7.0 / nP * asp + 0.9), constrained_layout=True, squeeze=False)
+        fig.get_layout_engine().set(wspace=0.06)
+        for k, (M, ax) in enumerate(zip(mapas, axs[0])):
+            im = desenha2d(ax, M, painel="abcdefgh"[k])
+        cb = fig.colorbar(im, ax=list(axs[0]), shrink=0.85, pad=0.015, extend="both" if (escala != "symlog" and zmax > lim) else "neither")
+        cb.set_label(cbl)
+        if escala != "symlog":
+            cb.formatter = ScalarFormatter(useMathText=True); cb.formatter.set_powerlimits((-2, 2)); cb.update_ticks()
+        arquivos += [prefixo("planos_2d")]; _df_salvar(fig, arquivos[-1], dpi, fmts); plt.close(fig)
+
+    # ---------------- 3D -------------------------------------------------------
+    modo3d = getattr(a, "diff_3d", "sim")
+    iso = None; obj = []
+    if modo3d != "nao":
+        try:
+            from skimage.measure import marching_cubes
+        except Exception:
+            marching_cubes = None
+            print(" AVISO: scikit-image ausente (pip install scikit-image): isosuperficies 3D so no VESTA/HTML sem malha")
+        n1 = mapas[0]["n"]; n2 = mapas[1]["n"] if len(mapas) > 1 else mapas[0]["e1"]
+        w = np.cross(n1, n2)
+        if np.linalg.norm(w) < 1e-3:
+            w = mapas[0]["e2"]
+        w = w / np.linalg.norm(w)
+        if w @ st["lat"][2] < 0:
+            w = -w
+        u = n1 - (n1 @ w) * w; u /= np.linalg.norm(u)
+        _du = _df_direcao(u, B)
+        if _du and sum(_du) < 0:
+            u = -u
+        v = np.cross(w, u)
+        Rl = np.array([u, v, w])
+        h = float(getattr(a, "diff_box", 0) or 0) or min(3.6, 0.5 * min(_df_periodo(st["lat"], u), _df_periodo(st["lat"], v), _df_periodo(st["lat"], w)))
+        h = h if np.isfinite(h) else 4.5
+        ng = int(np.clip(round(2 * h / 0.08) + 1, 41, 141)); s = np.linspace(-h, h, ng); ds = s[1] - s[0]
+        P = p0 + s[:, None, None, None] * u + s[None, :, None, None] * v + s[None, None, :, None] * w
+        V = samp(P)
+        iso = float(getattr(a, "diff_iso", 0) or 0) or float(f"{np.percentile(np.abs(V), 97.0):.2g}") or lim / 4
+        malhas = {}
+        if marching_cubes is not None:
+            for nome, nivel in (("pos", iso), ("neg", -iso)):
+                if (V > nivel).any() and (V < nivel).any():
+                    vt, fc, _, _ = marching_cubes(V, level=nivel, spacing=(ds, ds, ds))
+                    malhas[nome] = (vt - h, fc)
+        # atomos e ligacoes na caixa (referencial local)
+        loc, cart, idx = _df_atomos(st, p0, Rl)
+        dentro = np.all(np.abs(loc) <= h + 0.05, axis=1)
+        A3 = [(st["label"][i], _df_elem(st["sp"][i]), loc[k]) for k, i in zip(np.where(dentro)[0], idx[dentro])]
+        lig = []
+        for i in range(len(A3)):
+            for j in range(i + 1, len(A3)):
+                d_ = np.linalg.norm(A3[i][2] - A3[j][2])
+                if 0.3 < d_ <= (COVR.get(A3[i][1], 1.2) + COVR.get(A3[j][1], 1.2)) * 1.2:
+                    lig.append((A3[i][2], A3[j][2], A3[i][1], A3[j][1]))
+        # planos dentro da caixa: plano 1 e u = 0 (v, w); plano k contem w e a direcao d = n_k x w
+        quads_pl = []
+        npl = 181
+        for M in mapas[:2]:
+            nloc = Rl @ M["n"]; dd = np.cross(nloc, [0, 0, 1.0]); dd = dd / (np.linalg.norm(dd) or 1)
+            smax = h / max(abs(dd[0]), abs(dd[1]), 1e-6)
+            t = np.linspace(-smax, smax, npl); z = np.linspace(-h, h, npl)
+            Q = t[None, :, None] * dd + z[:, None, None] * np.array([0, 0, 1.0])
+            Zp = samp(p0 + Q @ Rl)
+            quads_pl.append((Q, Zp))
+        luz = np.array([-0.35, -0.55, 0.76]); luz /= np.linalg.norm(luz)
+        elev, azim = float(getattr(a, "diff_elev", 24)), float(getattr(a, "diff_azim", -58))
+        olho = np.array([np.cos(np.radians(elev)) * np.cos(np.radians(azim)), np.cos(np.radians(elev)) * np.sin(np.radians(azim)), np.sin(np.radians(elev))])
+        luz = 0.6 * olho + 0.4 * np.array([0, 0, 1.0]); luz /= np.linalg.norm(luz)
+        cor_pos, cor_neg = to_rgba(getattr(a, "diff_cor_pos", None) or cmap(0.88)), to_rgba(getattr(a, "diff_cor_neg", None) or cmap(0.12))
+
+        def poligonos_atomos(escala_r=1.0):
+            pol, cor = [], []
+            for lb, el, p in A3:
+                q = _df_poligonos_esfera(p, (0.10 + 0.17 * COVR.get(el, 1.0)) * escala_r)
+                pol.append(q); cor.append(np.tile(to_rgba(CPKC.get(el, "#ff1493")), (len(q), 1)))
+            for pa, pb, ea, eb in lig:
+                mid = (pa + pb) / 2
+                for x0, x1, el in ((pa, mid, ea), (mid, pb, eb)):
+                    q = _df_poligonos_cilindro(x0, x1, 0.045)
+                    pol.append(q); cor.append(np.tile(to_rgba(CPKC.get(el, "#888888")), (len(q), 1)))
+            return pol, cor
+
+        def cena(ax, iso_on=True, planos_on=False, contorno=True, alpha_iso=0.55, so_plano=None):
+            from mpl_toolkits.mplot3d.art3d import Poly3DCollection, Line3DCollection
+            nonlocal A3, lig
+            A3_, lig_ = A3, lig
+            if so_plano is not None:                      # so o plano escolhido e os atomos a ate 0,6 A dele
+                nl = Rl @ mapas[so_plano]["n"]
+                A3 = [t for t in A3_ if abs(t[2] @ nl) <= 0.6]
+                lig = [b for b in lig_ if abs(b[0] @ nl) <= 0.6 and abs(b[1] @ nl) <= 0.6]
+            pol, cor = poligonos_atomos()
+            A3, lig = A3_, lig_
+            pl_sel = quads_pl if so_plano is None else [quads_pl[so_plano]]
+            if iso_on:
+                for nome, c in (("pos", cor_pos), ("neg", cor_neg)):
+                    if nome in malhas:
+                        vt, fc = malhas[nome]; tri = vt[fc]
+                        pol.append(tri); cor.append(np.tile((*c[:3], alpha_iso), (len(tri), 1)))
+            if planos_on:
+                for Q, Zp in pl_sel:
+                    qd = np.stack([Q[:-1, :-1], Q[1:, :-1], Q[1:, 1:], Q[:-1, 1:]], 2).reshape(-1, 4, 3)
+                    zc = 0.25 * (Zp[:-1, :-1] + Zp[1:, :-1] + Zp[1:, 1:] + Zp[:-1, 1:]).ravel()
+                    cc = cmap(norm2d(zc)); cc[:, 3] = 0.93
+                    pol.append(qd); cor.append(cc)
+            # uniformiza: triangulos viram quadrilateros degenerados para ficar num so conjunto (ordem de profundidade correta)
+            P4 = [p if p.shape[1] == 4 else np.concatenate([p, p[:, 2:3]], 1) for p in pol if len(p)]
+            allp = np.concatenate(P4); allc = np.concatenate([c for p, c in zip(pol, cor) if len(p)])
+            allc = _df_sombrear(allp, allc, luz)
+            if planos_on:                                  # os planos coloridos nao recebem sombra forte
+                nplq = sum(len(Q[:-1, :-1].reshape(-1, 3)) for Q, _ in pl_sel)
+                allc[-nplq:, :3] = np.clip(np.concatenate([cmap(norm2d(0.25 * (Zp[:-1, :-1] + Zp[1:, :-1] + Zp[1:, 1:] + Zp[:-1, 1:]).ravel()))[:, :3]
+                                                           for Q, Zp in pl_sel]), 0, 1)
+            pc = Poly3DCollection(allp, facecolors=allc, edgecolors="none", linewidths=0, rasterized=True)
+            ax.add_collection3d(pc)
+            # aresta da caixa
+            cs = np.array([[i, j, k] for i in (-h, h) for j in (-h, h) for k in (-h, h)])
+            ar = [(cs[i], cs[j]) for i in range(8) for j in range(i + 1, 8) if np.sum(cs[i] != cs[j]) == 1]
+            ax.add_collection3d(Line3DCollection(ar, colors=(0.25, 0.25, 0.25, 0.7), linewidths=0.6))
+            if contorno:
+                for k_, (Q, _) in enumerate(quads_pl):
+                    if so_plano is not None and k_ != so_plano:
+                        continue
+                    b = np.array([Q[0, 0], Q[0, -1], Q[-1, -1], Q[-1, 0], Q[0, 0]])
+                    ax.plot(b[:, 0], b[:, 1], b[:, 2], color=("#444444"), lw=0.9, ls=(0, (4, 2)))
+                    ax.text(*(Q[-1, -1] + np.array([0, 0, 0.25])), miller_tex(mapas[k_]["hkl"]), fontsize=8, ha="center", zorder=60)
+            # triedro com as direcoes
+            o = np.array([-1.18 * h, -1.18 * h, -h]); L_ = 0.42 * h
+            for vec, cor_, nm, al in ((np.eye(3)[0], "#B22222", u, "left"), (np.eye(3)[1], "#228B22", v, "left"), (np.eye(3)[2], "#1F3F99", w, "right")):
+                ax.quiver(*o, *(vec * L_), color=cor_, lw=1.2, arrow_length_ratio=0.25, zorder=50)
+                dl = _df_direcao(nm, B)
+                ax.text(*(o + vec * L_ * 1.18 + np.array([0, 0, 0.12 * h * (vec[2] == 0)])), miller_tex(dl, "[]") if dl else "", fontsize=7, color=cor_, ha=al, va="bottom", zorder=60,
+                        bbox=dict(boxstyle="round,pad=0.1", fc=(1, 1, 1, 0.75), ec="none"))
+            ax.set_xlim(-1.18 * h, h); ax.set_ylim(-1.18 * h, h); ax.set_zlim(-h, h); ax.set_box_aspect((2.18, 2.18, 2.0))
+            ax.view_init(elev=elev, azim=azim); ax.set_axis_off()
+            try:
+                ax.set_proj_type("persp", focal_length=0.35)
+            except Exception:
+                pass
+
+        with plt.rc_context(rc):
+            from matplotlib.patches import Patch
+            fig = plt.figure(figsize=(3.6, 3.6)); ax = fig.add_subplot(111, projection="3d")
+            cena(ax, iso_on=True); fig.subplots_adjust(0, 0, 1, 1)
+            ax.legend(handles=[Patch(color=cor_pos, label=f"+{iso:.2g} e Å$^{{-3}}$ ({T['acum']})"),
+                               Patch(color=cor_neg, label=f"−{iso:.2g} e Å$^{{-3}}$ ({T['depl']})")],
+                      loc="upper center", fontsize=7, frameon=False, ncol=1, bbox_to_anchor=(0.5, 1.0))
+            arquivos += [prefixo("3d_isosuperficie")]; _df_salvar(fig, arquivos[-1], dpi, fmts); plt.close(fig)
+
+            fig = plt.figure(figsize=(4.1, 3.6)); ax = fig.add_subplot(111, projection="3d")
+            cena(ax, iso_on=False, planos_on=True); fig.subplots_adjust(0, 0, 0.86, 1)
+            sm = plt.cm.ScalarMappable(norm=norm2d, cmap=cmap); cax = fig.add_axes([0.86, 0.2, 0.025, 0.6])
+            cb = fig.colorbar(sm, cax=cax, extend="both" if (escala != "symlog" and zmax > lim) else "neither"); cb.set_label(cbl, fontsize=8)
+            cb.ax.tick_params(labelsize=7)
+            arquivos += [prefixo("3d_planos")]; _df_salvar(fig, arquivos[-1], dpi, fmts); plt.close(fig)
+
+            for k_, M in enumerate(mapas[:2]):              # um 3D por plano
+                fig = plt.figure(figsize=(4.1, 3.6)); ax = fig.add_subplot(111, projection="3d")
+                cena(ax, iso_on=False, planos_on=True, so_plano=k_); fig.subplots_adjust(0, 0, 0.86, 0.95)
+                ax.set_title(f"{T['plano']} {miller_tex(M['hkl'])}", fontsize=9.5, loc="left")
+                sm = plt.cm.ScalarMappable(norm=norm2d, cmap=cmap); cax = fig.add_axes([0.86, 0.2, 0.025, 0.6])
+                cb = fig.colorbar(sm, cax=cax, extend="both" if (escala != "symlog" and zmax > lim) else "neither"); cb.set_label(cbl, fontsize=8)
+                cb.ax.tick_params(labelsize=7)
+                arquivos += [prefixo(f"3d_plano_{M['nome']}")]; _df_salvar(fig, arquivos[-1], dpi, fmts); plt.close(fig)
+
+            # figura completa: (a)(b) planos 2D, (c) isosuperficie, (d) planos em 3D
+            asp = max(M["hy"] / M["hx"] for M in mapas[:2])
+            fig = plt.figure(figsize=(7.2, 7.2 / 2 * asp + 3.5))
+            gs = fig.add_gridspec(2, 3, width_ratios=[1, 1, 0.045], height_ratios=[asp * 1.05, 1.0], hspace=0.10, wspace=0.30,
+                                  left=0.07, right=0.93, top=0.96, bottom=0.03)
+            for k, M in enumerate(mapas[:2]):
+                im = desenha2d(fig.add_subplot(gs[0, k]), M, painel="ab"[k])
+            cb = fig.colorbar(im, cax=fig.add_subplot(gs[0, 2]), extend="both" if (escala != "symlog" and zmax > lim) else "neither"); cb.set_label(cbl)
+            if escala != "symlog":
+                cb.formatter = ScalarFormatter(useMathText=True); cb.formatter.set_powerlimits((-2, 2)); cb.update_ticks()
+            ax = fig.add_subplot(gs[1, 0], projection="3d"); cena(ax, iso_on=True)
+            ax.set_title(f"(c) {T['iso']} ±{iso:.2g} e Å$^{{-3}}$", fontsize=9.5, loc="left", y=0.98)
+            ax = fig.add_subplot(gs[1, 1], projection="3d"); cena(ax, iso_on=False, planos_on=True)
+            ax.set_title(f"(d) {T['planos3d']} " + " + ".join(miller_tex(M["hkl"]) for M in mapas[:2]), fontsize=9.5, loc="left", y=0.98)
+            arquivos += [prefixo("figura_artigo")]; _df_salvar(fig, arquivos[-1], dpi, fmts); plt.close(fig)
+
+        # malhas para Blender/ParaView, em coordenadas cartesianas absolutas (A)
+        for nome, (vt, fc) in malhas.items():
+            fn = prefixo(f"iso_{nome}.obj"); W_ = vt @ Rl + p0
+            with open(fn, "w") as fh:
+                fh.write(f"# BrUMaRe: isosuperficie {'+' if nome == 'pos' else '-'}{iso:.4g} e/A^3 de Delta rho ({base}); coordenadas cartesianas (A)\n")
+                np.savetxt(fh, W_, fmt="v %.5f %.5f %.5f"); np.savetxt(fh, fc + 1, fmt="f %d %d %d")
+            obj.append(fn)
+        _df_html(prefixo("3d_interativo.html"), base, malhas, A3, lig, quads_pl, mapas, iso, lim, norm2d, cmap, h, cor_pos, cor_neg, B, Rl)
+
+    # Delta rho para o VESTA (os planos (110) e (-110) saem em Edit > Lattice Planes)
+    try:
+        write_chgcar(prefixo("vesta.vasp"), st, G, arr, title=f"BrUMaRe Delta rho {base}")
+    except Exception as e:
+        print(f" AVISO: CHGCAR da diferenca nao gravado ({e})")
+    sent = "rho(defeito) - rho(puro)" if sgn > 0 else "rho(puro) - rho(defeito)"
+    hkls = ", ".join(miller_str(M["hkl"]) for M in mapas)
+    L_ = [f"FIGURAS DA DIFERENCA DE DENSIDADE: {base}", "=" * 72,
+          f"Delta rho = {sent}; subtraido: {sub}",
+          f"Centro dos planos e da caixa: {clab}  (cartesiano {np.round(p0, 4)} A)",
+          f"Planos: {hkls} (indices da {'supercelula' if a.hkl_base == 'super' else 'celula base'}; d = " + ", ".join(f"{M['d']:.4f}" for M in mapas) + " A)",
+          f"Escala de cor 2D: {'linear' if escala != 'symlog' else 'simlog'} +/-{lim:.3g} e/A^3 (max |Delta rho| nos planos {zmax:.3g}); "
+          f"contornos em +/-{', '.join(f'{x:.3g}' for x in niveis)} e/A^3 (cheio +, tracejado -)",
+          (f"Isosuperficies 3D: +/-{iso:.3g} e/A^3 em caixa de {2 * h:.1f} A de lado" if iso else "3D: desativado"), "",
+          "Legenda sugerida (PT):",
+          f"  Diferença de densidade de carga, Δρ = {sent.replace('rho', 'ρ')}, para {base}. (a,b) Mapas de Δρ nos planos "
+          f"{hkls} que passam pelo {clab}; vermelho indica acúmulo e azul depleção de elétrons; contornos cheios (tracejados) "
+          f"marcam valores positivos (negativos) em ±{lim / 16:.2g}×2ⁿ e Å⁻³. "
+          + (f"(c) Isossuperfícies de ±{iso:.2g} e Å⁻³. (d) Os mesmos planos em 3D. " if iso else ""),
+          "Suggested caption (EN):",
+          f"  Charge-density difference, Δρ = {sent.replace('rho', 'ρ').replace('defeito', 'defect').replace('puro', 'pristine')}, for {base}. (a,b) Δρ maps on the "
+          f"{hkls} planes through {clab}; red denotes electron accumulation and blue depletion; solid (dashed) contours mark "
+          f"positive (negative) values at ±{lim / 16:.2g}×2ⁿ e Å⁻³. " + (f"(c) Isosurfaces at ±{iso:.2g} e Å⁻³. (d) The same planes in 3D." if iso else ""),
+          "", "Arquivos:"] + [f"  {os.path.basename(x)}.{{{','.join(fmts)}}}" for x in arquivos] + \
+         [f"  {os.path.basename(prefixo('plano_' + M['nome'] + '.dat'))}" for M in mapas] + [f"  {os.path.basename(x)}" for x in obj] + \
+         ([f"  {os.path.basename(prefixo('3d_interativo.html'))}"] if iso else []) + [f"  {os.path.basename(prefixo('vesta.vasp'))}  (VESTA: Edit > Lattice Planes)"]
+    open(prefixo("legenda.txt"), "w", encoding="utf-8").write("\n".join(L_) + "\n")
+    print(f" -> {prefixo('figura_artigo')}.{fmts[0]}  (planos {hkls}; cor +/-{lim:.3g} e/A^3" + (f"; iso +/-{iso:.3g} e/A^3" if iso else "") + f"; {dpi} dpi; {', '.join(fmts)})")
+
+
+def _df_html(fn, base, malhas, A3, lig, quads_pl, mapas, iso, lim, norm2d, cmap, h, cor_pos, cor_neg, B, Rl):
+    """Cena 3D interativa (Plotly): isosuperficies, planos coloridos por Delta rho, atomos e ligacoes."""
+    from matplotlib.colors import to_hex
+    tr = []
+    for nome, c in (("pos", cor_pos), ("neg", cor_neg)):
+        if nome in malhas:
+            vt, fc = malhas[nome]
+            tr.append(dict(type="mesh3d", x=np.round(vt[:, 0], 3).tolist(), y=np.round(vt[:, 1], 3).tolist(), z=np.round(vt[:, 2], 3).tolist(),
+                           i=fc[:, 0].tolist(), j=fc[:, 1].tolist(), k=fc[:, 2].tolist(), color=to_hex(c), opacity=0.55, flatshading=False,
+                           name=f"{'+' if nome == 'pos' else '−'}{iso:.2g} e/Å³", showlegend=True, hoverinfo="name",
+                           lighting=dict(ambient=0.45, diffuse=0.75, specular=0.25, roughness=0.6), legendgroup="iso"))
+    cs = [[0, to_hex(cmap(0.0))]] + [[t, to_hex(cmap(t))] for t in np.linspace(0.05, 0.95, 19)] + [[1, to_hex(cmap(1.0))]]
+    vmin, vmax = float(norm2d.vmin), float(norm2d.vmax)
+    for k, (Q, Zp) in enumerate(quads_pl):
+        hk = mapas[k]["hkl"]
+        tr.append(dict(type="surface", x=np.round(Q[..., 0], 3).tolist(), y=np.round(Q[..., 1], 3).tolist(), z=np.round(Q[..., 2], 3).tolist(),
+                       surfacecolor=np.round(np.clip(Zp, vmin, vmax), 6).tolist(), cmin=vmin, cmax=vmax, colorscale=cs, opacity=0.92,
+                       showscale=(k == 0), colorbar=dict(title=dict(text="Δρ (e/Å³)"), len=0.6, thickness=14),
+                       name="(" + "".join(("-" + str(-x)) if x < 0 else str(x) for x in hk) + ")", showlegend=True, visible="legendonly" if k > 1 else True,
+                       hovertemplate="Δρ = %{surfacecolor:.3e}<extra>%{fullData.name}</extra>"))
+    for el in sorted({e for _, e, _ in A3}):
+        P = np.array([p for _, e, p in A3 if e == el]); labs = [lb for lb, e, _ in A3 if e == el]
+        tr.append(dict(type="scatter3d", mode="markers", x=P[:, 0].round(3).tolist(), y=P[:, 1].round(3).tolist(), z=P[:, 2].round(3).tolist(),
+                       text=labs, hoverinfo="text", name=el, marker=dict(size=4 + 9 * COVR.get(el, 1.0), color=CPKC.get(el, "#ff1493"), line=dict(color="#222", width=1))))
+    bx, by, bz = [], [], []
+    for pa, pb, _, _ in lig:
+        bx += [pa[0], pb[0], None]; by += [pa[1], pb[1], None]; bz += [pa[2], pb[2], None]
+    tr.append(dict(type="scatter3d", mode="lines", x=bx, y=by, z=bz, line=dict(color="#555", width=5), hoverinfo="skip", name="ligações"))
+    rot = lambda vec: (lambda d: "[" + "".join(("-" + str(-x)) if x < 0 else str(x) for x in d) + "]" if d else "")(_df_direcao(vec, B))
+    ax = lambda t: dict(title=dict(text=t), range=[-h, h], showbackground=False, zeroline=False, gridcolor="#ddd")
+    lay = dict(title=dict(text=f"Δρ — {base}"), scene=dict(xaxis=ax(rot(Rl[0]) + " (Å)"), yaxis=ax(rot(Rl[1]) + " (Å)"), zaxis=ax(rot(Rl[2]) + " (Å)"),
+                                                          aspectmode="cube", camera=dict(eye=dict(x=1.5, y=-1.6, z=0.9))),
+               paper_bgcolor="#fff", margin=dict(l=0, r=0, t=40, b=0), legend=dict(x=0.01, y=0.98))
+    cfg = dict(displaylogo=False, responsive=True, toImageButtonOptions=dict(format="png", filename=f"{base}_diferenca_3d", width=1600, height=1400, scale=3))
+    html = ("<!doctype html><html lang='pt'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+            f"<title>Δρ 3D — {base}</title><script src='https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly.min.js'></script>"
+            "<style>html,body{margin:0;height:100%;background:#fff;font-family:system-ui,sans-serif}#g{width:100%;height:100%}"
+            "p{position:fixed;bottom:6px;left:10px;margin:0;font-size:12px;color:#555}</style></head><body><div id='g'></div>"
+            "<p>BrUMaRe · arraste para girar · câmera no menu → PNG em alta resolução (escala 3)</p><script>"
+            f"Plotly.newPlot('g',{json.dumps(tr, separators=(',', ':'))},{json.dumps(lay)},{json.dumps(cfg)});</script></body></html>")
+    open(fn, "w", encoding="utf-8").write(html)
+
+
 def convert_input(x):
     """Seed (virtual, se for VASP/SIESTA/QE/ORCA), seed da DOS e programa de um calculo."""
     code = detect_code(x)
@@ -4128,6 +5034,12 @@ def compare_report(items, a, outdir):
         name = os.path.basename(os.path.normpath(x)) if code == "VASP" else os.path.basename(seed)
         R = dict(nome=name, programa=code)
         st = struct_of(seed)
+        try:                                                    # nome pelo sistema (átomos da célula), não pelo arquivo
+            _I = ident_comp([str(x) for x in st["sp"]]) if st else None
+            if _I:
+                R.update(nome=f"{_I['rotulo']} [{name}]", formula=_I["cel"], arquivos=name)
+        except Exception:
+            pass
         if st is not None and st["sp"]:
             cnt = st["count"]; mass = sum(st["masses"].get(s_, MASS.get(re.match(r"[A-Z][a-z]?", s_)[0], 0)) for s_ in st["sp"])
             lens = np.linalg.norm(st["lat"], axis=1)
@@ -4152,28 +5064,30 @@ def compare_report(items, a, outdir):
             R.update(EF_up=ef[0], gap_up=ed[0]["gap"], tipo_gap=" / ".join(f"{'direto' if e_['direct'] else 'indireto'} {e_['vkl']}->{e_['ckl']}" for e_ in ed))
             if ns == 2:
                 R.update(EF_down=ef[1], gap_down=ed[1]["gap"])
-                R["gap_total"] = min(e_["cbm"] - ef[s_] for s_, e_ in enumerate(ed)) - max(e_["vbm"] - ef[s_] for s_, e_ in enumerate(ed))
+                R["gap_total"] = min(e_["cbm"] for e_ in ed) - max(e_["vbm"] for e_ in ed)   # energias absolutas
             else:
                 R["gap_total"] = ed[0]["gap"]
-            meshonly = B.get("pre") is not None and labels and labels[0] == "k1"
+            meshonly = (B.get("pre") is not None and labels and labels[0] == "k1") or (B.get("pre") is None and eh_malha(B["kfrac"], lat))
+            if meshonly:
+                R["tipo_gap"] = R["tipo_gap"] + " (malha do SCF)"
             if not meshonly:
-                bandsets.append((name, dist, ticks, labels, [B["eig"][s_] * HA2EV - ef[s_] for s_ in range(ns)], R["gap_total"]))
+                efc_ = float(np.mean(ef))          # referencia comum aos dois spins (E_F medio), como no grafico principal
+                bandsets.append((name, dist, ticks, labels, [B["eig"][s_] * HA2EV - efc_ for s_ in range(ns)], R["gap_total"]))
             D = read_bands(dseed + ".bands") if dseed else B
             P = read_pdos_bin((dseed or seed) + ".pdos_bin") if _vexists((dseed or seed) + ".pdos_bin") else None
             egrid = np.arange(a.ymin - 2, a.ymax + 2 + a.de, a.de)
-            efd = [x_ * HA2EV for x_ in D["hdr"]["efermi"]]
+            efd = [x_ * HA2EV for x_ in D["hdr"]["efermi"]]; efc = float(np.mean(efd))   # eixo comum aos dois spins
             dos = []
             for s_ in range(ns):
                 if P is not None and P.get("curves") is not None:
                     Cv = P["curves"]; sc = min(s_, Cv["ns"] - 1)
-                    dos.append(np.interp(egrid + efd[s_], Cv["E"], Cv["data"][:, sc, :].sum(axis=0), left=0, right=0))
+                    dos.append(np.interp(egrid + efc, Cv["E"], Cv["data"][:, sc, :].sum(axis=0), left=0, right=0))
                 else:
-                    dos.append(gaussian_dos(D["eig"][s_] * HA2EV - efd[s_], D["kw"], None, egrid, a.sigma)[0])
-            i0 = int(np.argmin(np.abs(egrid)))
-            nef = [d_[i0] for d_ in dos]
+                    dos.append(gaussian_dos(D["eig"][s_] * HA2EV - efc, D["kw"], None, egrid, a.sigma)[0])
+            nef = [d_[int(np.argmin(np.abs(egrid - (efd[s_] - efc))))] for s_, d_ in enumerate(dos)]   # N(E_F) no E_F de cada spin
             R["N_EF"] = sum(nef)
             if ns == 2:
-                R["polarizacao"] = 100 * (nef[0] - nef[1]) / sum(nef) if sum(nef) > 0.05 else np.nan
+                R["polarizacao"] = 100 * (nef[0] - nef[1]) / sum(nef) if sum(nef) > 0.05 and any(e_["inside"] for e_ in ed) else np.nan
             curves.append((name, egrid, dos))
         info = _virt(seed + ".castep", "extra") or read_castep_extra(seed + ".castep")
         if info.get("info", {}).get("functional"):
@@ -4203,7 +5117,7 @@ def compare_report(items, a, outdir):
             for s_, d_ in enumerate(ds):
                 ax.plot(eg, -d_ if s_ == 1 else d_, color=cor[i % len(cor)], lw=1.3, label=nm if s_ == 0 else None)
         ax.axvline(0, color="gray", ls="--", lw=0.8); ax.axhline(0, color="k", lw=0.6)
-        ax.set_xlim(a.ymin, a.ymax); ax.set_xlabel(r"E $-$ E$_F$ de cada calculo (eV)"); ax.set_ylabel("DOS (estados/eV)  [down < 0]"); ax.legend()
+        ax.set_xlim(a.ymin, a.ymax); ax.set_xlabel(r"E $-$ E$_F$ de cada calculo (eV; E$_F$ medio se E$_{F\uparrow}\neq$E$_{F\downarrow}$)"); ax.set_ylabel("DOS (estados/eV)  [down < 0]"); ax.legend()
         fig.tight_layout(); fig.savefig(out(f"comparacao_dos.{a.format}"), dpi=a.dpi); plt.close(fig)
     if bandsets:
         nb_ = len(bandsets)
@@ -4239,6 +5153,7 @@ def main(argv=None):
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     p.add_argument("seed", nargs="?", help="seedname (ex: mgh2_Fe) ou o arquivo .bands. "
                    "Se omitido, procura um .bands na pasta atual")
+    p.add_argument("--log", "--novidades", dest="log", nargs="?", const="todas", metavar="VERSAO", help="mostra o historico de versoes (todas, ou so a VERSAO pedida, ex.: --log 2.0.1), e sai")
     p.add_argument("--sobre", action="store_true", help="mostra autor, links e como citar o BrUMaRe, e sai")
     p.add_argument("--idioma", "--lang", choices=IDIOMAS, help="idioma do --sobre, do rodapé e do como_citar.txt: pt, en, es, fr, it ou la (latim)")
     p.add_argument("--comparar", metavar="A,B,...", help="compara calculos de qualquer programa (seeds do CASTEP/SIESTA ou pastas do VASP), como a aba Comparacao do site")
@@ -4273,6 +5188,8 @@ def main(argv=None):
                    help="referencia de energia: 'original' (padrao) = energias do programa, sem deslocar, com linha "
                    "traco-ponto em E_F; 'spin' = E - E_F de cada canal; 'up'/'down'/'mean' = E - E_F comum; "
                    "'none' = energias absolutas sem linha de E_F rotulada")
+    p.add_argument("--ef-zero", action="store_true",
+                   help="poe o nivel de Fermi em 0 eV nas bandas, DOS e PDOS (E - E_F medio; escolha outro E_F com --fermi-ref); sem esta opcao as energias ficam como o programa escreveu")
     p.add_argument("--labels", help="rotulos dos pontos k, ex: G,X,M,G,Z,R,A,Z")
     p.add_argument("--dpi", type=int, default=300)
     p.add_argument("--width", type=float, default=8.0)
@@ -4326,6 +5243,28 @@ def main(argv=None):
     d.add_argument("--diff-sign", choices=["defeito-puro", "puro-defeito"], default="defeito-puro",
                    help="sentido das diferencas (--field diff e --vesta)")
     d.add_argument("--chgcar-spin", action="store_true", help="com --chgcar e --field rho: inclui a densidade de spin como 2o bloco")
+    f = p.add_argument_group("diferenca de densidade: figuras para artigo (2D nos planos e 3D)")
+    f.add_argument("--puro", help="densidade do material puro (mesma celula): atalho para --field diff --subtract <arquivo>")
+    f.add_argument("--diff-planes", default="1 1 0; -1 1 0", help="planos (h k l) pelo defeito para os mapas 2D e a cena 3D (padrao '1 1 0; -1 1 0')")
+    f.add_argument("--diff-lim", type=float, default=0.0, help="limite da escala de cor 2D (e/A^3); 0 = automatico (percentil 99)")
+    f.add_argument("--diff-iso", type=float, default=0.0, help="valor da isosuperficie 3D (e/A^3); 0 = automatico (percentil 97 na caixa)")
+    f.add_argument("--diff-box", type=float, default=0.0, help="meia aresta da caixa 3D (A); 0 = automatico (ate 4.5 A)")
+    f.add_argument("--diff-janela", type=float, default=0.0, help="meia largura dos mapas 2D (A); 0 = automatico (ate 6 A, meio periodo)")
+    f.add_argument("--diff-passo", type=float, default=0.02, help="passo da amostragem dos mapas 2D (A)")
+    f.add_argument("--diff-escala", choices=["lin", "symlog"], default="lin", help="escala de cor 2D: linear ou logaritmica simetrica")
+    f.add_argument("--diff-cmap", default="vivo", help="mapa de cores divergente: vivo (azul-branco-vermelho, padrao), bwr, RdBu_r, coolwarm, PuOr_r ou outro do matplotlib")
+    f.add_argument("--diff-contraste", type=float, default=99.0, help="percentil de |Delta rho| que define o limite automatico da cor (menor = cores mais fortes; ex: 98, 95)")
+    f.add_argument("--diff-rotulos", choices=["elemento", "rotulo", "todos", "nenhum"], default="elemento", help="rotulos dos atomos nos mapas 2D")
+    f.add_argument("--diff-tol", type=float, default=0.5, help="distancia maxima (A) de um atomo ao plano para aparecer no mapa 2D")
+    f.add_argument("--diff-3d", choices=["sim", "nao"], default="sim", help="gerar a cena 3D (isosuperficies, planos, HTML, OBJ)")
+    f.add_argument("--diff-elev", type=float, default=24.0, help="elevacao da camera 3D (graus)")
+    f.add_argument("--diff-azim", type=float, default=-58.0, help="azimute da camera 3D (graus)")
+    f.add_argument("--diff-cor-pos", default=None, help="cor da isosuperficie positiva (padrao: o vermelho do mapa de cores)")
+    f.add_argument("--diff-cor-neg", default=None, help="cor da isosuperficie negativa (padrao: o azul do mapa de cores)")
+    f.add_argument("--diff-dpi", type=int, default=600, help="resolucao das figuras para artigo")
+    f.add_argument("--diff-formatos", default="png,pdf,svg,tiff", help="formatos das figuras para artigo")
+    f.add_argument("--sem-diff-figs", dest="diff_figs", action="store_false", help="nao gerar as figuras para artigo da diferenca")
+    f.add_argument("--diff-forcar", action="store_true", help="calcula Delta rho mesmo com celulas diferentes (mapeamento fracionario; nao recomendado para publicacao)")
     g.add_argument("--dS", type=float, default=130.7, help="entropia de dessorcao (J/mol K) para T_d = dH/dS")
     g.add_argument("--h-less", help="seed da estrutura com H a menos (energia de remocao de H)")
     g.add_argument("--no-defect", action="store_true", help="nao fazer a analise de defeito")
@@ -4339,6 +5278,10 @@ def main(argv=None):
             LANG["v"] = _x.split("=", 1)[1]
     _ajuda_traduzida(p)
     a = p.parse_args(argv)
+    if getattr(a, "ef_zero", False) and a.fermi_ref == "original":
+        a.fermi_ref = "mean"
+    if getattr(a, "puro", None):                           # --puro X  ==  --field diff --subtract X[,...]
+        a.field = "diff"; a.subtract = ",".join(x for x in (a.puro, a.subtract) if x)
     _fm = [x.strip().lower().replace("jpeg", "jpg") for x in a.format.split(",") if x.strip()] or ["png"]
     FMTS.update(lista=list(dict.fromkeys(_fm)), q=max(10, min(100, a.qualidade)))
     a.format = FMTS["lista"][0]
@@ -4353,6 +5296,14 @@ def main(argv=None):
         return
     if a.idioma:
         LANG["v"] = a.idioma
+    if a.log:
+        sel = [v for v in HISTORICO if a.log == "todas" or v["versao"].startswith(a.log)]
+        if not sel:
+            print(f" versao {a.log} nao encontrada; versoes: " + ", ".join(v["versao"] for v in HISTORICO)); return
+        for v in sel:
+            print(f"{NOME} {v['versao']}" + (f" ({v['data']})" if v["data"] else ""))
+            print("\n".join("  - " + x for x in v["itens"]) + "\n")
+        return
     if a.sobre:
         print(sobre_texto())
         return
@@ -4438,6 +5389,9 @@ def main(argv=None):
             labels = ul if len(ul) == len(labels) else labels
     else:
         dist, ticks, labels, typ = kpath(B["kfrac"], lat, a.labels)
+        if eh_malha(B["kfrac"], lat):
+            MALHA["v"] = True; a.no_fatbands = True
+            typ = f"{typ}; k-pontos = malha do SCF ({len(B['kfrac'])} pontos), nao um caminho"
     ef_ha = h["efermi"]
     ef_ev = [x * HA2EV for x in ef_ha]
 
@@ -4457,9 +5411,17 @@ def main(argv=None):
     ylab = "E (eV)" if (EIXO["orig"] or not shifted) else r"E $-$ E$_F$ (eV)"
 
     print("=" * 70)
-    print(f" Sistema: {base}   | especies: {', '.join(species)}")
+    try:
+        _st = read_cell_struct(cellf); FORMULA["ident"] = ident_comp(list(_st["sp"])); FORMULA["v"] = FORMULA["ident"]["rotulo"]
+    except Exception:
+        FORMULA.update(v="", ident=None)
+    print(f" Sistema: {ident_texto(FORMULA['ident'], base)}   | especies: {', '.join(species)}")
     print(f" k-pontos: {h['nk']}  | spins: {ns}  | bandas: {h['neig']}")
-    print(f" Rede: {typ}  | caminho: {' - '.join(labels)}")
+    print(f" Rede: {typ}" + ("" if MALHA["v"] else f"  | caminho: {' - '.join(labels)}"))
+    if MALHA["v"]:
+        print(f" AVISO: {base}.bands traz os k-pontos da malha do SCF, nao um caminho de alta simetria. A estrutura de\n"
+              "        bandas NAO e desenhada (seria uma linha sem sentido fisico); a DOS, o gap na malha e E_F sao validos.\n"
+              "        Para as bandas: CASTEP com TASK : SPECTRAL, SPECTRAL_TASK : BANDSTRUCTURE e SPECTRAL_KPOINT_PATH no .cell.")
     for s in range(ns):
         print(f" E_F spin {SPIN_TAG[s] if ns == 2 else ''}: {ef_ha[s]:.6f} Ha = "
               f"{ef_ev[s]:.4f} eV  (valor do {CODE['name']}, nao recalculado)")
@@ -4471,18 +5433,19 @@ def main(argv=None):
             print(f" -> {fn}")
 
     tag = (lambda s: "_" + SPIN_TAG[s]) if ns == 2 else (lambda s: "")
-    for s in range(ns):
+    for s in range(ns if not MALHA["v"] else 0):
         fn = out(f"bands{tag(s)}.dat")
         write_bands_dat(fn, dist, E[s], ticks, labels, ef_ev[s], shifted, ref[s])
         print(f" -> {fn}")
-    with open(out("kticks.dat"), "w", encoding="utf-8") as f:
-        f.write("# Pontos de alta simetria (linhas verticais e rotulos do eixo k)\nrotulo\tk(1/A)\n")
-        for l, t in zip(labels, ticks):
-            f.write(f"{l}\t{t:.6f}\n")
+    if not MALHA["v"]:
+        with open(out("kticks.dat"), "w", encoding="utf-8") as f:
+            f.write("# Pontos de alta simetria (linhas verticais e rotulos do eixo k)\nrotulo\tk(1/A)\n")
+            for l, t in zip(labels, ticks):
+                f.write(f"{l}\t{t:.6f}\n")
 
     cu, cd = "#1f4e9c", "#c0392b"
     # bandas: um painel por spin
-    for s in range(ns):
+    for s in range(ns if not MALHA["v"] else 0):
         fig, ax = plt.subplots(figsize=(a.width * 0.75, a.height))
         plot_bands(ax, dist, E[s], cu if s == 0 else cd)
         deco_bands(ax, dist, ticks, labels, a.ymin, a.ymax, ylab)
@@ -4490,7 +5453,7 @@ def main(argv=None):
             ax.set_title(f"Spin {SPIN_TAG[s]}")
         fig.savefig(out(f"bands{tag(s)}.{a.format}"), dpi=a.dpi)
         plt.close(fig)
-    if ns == 2:
+    if ns == 2 and not MALHA["v"]:
         fig, axs = plt.subplots(1, 2, figsize=(a.width * 1.2, a.height), sharey=True)
         for s in range(2):
             plot_bands(axs[s], dist, E[s], cu if s == 0 else cd)
@@ -4621,6 +5584,8 @@ def main(argv=None):
         except Exception:
             st_zb = None
         bz_relatorio(lat, base, a, out, st=st_zb)
+    _ref = a.ref or (os.path.splitext(a.puro)[0] if getattr(a, "puro", None) else None)
+    GAPS_CTX.update(P=P, O=O, seed=seed, ref=_ref if _ref and (_vexists(_ref + ".bands") or _vexists(_ref + ".cell") or _vexists(_ref + ".castep")) else None)
     write_summary(out("resumo.txt"), base, D is not B and dseed or base, B, D, X, species, lat, typ,
                   dist, ticks, labels, ef_ha, ef_ev, egrid, dos_tot, dos_g, groups, efpos,
                   sites, a)
@@ -4631,7 +5596,7 @@ def main(argv=None):
     elements = [g["el"] for g in groups if g["cat"] == "el"]
     ecolor = {el: COLORS[i % len(COLORS)] for i, el in enumerate(elements)}
 
-    def panel(ax, curves, fill=True):
+    def panel(ax, curves, fill=True, rotulo_ef=True):
         """curves: lista de (array_por_spin, label, cor). up +, down -."""
         lim = 0
         for ys, lab, col in curves:
@@ -4646,7 +5611,7 @@ def main(argv=None):
         lim = lim * 1.1 if lim > 0 else 1
         ax.set_ylim(-lim if ns == 2 else 0, lim)
         if EIXO["orig"]:
-            linha_ef(ax, "x")
+            linha_ef(ax, "x", rotulo=rotulo_ef)                  # valor de E_F escrito uma vez só na figura
         else:
             ax.axvline(efx, color="gray", ls="--", lw=0.9)
         ax.axhline(0, color="k", lw=0.6)
@@ -4664,9 +5629,8 @@ def main(argv=None):
                                 figsize=(a.width, max(a.height * 0.6,
                                                       2.2 * len(panels))))
         axs = np.atleast_1d(axs)
-        for ax, (tt, curves) in zip(axs, panels):
-            panel(ax, curves)
-            ax.set_ylabel("PDOS")
+        for k, (ax, (tt, curves)) in enumerate(zip(axs, panels)):
+            panel(ax, curves, rotulo_ef=(k == 0))                     # painéis empilhados: eixo y sem rótulo
             if tt:
                 ax.text(0.01, 0.95, tt, transform=ax.transAxes, va="top",
                         fontsize=a.fontsize - 2, fontweight="bold")
@@ -4749,7 +5713,8 @@ def main(argv=None):
     ax2.set_xlabel("DOS" + ("\n\u2190 down | up \u2192" if ns == 2 else ""))
     ax2.legend(loc="upper right", fontsize=a.fontsize - 4)
     fig.subplots_adjust(wspace=0.04)
-    fig.savefig(out(f"bands_dos.{a.format}"), dpi=a.dpi)
+    if not MALHA["v"]:
+        fig.savefig(out(f"bands_dos.{a.format}"), dpi=a.dpi)
     plt.close(fig)
 
     # ----------------- 7) Bandas projetadas (fat bands) -------------------- #

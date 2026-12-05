@@ -43,7 +43,7 @@ ASSETS = os.path.join(BASE, "assets")
 CACHE = os.path.join(os.path.expanduser("~"), ".brumare")
 
 # cores da identidade visual (as mesmas do site)
-C = dict(bg="#0B1211", card="#111B19", line="#1F2D2A", tx="#E8F1EE", mut="#93A8A2", cy="#4FE3C1", am="#F5B544", vi="#8B7CF6", ok="#7ee2a8", err="#ff7b72")
+C = dict(bg="#0A0E1F", card="#131A33", line="#263055", tx="#E6E9F5", mut="#9AA1C2", cy="#5CE1E6", am="#F2C14E", vi="#9A8CF0", ok="#7ee2a8", err="#ff7b72")
 
 
 def asset(name):
@@ -429,9 +429,9 @@ class App(tk.Tk):
         st.configure("TNotebook.Tab", background=C["bg"], foreground=C["mut"], padding=(14, 7), borderwidth=0)
         st.map("TNotebook.Tab", background=[("selected", C["card"])], foreground=[("selected", C["cy"])])
         st.configure("TButton", background=C["line"], foreground=C["tx"], padding=(12, 6), borderwidth=0)
-        st.map("TButton", background=[("active", "#2a3b37")])
-        st.configure("Accent.TButton", background=C["cy"], foreground="#04110D", font=(f[0], 10, "bold"))
-        st.map("Accent.TButton", background=[("active", "#7AF0D5"), ("disabled", "#3b5550")])
+        st.map("TButton", background=[("active", "#1d2648")])
+        st.configure("Accent.TButton", background=C["am"], foreground="#17120a", font=(f[0], 10, "bold"))
+        st.map("Accent.TButton", background=[("active", "#F7D27A"), ("disabled", "#3a4266")])
         st.configure("Link.TButton", background=C["bg"], foreground=C["tx"], padding=(10, 5))
         st.map("Link.TButton", foreground=[("active", C["cy"])], background=[("active", C["line"])])
         st.configure("TCheckbutton", background=C["card"], foreground=C["tx"])
@@ -731,7 +731,7 @@ class App(tk.Tk):
         self.res_title.grid(row=0, column=1, sticky="w", padx=12)
         lf = ttk.Frame(fr)
         lf.grid(row=1, column=0, sticky="ns")
-        self.lb = tk.Listbox(lf, width=42, bg=C["bg"], fg=C["tx"], selectbackground=C["cy"], selectforeground="#04110D", relief="flat",
+        self.lb = tk.Listbox(lf, width=42, bg=C["bg"], fg=C["tx"], selectbackground=C["cy"], selectforeground="#0A0E1F", relief="flat",
                              highlightthickness=1, highlightbackground=C["line"], font=self.font, activestyle="none")
         self.lb.pack(side="left", fill="y")
         sb = ttk.Scrollbar(lf, command=self.lb.yview)

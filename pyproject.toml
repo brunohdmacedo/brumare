@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "brumare"
-version = "1.3.0"
+version = "2.0.1"
 description = "BrUMaRe (Brillouin-zone Utilities for Materials Research): bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA"
 readme = "README.md"
 requires-python = ">=3.8"
@@ -27,7 +27,8 @@ dependencies = ["numpy>=1.20", "matplotlib>=3.3"]
 
 [project.optional-dependencies]
 simetria = ["moyopy>=0.22"]
-completo = ["moyopy>=0.22", "imagecodecs>=2024.1.1", "Pillow", "pywebview>=5"]
+completo = ["moyopy>=0.22", "imagecodecs>=2024.1.1", "Pillow", "pywebview>=5", "scipy>=1.6", "scikit-image>=0.19"]
+figuras = ["scipy>=1.6", "scikit-image>=0.19"]   # mapas 2D com spline cubica e isosuperficies 3D da diferenca de densidade
 jxl = ["imagecodecs>=2024.1.1", "Pillow"]
 gui = ["pywebview>=5", "pillow>=8"]
 

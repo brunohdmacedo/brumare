@@ -79,6 +79,7 @@ def main():
         print(f"\nVersão {nova} aplicada. Próximos passos:\n"
               f"  1. recompile o PDF do tutorial (seção F do manual)\n"
               f"  2. git commit -am \"Versão {nova}\" && git tag v{nova} && git push && git push --tags")
+        subprocess.run([sys.executable, os.path.join(RAIZ, "tools", "log_build.py")], check=False)      # histórico curto (--log e aba Sobre)
         subprocess.run([sys.executable, os.path.join(RAIZ, "tools", "montar_app.py")], check=False)   # interface offline do aplicativo
         if site:
             subprocess.run(["bash", os.path.join(RAIZ, "tools", "copiar_para_site.sh"), site], check=False)

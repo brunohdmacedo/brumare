@@ -3,13 +3,13 @@
 <p align="center"><b>Bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA</b><br>
 Spin up e down · energia de Fermi exatamente a do CASTEP · Origin e VESTA · web, Python e Windows</p>
 
-<p align="center"><a href="https://brunohdmacedo.tech/brumare/">Abrir no navegador</a> · <a href="https://brunohdmacedo.tech/brumare/tutorial.html">Tutorial</a> · <a href="brumare-tutorial.pdf">Tutorial em PDF</a> · <a href="https://github.com/brunohdmacedo/brumare/releases/latest">Baixar para Windows</a> · <a href="#como-citar">Como citar</a> ·</p>
+<p align="center"><a href="https://brunohdmacedo.tech/brumare/">Abrir no navegador</a> · <a href="https://brunohdmacedo.tech/brumare/tutorial.html">Tutorial</a> · <a href="brumare-tutorial.pdf">Tutorial em PDF</a> · <a href="https://github.com/brunohdmacedo/brumare/releases/latest">Baixar para Windows</a> · <a href="#como-citar">Como citar</a> · <a href="docs/MANUAL.md">Manual do autor</a></p>
 
 ---
 
 **BrUMaRe** quer dizer névoa: a nuvem eletrônica, isto é, a densidade de carga que o programa mostra. As letras também são as iniciais do autor, **Bru**no **Ma**cedo. A logo representa bandas de valência (ciano) e de condução (violeta) como camadas de névoa, com o nível de Fermi tracejado e um estado de defeito no meio do gap (o ponto âmbar).
 
->
+> **Manual do autor:** como publicar, manter e atualizar o BrUMaRe e o site (GitHub Pages, citações automáticas, versões, Windows, PyPI, DOI no Zenodo, cluster, LaTeX). Disponível em [docs/MANUAL.md](docs/MANUAL.md) e em PDF ([docs/manual/manual-brumare.pdf](docs/manual/manual-brumare.pdf)).
 
 ## Programas suportados: CASTEP, VASP e SIESTA
 
@@ -44,7 +44,7 @@ brumare SrTiO3             # SIESTA (SystemLabel)
 |---|---|---|
 | **Página web** | análise interativa, sem instalar nada | [brunohdmacedo.tech/brumare](https://brunohdmacedo.tech/brumare/): arraste os arquivos |
 | **Aplicativo de computador** (`brumare-gui`) | a **mesma interface do site**, numa janela, **sem internet** | `pip install "brumare[gui]"` e `brumare-gui` |
-| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | instalador `BrUMaRe-Setup-1.3.0.exe` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
+| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | instalador `BrUMaRe-Setup-2.0.1.exe` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
 | **Linha de comando** (`brumare`) | cluster e scripts, sem interface gráfica | `pip install brumare` e `brumare mgh2_Fe` |
 
 Todas têm uma parte **Sobre**, com nome, versão, autor, links e como citar. Na linha de comando, use `brumare --sobre`.
@@ -85,7 +85,7 @@ Se a janela nativa não estiver disponível, o aplicativo abre a mesma interface
 pip install brumare                                   # só numpy e matplotlib
 brumare mgh2_Fe -e Mg,H,Fe                                # análise completa em mgh2_Fe_plots/
 brumare --comparar mgh2_Fe,calc_vasp/,SrTiO3              # comparação entre cálculos (qualquer programa)
-brumare mgh2_Fe --field diff --subtract mgh2_puro.den_fmt # diferença de densidade com relatório completo
+brumare mgh2_Fe --puro mgh2_puro.den_fmt                # Δρ: relatório + figuras 2D (110)/(1̄10) e 3D para artigo (600 dpi, PDF, SVG)
 brumare --sobre                                           # autor, links e como citar
 ```
 
@@ -111,7 +111,7 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `brumare.exe`: a linha de comando;
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
-Para publicar uma versão: `git tag v1.3.0 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+Para publicar uma versão: `git tag v2.0.1 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
 
 ---
 
@@ -761,14 +761,14 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
-> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 1.3.0. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 2.0.1. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {1.3.0},
+  version      = {2.0.1},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
