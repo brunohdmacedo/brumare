@@ -270,3 +270,74 @@ def test_redes_contra_pymatgen(nome):
     pm = {L.replace("\\Gamma", "Γ").replace("\\Sigma", "Σ").replace("_", ""): np.linalg.norm(np.array(v) @ Bp) for L, v in kp.kpath["kpoints"].items()}
     for L, v in C["P"].items():
         assert L in pm and np.linalg.norm(v[0]) == pytest.approx(pm[L], abs=1e-8), L
+
+
+def test_diferenca_figuras_artigo_planos_110_e_3d(tmp_path):
+    """Delta rho = rho(defeito) - rho(puro): mapas 2D (110) e (-110) pelo Fe e cena 3D.
+    O 'puro' e sintetico: a densidade do teste menos uma gaussiana conhecida no Fe, entao Delta rho e conhecido."""
+    import shutil
+    sys.path.insert(0, RAIZ)
+    import brumare as b
+    G = b.read_density(os.path.join(DADOS, "bader_MgH2_Fe", "CHGCAR"))
+    st = b.struct_of(os.path.join(DADOS, "castep_MgH2_Fe", "mgh2_Fe"))
+    for x in ("mgh2_Fe.cell", "mgh2_Fe.castep", "mgh2_Fe.bands"):
+        shutil.copy(os.path.join(DADOS, "castep_MgH2_Fe", x), tmp_path)
+    L, n = G["lat"], np.array(G["n"]); ife = list(st["sp"]).index("Fe")
+    fr = np.indices(n).reshape(3, -1).T / n - G["chg_f"][ife]; fr -= np.round(fr)
+    r = np.linalg.norm(fr @ L, axis=1)
+    A, sig = 0.4, 0.5
+    D = (A * np.exp(-r ** 2 / (2 * sig ** 2))).reshape(tuple(n))
+    stc = dict(st, f=G["chg_f"])
+    b.write_chgcar(str(tmp_path / "CHGCAR_def"), stc, G, G["rho"])
+    b.write_chgcar(str(tmp_path / "CHGCAR_puro"), stc, G, G["rho"] - D)
+    cmd = [sys.executable, os.path.join(RAIZ, "brumare.py"), "mgh2_Fe", "--density", "CHGCAR_def", "--puro", "CHGCAR_puro",
+           "--outdir", "out", "--quiet", "--no-fatbands", "--no-split", "--diff-formatos", "png,svg", "--diff-dpi", "120", "--diff-passo", "0.05"]
+    rr = subprocess.run(cmd, cwd=tmp_path, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=900)
+    assert rr.returncode == 0, rr.stderr[-2000:]
+    o = tmp_path / "out"
+    for nm in ("plano_110.png", "plano_m110.png", "planos_2d.svg", "3d_isosuperficie.png", "3d_planos.png", "3d_plano_110.png", "3d_plano_m110.png", "figura_artigo.png",
+               "figura_artigo.svg", "3d_interativo.html", "iso_pos.obj", "vesta.vasp", "legenda.txt"):
+        assert (o / f"mgh2_Fe_diferenca_{nm}").exists(), nm
+    # o mapa 2D no Fe vale a gaussiana injetada; nos dois planos
+    for nm in ("plano_110.dat", "plano_m110.dat"):
+        M = np.loadtxt(o / f"mgh2_Fe_diferenca_{nm}", skiprows=3)
+        k = np.argmin(np.hypot(M[:, 0], M[:, 1]))
+        assert abs(M[k, 2] - A) < 0.02 * A
+        far = np.hypot(M[:, 0], M[:, 1]) > 3.5
+        assert np.abs(M[far, 2]).max() < 0.01 * A
+    # isosuperficie positiva: esfera de raio sig*sqrt(2 ln(A/iso)) em volta do Fe
+    leg = (o / "mgh2_Fe_diferenca_legenda.txt").read_text(encoding="utf-8")
+    assert "(110)" in leg and "Legenda sugerida" in leg and "Suggested caption" in leg
+    iso = float(re.search(r"Isosuperficies 3D: \+/-([0-9.eE+-]+)", leg)[1])
+    V = np.array([list(map(float, l.split()[1:])) for l in open(o / "mgh2_Fe_diferenca_iso_pos.obj") if l.startswith("v ")])
+    rad = np.linalg.norm(V - stc["f"][ife] @ L, axis=1)
+    rad = np.minimum(rad, np.linalg.norm(V - (stc["f"][ife] - np.round(stc["f"][ife])) @ L, axis=1))
+    assert abs(np.median(rad) - sig * np.sqrt(2 * np.log(A / iso))) < 0.06
+    assert "Plotly.newPlot" in (o / "mgh2_Fe_diferenca_3d_interativo.html").read_text(encoding="utf-8")
+
+
+def test_malha_do_scf_nao_e_caminho():
+    """k-pontos da malha MP (reduzida) x caminho Γ-X-M-Γ: so o caminho vira grafico de bandas."""
+    sys.path.insert(0, RAIZ)
+    import brumare as b
+    lat = np.diag([13.56, 13.56, 9.04])
+    malha = np.array([[(i + .5) / 6 - .5, (j + .5) / 6 - .5, (k + .5) / 8 - .5] for i in range(6) for j in range(i, 6) for k in range(8)])
+    seg = lambda p, q, n: [np.array(p) + (np.array(q) - np.array(p)) * t for t in np.linspace(0, 1, n, endpoint=False)]
+    cam = np.array(seg([0, 0, 0], [0, .5, 0], 8) + seg([0, .5, 0], [.5, .5, 0], 8) + seg([.5, .5, 0], [0, 0, 0], 9) + [[0, 0, 0]])
+    assert b.eh_malha(malha, lat) and not b.eh_malha(cam, lat)
+
+
+def test_delta_rho_exige_mesma_celula():
+    """Rigor: Delta rho com celulas diferentes e recusado; posicoes diferentes geram aviso."""
+    sys.path.insert(0, RAIZ)
+    import brumare as b
+    G = dict(lat=np.diag([13.5638, 13.5638, 9.0441]), Nel=648.0)
+    H = dict(lat=np.array([[13.5335, 0.0211, 0], [0.0211, 13.5335, 0], [0, 0, 9.0361]]), Nel=649.0)
+    ok, msgs = b.compat_densidades(G, H, "a", "b")
+    assert not ok and "celulas diferentes" in msgs[0]
+    ok, msgs = b.compat_densidades(G, dict(G), "a", "b")
+    assert ok and not msgs
+    st = dict(lat=G["lat"], f=np.array([[0, 0, 0], [.5, .5, .5]]), label=["Mg1", "Mg2"])
+    st2 = dict(lat=G["lat"], f=np.array([[0, 0, 0], [.5, .5, .51]]), label=["Mg1", "Mg2"])
+    ok, msgs = b.compat_densidades(G, dict(G), "a", "b", st, st2)
+    assert ok and "posicoes atomicas diferentes" in msgs[0]
