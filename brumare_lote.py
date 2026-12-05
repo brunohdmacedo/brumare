@@ -17,6 +17,11 @@ aba Resultados. A aba Sobre traz o autor, os links e como citar.
 Autor: Bruno Henrique Dourado Macedo · https://brunohdmacedo.tech/brumare/
 """
 import contextlib
+for _s in (__import__("sys").stdout, __import__("sys").stderr):   # console do Windows: nunca quebrar por acento
+    try:
+        _s.reconfigure(errors="replace")
+    except Exception:
+        pass
 import io
 import os
 import queue

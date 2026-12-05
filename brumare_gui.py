@@ -371,6 +371,11 @@ def janela(debug=False, idioma=None):
 
 
 def main(argv=None):
+    for _s in (sys.stdout, sys.stderr):           # console do Windows (cp1252): nunca quebrar por acento ou (1̄10)
+        try:
+            _s.reconfigure(errors="replace")
+        except Exception:
+            pass
     p = argparse.ArgumentParser(prog="brumare-gui", description=f"{TITULO}: interface do site numa janela nativa, com análise local completa.")
     p.add_argument("--navegador", action="store_true", help="abrir no navegador padrão em vez da janela nativa")
     p.add_argument("--porta", type=int, default=0, help="porta local para o modo navegador (padrão: livre)")

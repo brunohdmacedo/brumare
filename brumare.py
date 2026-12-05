@@ -52,6 +52,7 @@ HISTORICO = [
    "Análise: coluna de rótulos sem quebra letra a letra; malha do SCF indicada como malha, não como caminho k",
    "Visual do site: cores, fontes locais, cabeçalho, topo com bandas animadas; logos anteriores animadas (polvo e M) e descrição em forma de terminal",
    "Correção: figuras de Δρ com muitos planos estouravam a pilha do JavaScript",
+   "Correção: no console do Windows (cp1252), o autoteste e o programa para computador paravam ao escrever planos como (1̄10)",
    "Web, programa para computador, .exe e linha de comando na mesma versão",
    "Histórico de todas as versões: brumare --log (ou --log 1.3) e aba Sobre"
   ]
