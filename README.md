@@ -9,7 +9,7 @@ Spin up e down · energia de Fermi exatamente a do CASTEP · Origin e VESTA · w
 
 **BrUMaRe** quer dizer névoa: a nuvem eletrônica, isto é, a densidade de carga que o programa mostra. As letras também são as iniciais do autor, **Bru**no **Ma**cedo. A logo representa bandas de valência (ciano) e de condução (violeta) como camadas de névoa, com o nível de Fermi tracejado e um estado de defeito no meio do gap (o ponto âmbar).
 
-> **Manual do autor:** como publicar, manter e atualizar o BrUMaRe e o site (GitHub Pages, citações automáticas, versões, Windows, PyPI, DOI no Zenodo, cluster, LaTeX). Disponível em [docs/MANUAL.md](docs/MANUAL.md) e em PDF ([docs/manual/manual-brumare.pdf](docs/manual/manual-brumare.pdf)).
+> **Manual do autor:** como publicar, manter e atualizar o BrUMaRe e o site (GitHub Pages, citações automáticas, versões, Windows, PyPI, DOI no Zenodo, cluster, LaTeX). Disponível em [docs/MANUAL.md](docs/MANUAL.md) e em PDF.
 
 ## Programas suportados: CASTEP, VASP e SIESTA
 
