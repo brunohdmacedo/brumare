@@ -42,6 +42,18 @@ jobs:
           $p = Start-Process -FilePath "dist\BrUMaRe\BrUMaRe.exe" -ArgumentList "--autoteste" -Wait -PassThru -NoNewWindow
           Get-Content "$env:LOCALAPPDATA\BrUMaRe\brumare.log" -Tail 40 -ErrorAction SilentlyContinue
           if ($p.ExitCode -ne 0) { throw "autoteste do BrUMaRe.exe falhou ($($p.ExitCode))" }
+      - name: Janela do programa abre e carrega a interface (Edge em modo aplicativo, local)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\BrUMaRe\BrUMaRe.exe" -ArgumentList "--teste-janela","--motor","app" -Wait -PassThru -NoNewWindow
+          Get-Content "$env:LOCALAPPDATA\BrUMaRe\brumare.log" -Tail 40 -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { throw "a janela do BrUMaRe.exe não carregou a interface (código $($p.ExitCode))" }
+      - name: Janela de reserva (pywebview/WebView2), só informativo
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $p = Start-Process -FilePath "dist\BrUMaRe\BrUMaRe.exe" -ArgumentList "--teste-janela","--motor","webview" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { Write-Output "::warning::pywebview não carregou (código $($p.ExitCode)); o programa usa o Edge em modo aplicativo."; exit 1 }
       - name: Análise real com o .exe da linha de comando (bandas, DOS e diferença de densidade)
         shell: pwsh
         run: |

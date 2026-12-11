@@ -148,6 +148,18 @@ jobs:
           $p = Start-Process -FilePath "dist\BrUMaRe\BrUMaRe.exe" -ArgumentList "--autoteste" -Wait -PassThru -NoNewWindow
           Get-Content "$env:LOCALAPPDATA\BrUMaRe\brumare.log" -Tail 40 -ErrorAction SilentlyContinue
           if ($p.ExitCode -ne 0) { throw "autoteste do BrUMaRe.exe falhou ($($p.ExitCode))" }
+      - name: Janela do programa abre e carrega a interface (Edge em modo aplicativo, local)
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath "dist\BrUMaRe\BrUMaRe.exe" -ArgumentList "--teste-janela","--motor","app" -Wait -PassThru -NoNewWindow
+          Get-Content "$env:LOCALAPPDATA\BrUMaRe\brumare.log" -Tail 40 -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { throw "a janela do BrUMaRe.exe não carregou a interface (código $($p.ExitCode))" }
+      - name: Janela de reserva (pywebview/WebView2), só informativo
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $p = Start-Process -FilePath "dist\BrUMaRe\BrUMaRe.exe" -ArgumentList "--teste-janela","--motor","webview" -Wait -PassThru -NoNewWindow
+          if ($p.ExitCode -ne 0) { Write-Output "::warning::pywebview não carregou (código $($p.ExitCode)); o programa usa o Edge em modo aplicativo."; exit 1 }
       - name: Análise real com o .exe da linha de comando
         shell: pwsh
         run: |
@@ -197,7 +209,8 @@ jobs:
           v = os.environ["V"]; txt = open("CHANGELOG.md", encoding="utf-8").read()
           m = re.search(rf"^## {re.escape(v)}\b.*?$(.*?)(?=^## |\Z)", txt, re.S | re.M)
           corpo = m.group(1).strip() if m else "Notas desta versão no CHANGELOG.md."
-          corpo += ("\n\n---\n**Windows:** baixe `BrUMaRe-Setup-" + v + ".exe` (instalador) ou `BrUMaRe-" + v + "-Windows-portatil.zip` (sem instalar).\n"
+          corpo += ("\n\n---\n**Windows (recomendado):** baixe `BrUMaRe-" + v + "-Windows-portatil.zip`, extraia e abra `BrUMaRe.exe`; na primeira vez ele oferece criar os atalhos. "
+                    "O instalador `BrUMaRe-Setup-" + v + ".exe` também está aqui, mas o Smart App Control do Windows 11 pode bloqueá-lo enquanto o programa não tiver assinatura digital.\n"
                     "**Python:** `pip install \"brumare[completo]==" + v + "\"`, depois `brumare` (linha de comando) ou `brumare-gui` (janela).\n"
                     "**Web:** https://brunohdmacedo.tech/brumare/")
           open("notas.md", "w", encoding="utf-8").write(corpo)
