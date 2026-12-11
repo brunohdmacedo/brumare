@@ -1,5 +1,43 @@
 # Histórico de versões
 
+## 3.0.6 — dezembro de 2026
+- A página aparece antes das bibliotecas de gráficos (3,5 MB): Plotly e JSZip carregam com "defer" e, se o CDN falhar, vendor/reserva.js usa o segundo CDN ou as cópias de vendor/ (também abrindo o index.html direto do disco). Com o CDN fora do ar, no teste de celular do Lighthouse, a primeira pintura caiu de 17,0 s para 6,6 s.
+- Fontes JetBrains Mono e Space Grotesk em WOFF2 só com os caracteres usados: 187 KB → 59 KB e 137 KB → 40 KB.
+- Acessibilidade: contraste do tema claro dentro do WCAG AA (ciano, âmbar, botão ⚙ Controles, rodapé); links no meio do texto sublinhados; a área de arrastar arquivos tem o nome acessível igual ao texto que aparece.
+- Site: a cópia do BrUMaRe leva as fontes e a reserva local do Plotly/JSZip (fim dos erros 404 em /brumare/vendor/).
+
+## 3.0.5 — dezembro de 2026
+- Foto do autor igual à do GitHub na aba Sobre (página, programa local e executável) e no painel 👤, com nome e vínculo; sem internet, ficam as iniciais.
+
+## 3.0.4 — dezembro de 2026
+- Menu igual no site brunohdmacedo.tech e no BrUMaRe (página, tutoriais e programa local): Início, Sobre, Pesquisa, Laboratório, BrUMaRe, Tutorial, Trajetória, Produção, GitHub e Contato, cada página com sua cor e seu ícone.
+- BrUMaRe no menu com as cores do logo (Br, UM, a, Re), nos temas escuro e claro.
+- Menu definido num só lugar (tools/menu.py, cópia em site/tools/menu_comum.py).
+
+## 3.0.3 — dezembro de 2026
+- Controles (Dados, janela, projeção…) num painel flutuante aberto pelo botão "⚙ Controles": a tela fica para os resultados.
+- Botão 👤 ao lado da troca de tema abre um painel flutuante com visualizações, acessos e downloads (contadores públicos e downloads das versões no GitHub), o contato por e-mail e "Salvar na nuvem".
+- Salvar na nuvem: os gráficos desenhados e um resumo vão para o Google Drive ou o OneDrive do usuário depois do login, cifrados no próprio computador com AES-256-GCM (chave PBKDF2-SHA-256 de uma senha só do usuário); também dá para salvar o arquivo cifrado no computador e abri-lo de volta.
+- Contato: formulário que abre o e-mail do usuário já preenchido.
+
+## 3.0.2 — dezembro de 2026
+- Todos os programas da lista da 3.0.1: OpenMX (.out, .BANDDAT1/2, .DOS.Tetrahedron/.Gaussian), DFTB+ (band.out, detailed.out, geo_end.gen, dp_dos), CRYSTAL (saídas do SCF e do properties, BAND.DAT, DOSS.DAT, fort.25), WIEN2k (.struct, .scf, .energy, .spaghetti_ene, .klist_band, .dos1ev), GPAW (.gpw em tar e .gpw2/ULM, lidos sem o GPAW instalado, também na página), Wannier90 (.win, _band.dat, _band.kpt, .eig, -dos.dat, .wout), NWChem, Psi4 e xtb (moléculas).
+- DOS do programa: a DOS que o próprio programa escreve (ABINIT _DOS, FHI-aims KS_DOS_total, Elk/exciting TDOS.OUT, OpenMX, DFTB+, CRYSTAL, Wannier90) aparece como curva tracejada ao lado da DOS do BrUMaRe, sem reescala; a linha de comando grava dos_programa.dat.
+- Rótulos do caminho escritos pelo programa também no OpenMX (Band.kpath), no CRYSTAL (BAND) e no Wannier90 (kpoint_path).
+- PDOS do WIEN2k (.dos*ev) e spin do OpenMX, WIEN2k, GPAW, NWChem e Psi4; spinores do OpenMX (NC) e do WIEN2k (energyso).
+- Moléculas com números diferentes de orbitais nos dois spins (ex.: NWPW só com os ocupados) sem erro: o gap fica indefinido quando faltam os vazios.
+- Citação (.bib) com OpenMX, DFTB+, CRYSTAL, WIEN2k, GPAW, Wannier90, NWChem, Psi4 e xtb.
+- Testes com arquivos reais de todos os novos programas, conferindo valores com as saídas (gap do xtb, VBM do CRYSTAL, fort.25 contra DOSS.DAT) e a página contra o Python (136 testes).
+
+## 3.0.1 — dezembro de 2026
+- Novos programas: CP2K (.bs, .pdos, .out), ABINIT (.abo, um cálculo por dataset), FHI-aims (band*.out, control.in, geometry.in, saída e PDOS), Elk e exciting (EIGVAL.OUT, bandstructure.dat, PDOS_S*_A*.OUT, INFO.OUT, input.xml), Gaussian (.log, .fchk) e Molden.
+- Um cálculo por pasta: a página e a linha de comando (brumare pasta/) reconhecem os arquivos pelo nome e pelo conteúdo.
+- Rótulos de alta simetria escritos pelo próprio programa (CP2K, FHI-aims, exciting) no lugar dos automáticos.
+- E_F sempre o do programa: FHI-aims soma o μ às bandas (que vêm como E − μ); Elk/exciting somam o EFERMI.OUT; ABINIT usa o do SCF no dataset de bandas.
+- Spin colinear do Elk/exciting separado em up e down; spin–órbita (ocupação 1 por banda) contado certo nos gaps.
+- Citação (.bib) com CP2K, ABINIT, FHI-aims, exciting, Elk, Gaussian e Molden.
+- Testes com arquivos reais dos próprios programas e de bibliotecas abertas (tests/data/programas), conferindo os gaps com os das saídas e a página contra o Python (110 testes).
+
 ## 2.0.3 — dezembro de 2026
 - Correção: o programa para computador não abria a janela no Windows (travava no WebView2 via pythonnet, sem erro).
 - Janela nova: o Edge (Windows) ou o Chrome/Chromium (Linux) em modo aplicativo, sem barra de endereço; pywebview fica de reserva e o navegador padrão por último.

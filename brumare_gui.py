@@ -275,7 +275,11 @@ class Api:
                     if ext in (".cif", ".vasp", ".xsf", ".xyz", ".extxyz", ".pwi") or (nome or "").upper() in ("POSCAR", "CONTCAR"):
                         argv = ["--estrutura", alvo]
                     else:
-                        seed = alvo if os.path.isdir(alvo) else os.path.splitext(alvo)[0]
+                        try:                                 # .abo, .log, .fchk, .molden, saída do ORCA, vasprun.xml: o próprio arquivo
+                            direto = brumare.detect_code(alvo) in ("novo", "orca", "qe", "vasp")
+                        except Exception:
+                            direto = False
+                        seed = alvo if os.path.isdir(alvo) or direto else os.path.splitext(alvo)[0]
                         argv = [seed]
                         if o.get("elementos"): argv += ["-e", o["elementos"]]
                         if o.get("emin") not in (None, ""): argv += ["--emin", str(o["emin"])]
