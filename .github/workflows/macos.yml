@@ -1,0 +1,41 @@
+# Teste de compilação para macOS (sem publicar). Para lançar uma versão use "Publicar versão" (pypi.yml),
+# que também gera o .dmg do Mac e o coloca no Release.
+name: macos (teste)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["brumare_gui.py", "brumare.py", "packaging/**", ".github/workflows/macos.yml"]
+jobs:
+  build:
+    runs-on: macos-14            # Apple Silicon (M1/M2/M3...)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy matplotlib pillow scipy scikit-image moyopy imagecodecs "pywebview>=5" pyinstaller
+      - name: Autoteste em Python (antes de compilar)
+        run: python tools/montar_app.py && python brumare_gui.py --autoteste
+      - name: Compilar BrUMaRe.app e o .dmg
+        run: PYTHON=python bash packaging/macos/montar_mac.sh
+      - name: Autoteste do app compilado
+        run: |
+          dist/BrUMaRe.app/Contents/MacOS/BrUMaRe --autoteste || { tail -40 ~/.brumare/brumare.log; exit 1; }
+      - name: Janela nativa (WebKit) abre e carrega a interface, só informativo
+        continue-on-error: true
+        run: dist/BrUMaRe.app/Contents/MacOS/BrUMaRe --teste-janela --motor webview
+      - name: Análise real com a linha de comando compilada
+        run: |
+          cp tests/data/castep_MgH2_Fe/* "$RUNNER_TEMP"/
+          python tools/densidade_teste.py tests/data/bader_MgH2_Fe/CHGCAR tests/data/castep_MgH2_Fe/mgh2_Fe Fe "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/dist/brumare-cli/brumare-cli" mgh2_Fe --no-split --density CHGCAR_def --puro CHGCAR_puro --diff-formatos png --diff-dpi 150 --outdir saida
+          "$GITHUB_WORKSPACE/dist/brumare-cli/brumare-cli" --log | head -5
+          for f in mgh2_Fe_resumo.txt mgh2_Fe_diferenca_figura_artigo.png mgh2_Fe_diferenca_plano_110.png; do test -f "saida/$f" || { echo "faltou $f"; exit 1; }; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BrUMaRe-macOS
+          path: dist/BrUMaRe-*-macOS.dmg
