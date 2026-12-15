@@ -7,10 +7,10 @@ on:
     paths: ["brumare_gui.py", "brumare.py", "packaging/**", ".github/workflows/macos.yml"]
 jobs:
   build:
-    runs-on: macos-14            # Apple Silicon (M1/M2/M3...)
+    runs-on: macos-15            # Apple Silicon (arm64); o macos-14 foi desligado pelo GitHub em 02/11/2026
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Dependências
@@ -35,7 +35,7 @@ jobs:
           "$GITHUB_WORKSPACE/dist/brumare-cli/brumare-cli" mgh2_Fe --no-split --density CHGCAR_def --puro CHGCAR_puro --diff-formatos png --diff-dpi 150 --outdir saida
           "$GITHUB_WORKSPACE/dist/brumare-cli/brumare-cli" --log | head -5
           for f in mgh2_Fe_resumo.txt mgh2_Fe_diferenca_figura_artigo.png mgh2_Fe_diferenca_plano_110.png; do test -f "saida/$f" || { echo "faltou $f"; exit 1; }; done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: BrUMaRe-macOS
           path: dist/BrUMaRe-*-macOS.dmg

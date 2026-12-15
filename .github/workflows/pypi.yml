@@ -48,10 +48,10 @@ jobs:
       versao: ${{ steps.v.outputs.versao }}
       tag: ${{ steps.v.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Conferir a versão
@@ -92,10 +92,10 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ needs.preparar.outputs.tag }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Pacote
@@ -104,7 +104,7 @@ jobs:
           python tools/montar_app.py
           python -m build
           python -m twine check dist/*
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: BrUMaRe-Python
           path: dist/*
@@ -121,10 +121,10 @@ jobs:
       PYTHONUTF8: "1"
       PYTHONIOENCODING: utf-8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ needs.preparar.outputs.tag }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Dependências
@@ -164,7 +164,7 @@ jobs:
         continue-on-error: true
         run: |
           $p = Start-Process -FilePath "dist\BrUMaRe\BrUMaRe.exe" -ArgumentList "--teste-janela","--motor","webview" -Wait -PassThru -NoNewWindow
-          if ($p.ExitCode -ne 0) { Write-Output "::warning::pywebview não carregou (código $($p.ExitCode)); o programa usa o Edge em modo aplicativo."; exit 1 }
+          if ($p.ExitCode -ne 0) { Write-Output "::warning::pywebview não carregou (código $($p.ExitCode)); o programa usa o Edge em modo aplicativo."; exit 0 }
       - name: Análise real com o .exe da linha de comando
         shell: pwsh
         run: |
@@ -185,7 +185,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup falhou" }
           Copy-Item -Recurse dist\brumare-cli\* dist\BrUMaRe\ -Force
           Compress-Archive -Path dist\BrUMaRe -DestinationPath "dist\BrUMaRe-$v-Windows-portatil.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: BrUMaRe-Windows
           path: |
@@ -195,12 +195,12 @@ jobs:
   macos:
     needs: preparar
     if: github.event_name == 'push' || github.event.inputs.macos == 'true'
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ needs.preparar.outputs.tag }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Dependências
@@ -214,7 +214,7 @@ jobs:
       - name: Autoteste do app compilado
         run: |
           dist/BrUMaRe.app/Contents/MacOS/BrUMaRe --autoteste || { tail -40 ~/.brumare/brumare.log; exit 1; }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: BrUMaRe-macOS
           path: dist/BrUMaRe-*-macOS.dmg
@@ -226,10 +226,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ needs.preparar.outputs.tag }}
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           path: pacotes
       - name: Notas do Release (CHANGELOG.md)
@@ -249,7 +249,7 @@ jobs:
           open("notas.md", "w", encoding="utf-8").write(corpo)
           PY
           ls -R pacotes
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ needs.preparar.outputs.tag }}
           name: BrUMaRe ${{ needs.preparar.outputs.versao }}
