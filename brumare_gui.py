@@ -554,27 +554,43 @@ def janela_app(exe, debug=False, idioma=None, teste=False):
 
 
 def janela(debug=False, idioma=None, teste=False, motor="auto"):
-    """Abre a interface local. Ordem: Edge/Chrome em modo aplicativo → pywebview → navegador padrão."""
+    """Abre a interface local. Ordem: Edge/Chrome em modo aplicativo → pywebview → navegador padrão.
+    No macOS a ordem se inverte: a janela nativa do sistema (WebKit, a do Safari) vem primeiro."""
     erros = []
-    if motor in ("auto", "app"):
+
+    def por_app():
         for exe in _app_navegadores():
             try:
-                r = janela_app(exe, debug, idioma, teste)
-                if r == 0:
-                    return 0
+                if janela_app(exe, debug, idioma, teste) == 0:
+                    return True
                 erros.append(f"{os.path.basename(exe)}: não carregou")
             except Exception as e:
                 log.error("modo aplicativo (%s) falhou:\n%s", exe, traceback.format_exc()); erros.append(f"{os.path.basename(exe)}: {e}")
-        if motor == "app":
-            raise RuntimeError("; ".join(erros) or "Edge, Chrome ou Chromium não encontrados")
-    if motor in ("auto", "webview"):
+        return False
+
+    def por_webview():
         try:
             r = janela_pywebview(debug, idioma, teste)
             if r == 0:
-                return 0
+                return True
             erros.append(f"pywebview: código {r}")
         except Exception as e:
             log.error("pywebview falhou:\n%s", traceback.format_exc()); erros.append(f"pywebview: {type(e).__name__}: {e}")
+        return False
+
+    if motor == "app":
+        if por_app():
+            return 0
+        raise RuntimeError("; ".join(erros) or "Edge, Chrome ou Chromium não encontrados")
+    if motor == "webview":
+        ordem = [por_webview]
+    elif sys.platform == "darwin":
+        ordem = [por_webview, por_app]
+    else:
+        ordem = [por_app, por_webview]
+    for tentar in ordem:
+        if tentar():
+            return 0
     raise RuntimeError("; ".join(erros) or "nenhuma janela disponível")
 
 

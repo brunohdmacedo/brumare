@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.0.7 — dezembro de 2026
+- Aplicativo próprio para macOS: BrUMaRe.app para Macs com Apple Silicon (M1, M2, M3...), num .dmg com atalho para Aplicativos, a linha de comando (brumare-cli) e instruções. Gerado e testado num Mac pelo GitHub Actions (autoteste do app e análise real com a linha de comando) e publicado no Release junto com o Windows e o Python. Para montar num Mac: bash packaging/macos/montar_mac.sh.
+- No macOS, a janela usa primeiro o motor do próprio sistema (WebKit, o do Safari); Chrome ou Edge em modo aplicativo ficam como reserva.
+- README: instalação no Mac e a foto do autor, que agora vem do GitHub.
+
 ## 3.0.6 — dezembro de 2026
 - A página aparece antes das bibliotecas de gráficos (3,5 MB): Plotly e JSZip carregam com "defer" e, se o CDN falhar, vendor/reserva.js usa o segundo CDN ou as cópias de vendor/ (também abrindo o index.html direto do disco). Com o CDN fora do ar, no teste de celular do Lighthouse, a primeira pintura caiu de 17,0 s para 6,6 s.
 - Fontes JetBrains Mono e Space Grotesk em WOFF2 só com os caracteres usados: 187 KB → 59 KB e 137 KB → 40 KB.

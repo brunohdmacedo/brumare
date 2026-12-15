@@ -1,0 +1,25 @@
+BrUMaRe para macOS
+==================
+
+Instalar
+1. Arraste o BrUMaRe para a pasta Aplicativos.
+2. Na primeira vez, abra com o botão direito (ou Control + clique) → Abrir → Abrir.
+   O macOS pede essa confirmação porque o app ainda não tem assinatura de desenvolvedor da Apple.
+   Se ele não aparecer a opção, vá em Ajustes do Sistema → Privacidade e Segurança → "Abrir Mesmo Assim".
+   Das próximas vezes, abre com dois cliques.
+
+O que é
+- A mesma interface do site (https://brunohdmacedo.tech/brumare/), numa janela do próprio macOS, sem internet.
+- Os arquivos dos cálculos não saem do seu computador.
+- Registro de erros: ~/.brumare/brumare.log
+
+Linha de comando
+- A pasta "linha-de-comando" tem o brumare-cli, igual ao "brumare" do Python:
+    ./linha-de-comando/brumare-cli pasta_do_calculo
+    ./linha-de-comando/brumare-cli --sobre
+
+Feito para Macs com Apple Silicon (M1, M2, M3, M4...). Em Mac com Intel, use pelo Python:
+    pip3 install "brumare[gui]"  e depois  brumare-gui
+
+Autor: Bruno H. D. Macedo (PPGFISA/UNILA) · Licença GPL-3.0-or-later
+Agradecimento a Benedet, R. O. — sem ela, isso nunca teria acontecido.

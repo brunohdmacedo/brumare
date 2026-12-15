@@ -3,7 +3,7 @@
 <p align="center"><b>Bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA</b><br>
 Spin up e down · energia de Fermi exatamente a do CASTEP · Origin e VESTA · web, Python e Windows</p>
 
-<p align="center"><a href="https://brunohdmacedo.tech/brumare/">Abrir no navegador</a> · <a href="https://brunohdmacedo.tech/brumare/tutorial.html">Tutorial</a> · <a href="brumare-tutorial.pdf">Tutorial em PDF</a> · <a href="https://github.com/brunohdmacedo/brumare/releases/latest">Baixar para Windows</a> · <a href="#como-citar">Como citar</a> ·</p>
+<p align="center"><a href="https://brunohdmacedo.tech/brumare/">Abrir no navegador</a> · <a href="https://brunohdmacedo.tech/brumare/tutorial.html">Tutorial</a> · <a href="brumare-tutorial.pdf">Tutorial em PDF</a> · <a href="https://github.com/brunohdmacedo/brumare/releases/latest">Baixar para Windows</a> · <a href="#como-citar">Como citar</a> · <a href="docs/MANUAL.md">Manual do autor</a></p>
 
 ---
 
@@ -73,7 +73,8 @@ brumare si.abo             # ABINIT; também .log/.fchk (Gaussian), .gpw (GPAW),
 |---|---|---|
 | **Página web** | análise interativa, sem instalar nada | [brunohdmacedo.tech/brumare](https://brunohdmacedo.tech/brumare/): arraste os arquivos |
 | **Aplicativo de computador** (`brumare-gui`) | a **mesma interface do site**, numa janela, **sem internet** | `pip install "brumare[gui]"` e `brumare-gui` |
-| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | instalador `BrUMaRe-Setup-3.0.6.exe` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
+| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.0.7-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
+| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.0.7-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos e, na primeira vez, botão direito → Abrir |
 | **Linha de comando** (`brumare`) | cluster e scripts, sem interface gráfica | `pip install brumare` e `brumare mgh2_Fe` |
 
 Todas têm uma parte **Sobre**, com nome, versão, autor, links e como citar. Na linha de comando, use `brumare --sobre`.
@@ -88,19 +89,19 @@ O site, o tutorial e o aplicativo se adaptam de celulares de 320 px a monitores 
 
 ### Aplicativo de computador = o site, offline
 
-O `brumare-gui` e o `BrUMaRe.exe` abrem **a própria interface do site** (`brumare_app/web`) numa janela nativa. Tudo é igual ao site:
+O `brumare-gui`, o `BrUMaRe.exe` e o `BrUMaRe.app` abrem **a própria interface do site** (`brumare_app/web`) numa janela nativa. Tudo é igual ao site:
 
 - as dez abas: bandas, DOS, PDOS, bandas projetadas, análise, defeito e termodinâmica, densidade 3D/2D, diferença de densidade, comparação e sobre;
 - os gráficos interativos, o 3D e as exportações para o Origin e o VESTA;
 - a leitura dos 21 programas suportados (CASTEP, VASP, SIESTA, Quantum ESPRESSO, ORCA, CP2K, ABINIT, FHI-aims, Elk, exciting, OpenMX, DFTB+, CRYSTAL, WIEN2k, GPAW, Wannier90, Gaussian, NWChem, Psi4, xtb e Molden), inclusive de pastas.
 
-Sem internet, ele usa as **mesmas versões** das bibliotecas do site, embutidas: Plotly.js 2.27.0, JSZip 3.10.1, MathJax 3.2.2 e as fontes do site (veja `vendor/LEIAME.md`). A única coisa que precisa de internet é a foto do autor, que vem do Lattes.
+Sem internet, ele usa as **mesmas versões** das bibliotecas do site, embutidas: Plotly.js 2.27.0, JSZip 3.10.1, MathJax 3.2.2 e as fontes do site (veja `vendor/LEIAME.md`). A única coisa que precisa de internet é a foto do autor, que vem do GitHub; sem internet, aparecem as iniciais.
 
 **Motor da janela:**
 
 - **Windows:** o motor do Edge (WebView2), que já vem no Windows 10 e 11;
 - **Linux:** Qt WebEngine (`pip install "pywebview[qt]"`) ou GTK;
-- **macOS:** WebKit.
+- **macOS:** WebKit (o motor do Safari), primeiro; se falhar, Chrome ou Edge em modo aplicativo. O `.app` é montado por `packaging/macos/montar_mac.sh` (num Mac) ou pelo GitHub Actions.
 
 Se a janela nativa não estiver disponível, o aplicativo abre a mesma interface no **navegador padrão**, servida só para a própria máquina (`127.0.0.1`); para forçar esse modo, use `brumare-gui --navegador`.
 
@@ -140,7 +141,7 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `brumare.exe`: a linha de comando;
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
-Para publicar uma versão: `git tag v3.0.6 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+Para publicar uma versão: `git tag v3.0.7 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
 
 ---
 
@@ -790,14 +791,14 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
-> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.0.6. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.0.7. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.0.6},
+  version      = {3.0.7},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
