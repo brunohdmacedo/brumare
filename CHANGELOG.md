@@ -1,9 +1,72 @@
 # Histórico de versões
 
+## 3.4.4 — dezembro de 2026
+- Bandas: spin ↑ em laranja e spin ↓ em roxo, as cores da logo e do site (web, Python, Windows, macOS e Linux).
+- Quantum ESPRESSO: lê a saída do projwfc.x na pasta do cálculo e passa a ter PDOS (elemento, camada, orbital m, átomo) e bandas com peso e projetadas, como o CASTEP e o VASP. Funciona com e sem spin e com spinores (página e Python). Conferido: a soma dos pesos de cada estado é o |ψ|² que o próprio projwfc.x escreve. Novos testes em tests/test_qe_projwfc.py, com arquivos do aiida-quantumespresso.
+- Todos os dados de MgH₂ (castep_MgH2_Fe, bader_MgH2_Fe, exemplos e figuras mgh2_*) citam o TCC do autor (UNILA, 2025).
+- Guia e README: quais programas têm bandas com peso e projetadas (CASTEP, VASP e Quantum ESPRESSO) e por que os outros não têm.
+
+## 3.4.3 — dezembro de 2026
+- Bandas: spin ↑ em preto e spin ↓ em laranja (o laranja da logo e do site; no tema escuro, branco e laranja-claro), para os dois spins se destacarem.
+- DOS e PDOS: opção de preencher a área sob cada curva com a mesma cor da linha, com 40 % de opacidade (painel na página; --preencher no Python). Começa desligada.
+- Nova aba "Bandas com peso", ao lado das bandas: cada banda vira uma faixa cuja espessura é proporcional ao peso da projeção (elemento, orbital ou átomo), grossa onde a contribuição é maior e fina onde é menor. No Python, as figuras *_fatbands já usam a espessura da linha.
+- Painéis flutuantes: Controles, Conta/Contato e o editor do gráfico (agora flutuante, com o botão "✎ Editar gráfico") têm um X para fechar; Esc fecha todos.
+- Citações: o TCC do autor (handle do DSpace da UNILA) como origem dos dados do CASTEP do MgH₂:Fe; JPEG XL (ISO/IEC 18181-1:2022, Sneyers et al. 2025, libjxl) no .bib e no Citar quando a figura sai em .jxl. O codificador embutido foi conferido: é o do @jsquash/jxl 1.3.0.
+- Auditoria interna: o código Bader não tem nada em comum com o pybader, e as cargas diferem 0,0008 e em média. Cores t2g/eg trocadas pelas da paleta do site.
+
+## 3.4.2 — dezembro de 2026
+- Auditoria de originalidade e origem: código, texto e visual comparados com sumo, pymatgen, ASE, PyProcar, cclib, seekpath e phonopy. Nada copiado; coincidências só de uma linha (argparse, matplotlib) e as tabelas publicadas de Setyawan e Curtarolo. Texto sem nenhum trecho em comum com o sumo.
+- Cores dos elementos nas estruturas agora vêm do esquema "VESTA" do pymatgen (109 elementos, MIT, com crédito); as da 3.4.0 tinham 20 diferenças.
+- Licenças que faltavam em vendor/licencas (moyo, libjxl, jSquash, pymatgen) e vendor/LEIAME.md reescrito com todos os componentes e tabelas de terceiros.
+- tests/data/ORIGEM.md com a origem de todas as pastas de teste, conferida pelo hash dos arquivos.
+- README: licença GPL-3.0-or-later explicada (o texto antigo sugeria escolher uma) e nova seção "Trabalhos relacionados e inspiração"; raios covalentes citados (Cordero et al., 2008).
+
+## 3.4.1 — dezembro de 2026
+- Cores da logo e do site nas figuras (web, Python, Windows e macOS): bandas com spin ↑ em verde e spin ↓ em roxo (tracejado); DOS e PDOS com vermelho, roxo, laranja, verde e azul (orbitais s, p, d, f em vermelho, roxo, laranja e verde); a DOS total continua em preto.
+- Todas as figuras de estrutura (3D e projeções 2D, na página e no Python) usam as cores dos elementos do VESTA.
+
+## 3.4.0 — dezembro de 2026
+- Novo visual das figuras de bandas, DOS, PDOS e bandas projetadas, no estilo do Origin (web, Python, Windows e macOS): moldura mais grossa, marcas para dentro nos quatro lados com marcas secundárias, legenda com moldura preta, bandas em preto (spin ↓ em vermelho tracejado) e paleta de cores puras (vermelho, azul, verde, magenta, oliva, azul-marinho…) no lugar da paleta anterior. O preenchimento sob as curvas da DOS agora começa desligado (continua no painel).
+- Estrutura 3D: átomos como esferas sombreadas, com brilho e volume, nas cores do VESTA, e ligações como cilindros de duas cores (metade de cada átomo); sem ligações metal–metal, como no VESTA. Vale para a aba Estrutura 3D e densidade, a Comparação e as duas abas de Δρ. O nome do átomo continua aparecendo ao passar o mouse.
+- Nenhum número mudou; as funções de salvar figuras e dados são as mesmas.
+
+## 3.3.0 — dezembro de 2026
+- Fônons e vibrações de outros programas, na aba Fônons da página e no Python, igual em todas as versões (web, linha de comando, janela do Python, Windows e macOS):
+  · Quantum ESPRESSO: matdyn `.freq` (caminho) e a DOS `.phdos`/`matdyn.dos`; com a saída do pw.x na pasta, os pontos do caminho ganham nome. Sem malha, a termodinâmica sai da DOS escrita pelo programa.
+  · VASP: `vasprun.xml` com IBRION = 5–8 (frequências em Γ da célula ou supercélula, com o fator do phonopy).
+  · SIESTA: o vibra (`SystemLabel.bands` com o `.vectors`, ou só o `.vectors`).
+  · ABINIT: a saída do anaddb, com a separação LO-TO em Γ.
+  · Moléculas: frequências e intensidades IV (e Raman no Gaussian e no ORCA) das saídas do Gaussian, ORCA, NWChem e Psi4, e o `vibspectrum` do xtb/Turbomole. A termodinâmica mostrada é a vibracional, por mol de moléculas; a saída também continua aberta nas abas eletrônicas.
+- Nomes dos pontos especiais em redes cúbicas (sc, fcc, bcc) em qualquer base primitiva (por exemplo a do Quantum ESPRESSO), quando o programa não escreve os rótulos.
+- Conferido com os números que os próprios programas escrevem: energia de ponto zero do Gaussian (0,177131 Ha), do ORCA (0,17649693 Eh) e do xtb (0,161236859 Eh), e entropia e Cv vibracionais do Gaussian a 298,15 K. A página e o Python leem os mesmos números (testes em tests/test_fonons.py; arquivos e licenças em tests/data/fonons/ORIGEM.md).
+- Linha de comando: uma saída de molécula ou um vasprun.xml com frequências gera a análise eletrônica e, na subpasta fonons/, a de vibrações; uma pasta só de fônons (por exemplo .freq + .phdos + saída do pw.x) vai direto para os fônons. A janela do programa instalado (Análise local) aceita esses arquivos, e o autoteste do Windows e do macOS confere o módulo de fônons.
+- Guia e README: tópico Fônons com os arquivos e os comandos de cada programa.
+
+## 3.2.0 — dezembro de 2026
+- Fônons: nova aba Fônons (web, Python, Windows e macOS) que lê o .phonon do CASTEP e o band.yaml/mesh.yaml do phonopy. Mostra a dispersão de fônons e a DOS de fônons, avisa sobre modos imaginários e calcula a termodinâmica harmônica (energia de ponto zero, F, S, Cv e E em função de T, por mol de células). Quando o CASTEP escreveu as intensidades, mostra também os espectros IV e Raman em Γ.
+- Os números da termodinâmica são iguais aos do thermal_properties.yaml do phonopy para o mesmo mesh.yaml, e a página e o Python dão os mesmos valores (testes novos em tests/test_fonons.py, com arquivos reais do Euphonic, do PDielec e do exemplo de NaCl do phonopy; origem em tests/data/fonons/ORIGEM.md).
+- Linha de comando: `brumare seed.phonon` ou `brumare --fonons band.yaml,mesh.yaml`, com --fon-unidade (cm-1, THz, meV), --fon-sigma, --fon-fwhm, --fon-tol e --fon-tmax. Salva figuras, .dat (dispersão, DOS, F/S/Cv/E, IV, Raman), o resumo .txt e o .bib (Refson et al. 2006 ou Togo e Tanaka 2015, e Baroni et al. 2001).
+- Guia: tópico Fônons (de quais arquivos, passo a passo no CASTEP e no phonopy, como interpretar os modos imaginários, a ZPE e a correção de ΔH, e os cuidados da aproximação harmônica); phonopy na lista de programas.
+- AGENTS.md: instruções e estado do projeto para continuar o trabalho no Antigravity (lido desde a versão 1.20.5) e em outros editores com IA (Claude Code, Codex, Cursor)..
+- Artigo para o JOSS (paper/paper.md) atualizado para a 3.2.0.
+
+## 3.1.0 — dezembro de 2026
+- Guia interativo no lugar da aba Teoria: um tópico para cada análise (Bandas, DOS e PDOS, Bandas + DOS, Bandas projetadas, Estrutura 3D e densidade, Δρ, Zona de Brillouin, Defeito e termodinâmica, Comparação, Análise, Análise local), para os 21 programas e para as funções (salvar figuras e dados, editor, citar, nuvem, linha de comando). Cada análise diz de quais arquivos precisa, o passo a passo (com caixas para marcar), como interpretar as saídas e os cuidados de física; tem busca e botão para abrir a aba. A teoria com as equações continua no Guia, em "Teoria e equações", e cada tópico leva à seção certa.
+- Botão "?" na barra de abas: abre o Guia no assunto da aba em que se está.
+- Cuidados de física escritos no Guia: gap de Kohn–Sham (LDA/GGA) subestimado; DOS do caminho não representa o cristal; massa efetiva só ao longo do caminho; energia de formação só para defeitos neutros, sem correção de tamanho finito; ΔH e T_d sem energia de ponto zero; Bader com densidade de valência; Δρ depende da referência; HOMO–LUMO não é o gap fundamental.
+- As duas abas de diferença de densidade agora se chamam "Δρ: números" e "Δρ: figuras".
+- Com dados abertos, a abertura da página fica compacta e a página rola até as abas (os resultados aparecem sem rolar, também no celular).
+- Barra de gaps quebra em linhas no celular; o seletor de idioma mostra o nome inteiro (no celular, só a sigla).
+- Tutorial: a seção "Programas suportados" lista os 21 programas com arquivos e como gerar (antes dizia só CASTEP, VASP e SIESTA); numeração das seções corrigida nos 6 idiomas (sem 12b e 18b).
+- pyproject: Python 3.9 ou mais novo (o mesmo testado no CI) e palavras-chave com os 21 programas.
+- Auditoria completa do programa (física, software, interface e publicação).
+- Nada muda nos cálculos nem nas funções de salvar figuras e dados.
+
 ## 3.0.7 — dezembro de 2026
 - Aplicativo próprio para macOS: BrUMaRe.app para Macs com Apple Silicon (M1, M2, M3...), num .dmg com atalho para Aplicativos, a linha de comando (brumare-cli) e instruções. Gerado e testado num Mac pelo GitHub Actions (autoteste do app e análise real com a linha de comando) e publicado no Release junto com o Windows e o Python. Para montar num Mac: bash packaging/macos/montar_mac.sh.
 - No macOS, a janela usa primeiro o motor do próprio sistema (WebKit, o do Safari); Chrome ou Edge em modo aplicativo ficam como reserva.
 - README: instalação no Mac e a foto do autor, que agora vem do GitHub.
+- Primeira abertura: no Windows, "Mais informações → Executar assim mesmo" no SmartScreen; no macOS, se aparecer "está danificado", `xattr -cr /Applications/BrUMaRe.app` (no LEIA-ME do .dmg, nas notas do Release e no site).
 
 ## 3.0.6 — dezembro de 2026
 - A página aparece antes das bibliotecas de gráficos (3,5 MB): Plotly e JSZip carregam com "defer" e, se o CDN falhar, vendor/reserva.js usa o segundo CDN ou as cópias de vendor/ (também abrindo o index.html direto do disco). Com o CDN fora do ar, no teste de celular do Lighthouse, a primeira pintura caiu de 17,0 s para 6,6 s.

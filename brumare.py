@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.0.71  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.4.4  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,16 +36,106 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.0.71"
+VERSAO = "3.4.4"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.4.4",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Bandas: spin ↑ em laranja e spin ↓ em roxo, as cores da logo e do site (web, Python, Windows, macOS e Linux)",
+   "Quantum ESPRESSO: lê a saída do projwfc.x na pasta do cálculo e passa a ter PDOS (elemento, camada, orbital m, átomo) e bandas com peso e projetadas, como o CASTEP e o…",
+   "Todos os dados de MgH₂ (castep_MgH2_Fe, bader_MgH2_Fe, exemplos e figuras mgh2_*) citam o TCC do autor (UNILA, 2025)",
+   "Guia e README: quais programas têm bandas com peso e projetadas (CASTEP, VASP e Quantum ESPRESSO) e por que os outros não têm"
+  ]
+ },
+ {
+  "versao": "3.4.3",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Bandas: spin ↑ em preto e spin ↓ em laranja (o laranja da logo e do site; no tema escuro, branco e laranja-claro), para os dois spins se destacarem",
+   "DOS e PDOS: opção de preencher a área sob cada curva com a mesma cor da linha, com 40 % de opacidade (painel na página; --preencher no Python). Começa desligada",
+   "Nova aba \"Bandas com peso\", ao lado das bandas: cada banda vira uma faixa cuja espessura é proporcional ao peso da projeção (elemento, orbital ou átomo), grossa onde a…",
+   "Painéis flutuantes: Controles, Conta/Contato e o editor do gráfico (agora flutuante, com o botão \"✎ Editar gráfico\") têm um X para fechar; Esc fecha todos",
+   "Citações: o TCC do autor (handle do DSpace da UNILA) como origem dos dados do CASTEP do MgH₂:Fe",
+   "Auditoria interna: o código Bader não tem nada em comum com o pybader, e as cargas diferem 0,0008 e em média. Cores t2g/eg trocadas pelas da paleta do site"
+  ]
+ },
+ {
+  "versao": "3.4.2",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Auditoria de originalidade e origem: código, texto e visual comparados com sumo, pymatgen, ASE, PyProcar, cclib, seekpath e phonopy",
+   "Cores dos elementos nas estruturas agora vêm do esquema \"VESTA\" do pymatgen (109 elementos, MIT, com crédito); as da 3.4.0 tinham 20 diferenças",
+   "Licenças que faltavam em vendor/licencas (moyo, libjxl, jSquash, pymatgen) e vendor/LEIAME.md reescrito com todos os componentes e tabelas de terceiros",
+   "tests/data/ORIGEM.md com a origem de todas as pastas de teste, conferida pelo hash dos arquivos",
+   "README: licença GPL-3.0-or-later explicada (o texto antigo sugeria escolher uma) e nova seção \"Trabalhos relacionados e inspiração\""
+  ]
+ },
+ {
+  "versao": "3.4.1",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Cores da logo e do site nas figuras (web, Python, Windows e macOS): bandas com spin ↑ em verde e spin ↓ em roxo (tracejado)",
+   "Todas as figuras de estrutura (3D e projeções 2D, na página e no Python) usam as cores dos elementos do VESTA"
+  ]
+ },
+ {
+  "versao": "3.4.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Novo visual das figuras de bandas, DOS, PDOS e bandas projetadas, no estilo do Origin (web, Python, Windows e macOS): moldura mais grossa, marcas para dentro nos quatro…",
+   "Estrutura 3D: átomos como esferas sombreadas, com brilho e volume, nas cores do VESTA, e ligações como cilindros de duas cores (metade de cada átomo)",
+   "Nenhum número mudou; as funções de salvar figuras e dados são as mesmas"
+  ]
+ },
+ {
+  "versao": "3.3.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Fônons e vibrações de outros programas, na aba Fônons da página e no Python, igual em todas as versões (web, linha de comando, janela do Python, Windows e macOS):",
+   "Nomes dos pontos especiais em redes cúbicas (sc, fcc, bcc) em qualquer base primitiva (por exemplo a do Quantum ESPRESSO), quando o programa não escreve os rótulos",
+   "Conferido com os números que os próprios programas escrevem: energia de ponto zero do Gaussian (0,177131 Ha), do ORCA (0,17649693 Eh) e do xtb (0,161236859 Eh), e…",
+   "Linha de comando: uma saída de molécula ou um vasprun.xml com frequências gera a análise eletrônica e, na subpasta fonons/, a de vibrações",
+   "Guia e README: tópico Fônons com os arquivos e os comandos de cada programa"
+  ]
+ },
+ {
+  "versao": "3.2.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Fônons: nova aba Fônons (web, Python, Windows e macOS) que lê o .phonon do CASTEP e o band.yaml/mesh.yaml do phonopy",
+   "Os números da termodinâmica são iguais aos do thermal_properties.yaml do phonopy para o mesmo mesh.yaml, e a página e o Python dão os mesmos valores (testes novos em…",
+   "Linha de comando: brumare seed.phonon ou brumare --fonons band.yaml,mesh.yaml, com --fon-unidade (cm-1, THz, meV), --fon-sigma, --fon-fwhm, --fon-tol e --fon-tmax",
+   "Guia: tópico Fônons (de quais arquivos, passo a passo no CASTEP e no phonopy, como interpretar os modos imaginários, a ZPE e a correção de ΔH, e os cuidados da…",
+   "AGENTS.md: instruções e estado do projeto para continuar o trabalho no Antigravity (lido desde a versão 1.20.5) e em outros editores com IA (Claude Code, Codex, Cursor)",
+   "Artigo para o JOSS (paper/paper.md) atualizado para a 3.2.0"
+  ]
+ },
+ {
+  "versao": "3.1.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Guia interativo no lugar da aba Teoria: um tópico para cada análise (Bandas, DOS e PDOS, Bandas + DOS, Bandas projetadas, Estrutura 3D e densidade, Δρ, Zona de…",
+   "Botão \"?\" na barra de abas: abre o Guia no assunto da aba em que se está",
+   "Cuidados de física escritos no Guia: gap de Kohn–Sham (LDA/GGA) subestimado",
+   "As duas abas de diferença de densidade agora se chamam \"Δρ: números\" e \"Δρ: figuras\"",
+   "Com dados abertos, a abertura da página fica compacta e a página rola até as abas (os resultados aparecem sem rolar, também no celular)",
+   "Barra de gaps quebra em linhas no celular; o seletor de idioma mostra o nome inteiro (no celular, só a sigla)",
+   "Tutorial: a seção \"Programas suportados\" lista os 21 programas com arquivos e como gerar (antes dizia só CASTEP, VASP e SIESTA)",
+   "pyproject: Python 3.9 ou mais novo (o mesmo testado no CI) e palavras-chave com os 21 programas",
+   "Auditoria completa do programa (física, software, interface e publicação)",
+   "Nada muda nos cálculos nem nas funções de salvar figuras e dados"
+  ]
+ },
  {
   "versao": "3.0.7",
   "data": "dezembro de 2026",
   "itens": [
    "Aplicativo próprio para macOS: BrUMaRe.app para Macs com Apple Silicon (M1, M2, M3...), num .dmg com atalho para Aplicativos, a linha de comando (brumare-cli) e…",
    "No macOS, a janela usa primeiro o motor do próprio sistema (WebKit, o do Safari); Chrome ou Edge em modo aplicativo ficam como reserva",
-   "README: instalação no Mac e a foto do autor, que agora vem do GitHub"
+   "README: instalação no Mac e a foto do autor, que agora vem do GitHub",
+   "Primeira abertura: no Windows, \"Mais informações → Executar assim mesmo\" no SmartScreen"
   ]
  },
  {
@@ -520,6 +610,12 @@ BIB_METODOS = {
   doi     = {10.1021/acs.jpcc.7b07421}
 }"""),
     'henkelman2006': ('partição de Bader (on-grid)', '@article{henkelman2006,\n  author  = {Henkelman, Graeme and Arnaldsson, Andri and Jónsson, Hannes},\n  title   = {A fast and robust algorithm for {Bader} decomposition of charge density},\n  journal = {Computational Materials Science},\n  volume  = {36},\n  number  = {3},\n  pages   = {354--360},\n  year    = {2006},\n  doi     = {10.1016/j.commatsci.2005.04.010},\n}'),
+    'refson2006': ('fônons por DFPT no CASTEP', '@article{refson2006,\n  author  = {Refson, Keith and Tulip, Paul R. and Clark, Stewart J.},\n  title   = {Variational density-functional perturbation theory for dielectrics and lattice dynamics},\n  journal = {Physical Review B},\n  volume  = {73},\n  number  = {15},\n  pages   = {155114},\n  year    = {2006},\n  doi     = {10.1103/PhysRevB.73.155114},\n}'),
+    'togo2015phonopy': ('fônons pelo phonopy', '@article{togo2015phonopy,\n  author  = {Togo, Atsushi and Tanaka, Isao},\n  title   = {First principles phonon calculations in materials science},\n  journal = {Scripta Materialia},\n  volume  = {108},\n  pages   = {1--5},\n  year    = {2015},\n  doi     = {10.1016/j.scriptamat.2015.07.021},\n}'),
+    'baroni2001': ('dinâmica de rede e termodinâmica harmônica', '@article{baroni2001,\n  author  = {Baroni, Stefano and de Gironcoli, Stefano and Dal Corso, Andrea and Giannozzi, Paolo},\n  title   = {Phonons and related crystal properties from density-functional perturbation theory},\n  journal = {Reviews of Modern Physics},\n  volume  = {73},\n  number  = {2},\n  pages   = {515--562},\n  year    = {2001},\n  doi     = {10.1103/RevModPhys.73.515},\n}'),
+    'jpegxl_iso': ('formato JPEG XL (.jxl)', '@misc{jpegxl_iso,\n  author       = {{ISO/IEC}},\n  title        = {{ISO/IEC} 18181-1:2022 Information technology -- {JPEG XL} image coding system -- Part 1: Core coding system},\n  year         = {2022},\n  howpublished = {International Organization for Standardization},\n  note         = {Formato de arquivo: ISO/IEC 18181-2:2021},\n}'),
+    'sneyers2025jxl': ('codificação JPEG XL', '@misc{sneyers2025jxl,\n  author       = {Sneyers, Jon and others},\n  title        = {The {JPEG XL} Image Coding System: History, Features, Coding Tools, Design Rationale, and Future},\n  year         = {2025},\n  eprint       = {2506.05987},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.MM},\n  doi          = {10.48550/arXiv.2506.05987},\n}'),
+    'libjxl': ('codificador libjxl (via jSquash/Squoosh)', '@software{libjxl,\n  author = {{JPEG XL Project Authors}},\n  title  = {libjxl: {JPEG XL} reference implementation},\n  url    = {https://github.com/libjxl/libjxl},\n  note   = {Licença BSD-3-Clause; no navegador pelo pacote @jsquash/jxl 1.3.0 (Apache-2.0), derivado do Squoosh},\n}'),
     'setyawan2010': ('caminho de alta simetria na zona de Brillouin', '@article{setyawan2010,\n  author  = {Setyawan, Wahyu and Curtarolo, Stefano},\n  title   = {High-throughput electronic band structure calculations: Challenges and tools},\n  journal = {Computational Materials Science},\n  volume  = {49},\n  number  = {2},\n  pages   = {299--312},\n  year    = {2010},\n  doi     = {10.1016/j.commatsci.2010.05.010},\n}'),
     'voronoi1908': ('cargas por átomo (células de Voronoi)', '@article{voronoi1908,\n  author  = {Voronoi, Georges},\n  title   = {Nouvelles applications des paramètres continus à la théorie des formes quadratiques. {Deuxième} mémoire},\n  journal = {Journal für die reine und angewandte Mathematik},\n  volume  = {134},\n  pages   = {198--287},\n  year    = {1908},\n  doi     = {10.1515/crll.1908.134.198},\n}'),
     'momma2011vesta': ('visualização no VESTA', '@article{momma2011vesta,\n  author  = {Momma, Koichi and Izumi, Fujio},\n  title   = {{VESTA 3} for three-dimensional visualization of crystal, volumetric and morphology data},\n  journal = {Journal of Applied Crystallography},\n  volume  = {44},\n  number  = {6},\n  pages   = {1272--1276},\n  year    = {2011},\n  doi     = {10.1107/S0021889811038970},\n}'),
@@ -659,9 +755,11 @@ def sobre_texto():
 HA2EV = 27.211386245988                    # CODATA 2018 (mesmo do CASTEP)
 BOHR2ANG = 0.529177210903
 ORB_NAMES = ["s", "p", "d", "f"]
-COLORS = ["#CC33A7", "#A7CC33", "#33A7CC", "#E69F00", "#D55E00",
-          "#0072B2", "#009E73", "#7F7F7F", "#8C564B", "#17BECF"]
-ORB_COLORS = {"s": "#1f77b4", "p": "#d62728", "d": "#2ca02c", "f": "#9467bd"}
+# 3.4.0: paleta no estilo do Origin (cores puras e escuras, legíveis em preto e branco por estilo de linha)
+COLORS = ["#D92D45", "#6A3FE0", "#D9691A", "#13A383", "#2F6FD6",
+          "#B26B00", "#0A7380", "#8B1E5C", "#5B4BD1", "#6B6B6B"]          # 3.4.1: cores da logo e do site
+ORB_COLORS = {"s": "#D92D45", "p": "#6A3FE0", "d": "#D9691A", "f": "#13A383"}
+SPIN_UP, SPIN_DN = "#D9691A", "#6A3FE0"                                    # 3.4.4: spin ↑ laranja e ↓ roxo (cores da logo e do site)
 SPIN_TAG = {0: "up", 1: "down"}
 
 
@@ -1095,13 +1193,28 @@ def write_bands_dat(fn, dist, E, ticks, labels, ef_ev, shifted, ref=0.0):
 # =========================================================================== #
 #                                 GRAFICOS                                    #
 # =========================================================================== #
+PREENCHER = [False]          # --preencher: DOS/PDOS preenchidas com a cor da linha a 40 %
+
+
 def style(base):
+    """Estilo de publicação no padrão do Origin: moldura grossa, marcas para dentro nos quatro lados (com as
+    secundárias), legenda com moldura preta e fonte sem serifa (Arial quando instalada)."""
     plt.rcParams.update({
-        "font.size": base, "axes.linewidth": 1.2, "axes.labelsize": base + 2,
-        "xtick.direction": "in", "ytick.direction": "in",
-        "xtick.major.width": 1.2, "ytick.major.width": 1.2,
-        "legend.frameon": True, "legend.framealpha": 0.9, "legend.edgecolor": "0.8", "savefig.bbox": "tight",
-        "font.family": "DejaVu Sans", "mathtext.default": "regular"})
+        "font.size": base, "axes.linewidth": 1.6, "axes.labelsize": base + 2, "axes.labelweight": "normal",
+        "font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "Helvetica", "DejaVu Sans"],
+        "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
+        "xtick.minor.visible": True, "ytick.minor.visible": True,
+        "xtick.major.size": 7, "ytick.major.size": 7, "xtick.minor.size": 3.5, "ytick.minor.size": 3.5,
+        "xtick.major.width": 1.4, "ytick.major.width": 1.4, "xtick.minor.width": 1.0, "ytick.minor.width": 1.0,
+        "xtick.major.pad": 6, "ytick.major.pad": 6, "lines.linewidth": 1.6,
+        "legend.frameon": True, "legend.framealpha": 1.0, "legend.edgecolor": "black", "legend.fancybox": False,
+        "patch.linewidth": 1.0, "axes.prop_cycle": plt.cycler(color=COLORS),
+        "savefig.bbox": "tight", "mathtext.default": "regular"})
+
+
+def _sem_minor_x(ax):
+    """Eixo k das bandas: sem marcas secundárias (só os pontos de alta simetria)."""
+    ax.xaxis.set_minor_locator(plt.NullLocator())
 
 
 # Energia original no eixo: os dados ficam relativos a um E_F comum e o eixo mostra E = valor + E_F,
@@ -1142,7 +1255,7 @@ def _eixo_original(fig):
         if e == "y":
             ax.set_yticks(pos); ax.set_yticklabels(lab); ax.set_ylim(lo, hi)
         else:
-            ax.set_xticks(pos); ax.set_xticklabels(lab); ax.set_xlim(lo, hi)
+            ax.set_xticks(pos); _sem_minor_x(ax); ax.set_xticklabels(lab); ax.set_xlim(lo, hi)
 
 
 _savefig_original = plt.Figure.savefig
@@ -1155,6 +1268,7 @@ _AVISO_JXL = []
 
 def _gravar_jxl(fig, caminho, kw):
     """JPEG XL via libjxl (imagecodecs): sem perdas com qualidade 100; senão distância visual da libjxl."""
+    USADOS.update(("jpegxl_iso", "sneyers2025jxl", "libjxl"))
     try:
         import imagecodecs
     except ImportError:
@@ -1211,7 +1325,7 @@ def deco_bands(ax, dist, ticks, labels, ymin, ymax, ylabel=True):
     linha_ef(ax, "y")
     ax.set_xlim(dist[0], dist[-1])
     ax.set_ylim(ymin, ymax)
-    ax.set_xticks(ticks)
+    ax.set_xticks(ticks); _sem_minor_x(ax)
     ax.set_xticklabels(labels)
     if ylabel:
         ax.set_ylabel(r"E $-$ E$_F$ (eV)" if ylabel is True else ylabel)
@@ -1234,8 +1348,7 @@ CASTEP2M = {"S": "s", "PX": "px", "PY": "py", "PZ": "pz", "DZZ": "dz2",
 PRETTY = {"px": "p$_x$", "py": "p$_y$", "pz": "p$_z$", "dz2": "d$_{z^2}$",
           "dyz": "d$_{yz}$", "dxz": "d$_{xz}$", "dx2-y2": "d$_{x^2-y^2}$",
           "dxy": "d$_{xy}$", "t2g": "t$_{2g}$", "eg": "e$_g$"}
-M_COLORS = ["#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
-            "#8c564b", "#e377c2"]
+M_COLORS = ["#2F6FD6", "#D9691A", "#13A383", "#D92D45", "#6A3FE0", "#B26B00", "#8B1E5C"]
 
 
 def read_castep_orbitals(fname):
@@ -1944,7 +2057,7 @@ def defect_report(seed, a, outdir):
         ax.scatter(xs, ys, s=28, alpha=.8, color="#0072B2", label="em torno do defeito")
         for k, (m, s) in bk.items():
             ax.errorbar(u.index(f"{k}\n(bulk)"), m, yerr=s, fmt="D", color="k", capsize=4, label="bulk (média ± σ)")
-        ax.set_xticks(range(len(u))); ax.set_xticklabels(u); ax.set_ylabel("comprimento de ligação (Å)")
+        ax.set_xticks(range(len(u))); _sem_minor_x(ax); ax.set_xticklabels(u); ax.set_ylabel("comprimento de ligação (Å)")
     ax.set_title(f"{base}: entorno de {C['label']}", fontsize=a.fontsize)
     h_, l_ = ax.get_legend_handles_labels(); dd = dict(zip(l_, h_)); ax.legend(dd.values(), dd.keys(), fontsize=a.fontsize - 3)
     fig.savefig(out(f"defeito.{a.format}"), dpi=a.dpi); plt.close(fig)
@@ -2677,7 +2790,7 @@ def planes_report(seed, a, outdir, G=None, arr=None, field="rho", st=None):
             ax.plot(x_, y_, "o", ms=3 + 4 * COVR.get(re.match(r"[A-Z][a-z]?", s)[0], 1), mfc=CPKC.get(s, "#ff1493"), mec="k", mew=.5)
             if s not in ("H", "Mg") or (abs(x_) < .01 and abs(y_) < .01):
                 ax.annotate(lab, (x_, y_), xytext=(2, 3), textcoords="offset points", fontsize=7, color="w" if G is not None and field == "rho" else "k")
-        ax.set_xlim(*xr); ax.set_ylim(*yr); ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_xlim(*xr); ax.set_ylim(*yr); ax.set_aspect("equal"); ax.set_xticks([]); _sem_minor_x(ax); ax.set_yticks([]); ax.yaxis.set_minor_locator(plt.NullLocator())
         ax.set_title(f"{miller_str(hk)}  d = {pl['d']:.3f} Å\n→ {pl['lab1']}   ↑ {pl['lab2']}", fontsize=9)
     if zs:
         cb = fig.colorbar(zs[0], ax=axs.ravel().tolist(), shrink=.8); cb.set_label(r"log$_{10}\,\rho$ (e/Å$^3$)" if field == "rho" else "valor (e/Å$^3$)")
@@ -2687,8 +2800,12 @@ def planes_report(seed, a, outdir, G=None, arr=None, field="rho", st=None):
     print(f" -> {nm}  ({len(lst)} planos)")
 
 
+# raios covalentes de Cordero et al., Dalton Trans. (2008) 2832, doi:10.1039/b801115j
 COVR = dict(H=0.31, Li=1.28, B=0.84, C=0.76, N=0.71, O=0.66, Na=1.66, Mg=1.41, Al=1.21, Si=1.11, Ti=1.60, V=1.53, Cr=1.39, Mn=1.39, Fe=1.32, Co=1.26, Ni=1.24, Cu=1.32, Zn=1.22, Zr=1.75, Nb=1.64, Pd=1.39)
 CPKC = dict(H="#d9d9d9", Mg="#8aff00", Fe="#e06633", Ni="#50d050", Co="#f090a0", Ti="#bfc2c7", Al="#bfa6a6", V="#a6a6ab", Cr="#8a99c7", Mn="#9c7ac7", Cu="#c88033", Zn="#7d80b0", O="#ff0d0d", C="#909090", N="#3050f8", Li="#cc80ff", Na="#ab5cf2")
+# cores do esquema 'VESTA' do pymatgen (vis/ElementColorSchemes.yaml, MIT), derivado do VESTA (Momma e Izumi, 2011)
+VESTA_COLORS = dict(Ac="#70ABFA", Ag="#C0C0C0", Al="#81B2D6", Am="#545CF2", Ar="#CFFEC4", As="#74D057", At="#754F45", Au="#FFD123", B="#1FA20F", Ba="#00C900", Be="#5ED77B", Bh="#E00038", Bi="#9E4FB5", Bk="#8A4FE3", Br="#7E3102", C="#4C4C4C", Ca="#5A96BD", Cd="#FFD98F", Ce="#FFFFC7", Cf="#A136D4", Cl="#31FC02", Cm="#785CE3", Co="#0000AF", Cr="#00009E", Cs="#57178F", Cu="#2247DC", Db="#D1004F", Dy="#1FFFC7", Er="#00E675", Es="#B31FD4", Eu="#61FFC7", F="#B0B9E6", Fe="#B57100", Fm="#B31FBA", Fr="#420066", Ga="#9EE373", Gd="#45FFC7", Ge="#7E6EA6", H="#FFCCCC", He="#FCE8CE", Hf="#4DC2FF", Hg="#B8B8D0", Ho="#00FF9C", Hs="#E6002E", I="#940094", In="#A67573", Ir="#175487", K="#A121F6", Kr="#FAC1F3", La="#5AC449", Li="#86DF73", Lr="#C70066", Lu="#00AB24", Md="#B30DA6", Mg="#FB7B15", Mn="#A7089D", Mo="#54B5B5", Mt="#EB0026", N="#B0B9E6", Na="#F9DC3C", Nb="#73C2C9", Nd="#C7FFC7", Ne="#FE37B5", Ni="#B7BBBD", No="#BD0D87", Np="#0080FF", O="#FE0300", Os="#266696", P="#C09CC2", Pa="#00A1FF", Pb="#575961", Pd="#006985", Pm="#A3FFC7", Po="#AB5C00", Pr="#D9FFC7", Pt="#D0D0E0", Pu="#006BFF", Ra="#007D00", Rb="#702EB0", Re="#267DAB", Rf="#CC0059", Rh="#0A7D8C", Rn="#428296", Ru="#248F8F", S="#FFFA00", Sb="#9E63B5", Sc="#B563AB", Se="#9AEF0F", Sg="#D90045", Si="#1B3BFA", Sm="#8FFFC7", Sn="#9A8EB9", Sr="#00FF00", Ta="#4DA6FF", Tb="#30FFC7", Tc="#3B9E9E", Te="#D47A00", Th="#00BAFF", Ti="#78CAFF", Tl="#A6544D", Tm="#00D452", U="#008FFF", V="#E51900", W="#2194D6", Xe="#429EB0", Y="#94FFFF", Yb="#00BF38", Zn="#8F8F81", Zr="#00FF00")
+CPKC.update(VESTA_COLORS)   # 3.4.1: estruturas com as cores do VESTA
 
 
 def voronoi_report(seed, a, G, st, fn, delta=None):
@@ -4287,6 +4404,79 @@ def read_qe_xml(fn):
                 kw=np.array(kw), ef=ef, nel=nel, E=E, func=func, cut=f"{float(cut) * 2:.0f} Ry" if cut else "")
 
 
+QE_M = {0: ["s"], 1: ["pz", "px", "py"], 2: ["dz2", "dxz", "dyz", "dx2-y2", "dxy"], 3: [f"f{i}" for i in range(1, 8)]}
+
+
+def read_projwfc_out(fn):
+    """Saída de texto do projwfc.x (Quantum ESPRESSO): estados atômicos e |<φ|ψ>|² por banda e ponto k.
+    Devolve estados [(átomo, espécie, l, nome)] e pesos w[bloco k][banda][estado] (blocos: spin ↑ e depois ↓)."""
+    L = open(fn, encoding="utf-8", errors="replace").read().splitlines()
+    est = []
+    for l in L:
+        m = re.match(r"\s*state #\s*(\d+): atom\s+(\d+) \(\s*(\w+)\s*\)\s*, wfc\s+\d+ \(l=(\d)\s*(.*)\)", l)
+        if m:
+            ll, resto = int(m.group(4)), m.group(5)
+            mm = re.search(r"m=\s*(\d+)", resto)
+            nome = QE_M.get(ll, ["?"])[int(mm.group(1)) - 1] if mm and "j=" not in resto else ("spdf"[ll] + " " + re.sub(r"\s+", " ", resto.strip()))
+            if "s_z" in resto:
+                nome += " ↑" if "s_z= 0.5" in resto or "s_z=+0.5" in resto else " ↓"
+            est.append((int(m.group(2)), m.group(3), ll, nome))
+    blocos, atual, banda = [], None, None
+    for l in L:
+        if re.match(r"^\s*k =", l):
+            atual = {}; blocos.append(atual); banda = None
+        elif atual is not None and l.startswith("==== e("):
+            banda = int(re.search(r"e\(\s*(\d+)\)", l).group(1)) - 1
+            atual[banda] = {}
+        elif atual is not None and banda is not None and "[#" in l:
+            for c, i in re.findall(r"([\d.]+)\*\[#\s*(\d+)\]", l):
+                atual[banda][int(i) - 1] = atual[banda].get(int(i) - 1, 0.0) + float(c)
+        elif l.startswith("Lowdin Charges"):
+            break
+    nb = max((max(b) + 1 for b in blocos if b), default=0)
+    w = np.zeros((len(blocos), nb, len(est)))
+    for k, b in enumerate(blocos):
+        for j, d in b.items():
+            for i, v in d.items():
+                if i < len(est):
+                    w[k, j, i] = v
+    return dict(estados=est, w=w)
+
+
+def _qe_projwfc(pasta, ns, nk, nb, species, seed):
+    """Anexa as projeções do projwfc.x ao cálculo do QE da mesma pasta (PDOS e bandas com peso)."""
+    for g in sorted(glob.glob(os.path.join(pasta, "*"))):
+        if not os.path.isfile(g) or os.path.getsize(g) > 2e8 or g.lower().endswith((".xml", ".upf", ".save")):
+            continue
+        try:
+            with open(g, encoding="utf-8", errors="replace") as f:
+                if "Program PROJWFC" not in f.read(4000):
+                    continue
+        except OSError:
+            continue
+        R = read_projwfc_out(g)
+        if R["w"].shape[0] != ns * nk:
+            print(f" AVISO (QE): {os.path.basename(g)} tem {R['w'].shape[0]} blocos k, o cálculo tem {ns * nk}; projeções ignoradas.")
+            return
+        cnt, ion, sp_i, am, mn, sh = {}, [], [], [], [], []
+        vistos = {}
+        for at, el, l, nome in R["estados"]:
+            if at not in vistos:
+                cnt[el] = cnt.get(el, 0) + 1; vistos[at] = cnt[el]
+            if el not in species:
+                species.append(el)
+            sp_i.append(species.index(el) + 1); ion.append(vistos[at]); am.append(l); mn.append(nome); sh.append("spdf"[l])
+        P = _orbital_record(sp_i, ion, am, mn, sh)
+        W = np.zeros((ns, nk, nb, len(R["estados"])))
+        nbp = min(nb, R["w"].shape[1])
+        W[:, :, :nbp, :] = R["w"].reshape(ns, nk, -1, len(R["estados"]))[:, :, :nbp, :]
+        P["w"] = W
+        P["kidx"], P["kfrac"] = np.arange(1, nk + 1), _VIRT[seed + ".bands"]["kfrac"]
+        _VIRT[seed + ".pdos_bin"] = P
+        print(f" QE: projeções do projwfc.x ({os.path.basename(g)}): {len(R['estados'])} estados atômicos")
+        return
+
+
 def load_qe(path):
     """Registra um calculo Quantum ESPRESSO (pasta .save, pasta com data-file-schema.xml ou o proprio XML)."""
     fn = path if os.path.isfile(path) else os.path.join(path, "data-file-schema.xml")
@@ -4315,6 +4505,7 @@ def load_qe(path):
     _VIRT[seed + ".bands"] = B
     _VIRT[seed + ".cell"] = dict(species=species, struct=struct)
     _VIRT[seed + ".castep"] = dict(extra=X, struct=C, orbitals=({}, {}), zion={})
+    _qe_projwfc(d, ns, nk, nb, species, seed)
     for cube in sorted(glob.glob(os.path.join(os.path.dirname(d), "*.cube")) + glob.glob(os.path.join(d, "*.cube"))):
         _VIRT[seed + ".den_fmt"] = (lambda fn=cube: read_density(fn)); _VNAME[seed + ".den_fmt"] = cube
         break
@@ -7263,7 +7454,7 @@ def compare_report(items, a, outdir):
         fig, axs = plt.subplots(1, nb_, figsize=(max(a.width, 3.2 * nb_), a.height), sharey=True, squeeze=False)
         for ax, (nm, dist, ticks, labels, Es, gp) in zip(axs[0], bandsets):
             for s_, E_ in enumerate(Es):
-                plot_bands(ax, dist, E_, "#1f4e9c" if s_ == 0 else "#c0392b", "-" if s_ == 0 else "--", 1.0)
+                plot_bands(ax, dist, E_, SPIN_UP if s_ == 0 else SPIN_DN, "-" if s_ == 0 else "--", 1.0)
             deco_bands(ax, dist, ticks, labels, a.ymin, a.ymax, r"E $-$ E$_F$ (eV)" if ax is axs[0][0] else False)
             ax.set_title(f"{nm}  gap {gp:.3f} eV", fontsize=a.fontsize - 1)
         fig.tight_layout(); fig.savefig(out(f"comparacao_bandas.{a.format}"), dpi=a.dpi); plt.close(fig)
@@ -7278,6 +7469,742 @@ def compare_report(items, a, outdir):
     write_citation(outdir, "comparacao", {r["programa"] for r in rows})
     print(f" -> {out('comparacao.dat')}, comparacao.txt e figuras ({len(rows)} calculos: " + ", ".join(f"{r['nome']} [{r['programa']}]" for r in rows) + ")")
 
+
+
+# =========================================================================== #
+#        FÔNONS (3.2.0): CASTEP .phonon e phonopy band.yaml / mesh.yaml        #
+# =========================================================================== #
+# Frequências guardadas em cm-1 (unidade padrão do CASTEP). O BrUMaRe não calcula fônons:
+# lê o que o programa escreveu (CASTEP: DFPT ou diferenças finitas; phonopy: deslocamentos finitos).
+CM1_EV = 1.239841984e-4           # h c (1 cm-1) em eV
+THZ_CM1 = 33.35640952             # 1 THz em cm-1
+KB_EV = 8.617333262e-5            # eV/K
+EV_KJMOL = 96.48533212            # eV -> kJ/mol
+FON_UNID = {"cm-1": 1.0, "THz": 1.0 / THZ_CM1, "meV": CM1_EV * 1000.0}
+
+
+def ler_phonon_castep(fn):
+    """CASTEP .phonon: cabeçalho (rede, átomos, massas, unidades) e, por q-ponto, frequências,
+    intensidades IV e atividades Raman quando o CASTEP as calculou."""
+    with open(fn, encoding="utf-8", errors="replace") as f:
+        L = f.read().splitlines()
+    i = 0
+    hdr = {}
+    lat, at = [], []
+    while i < len(L) and "END header" not in L[i]:
+        s = L[i].strip()
+        m = re.match(r"Number of (ions|branches|wavevectors)\s+(\d+)", s)
+        if m:
+            hdr[m.group(1)] = int(m.group(2))
+        if s.startswith("Frequencies in"):
+            hdr["unid"] = s.split()[-1]
+        if s.startswith("IR intensities in"):
+            hdr["ir"] = s.split("in", 1)[1].strip()
+        if s.startswith(("Raman activities in", "Raman intensities in")):
+            hdr["raman"] = s.split("in", 1)[1].strip()
+        if s.startswith("Unit cell vectors"):
+            lat = [[float(x) for x in L[i + j].split()[:3]] for j in (1, 2, 3)]
+            i += 3
+        if s.startswith("Fractional Co-ordinates"):
+            for j in range(hdr.get("ions", 0)):
+                p = L[i + 1 + j].split()
+                at.append(dict(f=[float(x) for x in p[1:4]], el=p[4], m=float(p[5])))
+            i += hdr.get("ions", 0)
+        i += 1
+    nb = hdr.get("branches", 3 * len(at))
+    q, w, fr, ir, ra, dirs = [], [], [], [], [], []
+    while i < len(L):
+        s = L[i]
+        if "q-pt=" in s:
+            p = s.split("q-pt=")[1].split()
+            q.append([float(x) for x in p[1:4]]); w.append(float(p[4]))
+            dirs.append([float(x) for x in p[5:8]] if len(p) >= 8 else None)
+            f_, i_, r_ = [], [], []
+            for j in range(nb):
+                c = L[i + 1 + j].split()
+                f_.append(float(c[1]))
+                i_.append(float(c[2]) if len(c) > 2 else np.nan)
+                r_.append(float(c[3]) if len(c) > 3 else np.nan)
+            fr.append(f_); ir.append(i_); ra.append(r_)
+            i += nb
+        i += 1
+    fat = {"cm-1": 1.0, "THz": THZ_CM1, "meV": 1.0 / (CM1_EV * 1000.0)}.get(hdr.get("unid", "cm-1"), 1.0)
+    F = dict(programa="CASTEP", arquivo=os.path.basename(fn), lat=np.array(lat, float),
+             atomos=at, q=np.array(q, float), w=np.array(w, float), freq=np.array(fr, float) * fat,
+             ir=np.array(ir, float) if "ir" in hdr else None, raman=np.array(ra, float) if "raman" in hdr else None,
+             dirs=dirs, unid_ir=hdr.get("ir"), unid_raman=hdr.get("raman"))
+    return _fon_tipo(F)
+
+
+def _yaml_num(s):
+    return [float(x) for x in re.findall(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", s)]
+
+
+def ler_phonopy_yaml(fn):
+    """band.yaml / mesh.yaml / qpoints.yaml do phonopy, sem depender de PyYAML (frequências em THz)."""
+    with open(fn, encoding="utf-8", errors="replace") as f:
+        L = f.read().splitlines()
+    lat, at, q, w, dist, fr, rot, seg = [], [], [], [], [], [], [], []
+    i, sec, atual = 0, None, None
+    while i < len(L):
+        s = L[i]
+        t = s.strip()
+        if not s.startswith((" ", "-")) and ":" in s:
+            sec = s.split(":")[0].strip()
+            if sec == "segment_nqpoint":
+                pass
+        if sec == "lattice" and t.startswith("- ["):
+            lat.append(_yaml_num(t.split("#")[0])[:3])
+        elif sec == "segment_nqpoint" and t.startswith("- "):
+            seg.append(int(t[2:]))
+        elif sec == "labels" and t.startswith("- ["):
+            rot.append(re.findall(r"'([^']*)'", t) or re.findall(r'"([^"]*)"', t))
+        elif sec == "points" and t.startswith("- symbol:"):
+            el = t.split(":", 1)[1].split("#")[0].strip()
+            fpos = _yaml_num(L[i + 1].split(":", 1)[1])[:3]
+            m = _yaml_num(L[i + 2].split(":", 1)[1])[0] if "mass" in L[i + 2] else np.nan
+            at.append(dict(f=fpos, el=el, m=m))
+        elif sec == "phonon":
+            if t.startswith("- q-position:"):
+                q.append(_yaml_num(t.split(":", 1)[1])[:3]); w.append(1.0); dist.append(np.nan)
+                atual = []; fr.append(atual)
+            elif t.startswith("distance:"):
+                dist[-1] = float(t.split(":")[1])
+            elif t.startswith("weight:"):
+                w[-1] = float(t.split(":")[1])
+            elif t.startswith("frequency:") and atual is not None:
+                atual.append(float(t.split(":")[1]))
+        i += 1
+    w = np.array(w, float)
+    F = dict(programa="phonopy", arquivo=os.path.basename(fn), lat=np.array(lat, float), atomos=at,
+             q=np.array(q, float), w=w / w.sum(), freq=np.array(fr, float) * THZ_CM1, ir=None, raman=None, dirs=[None] * len(q))
+    if np.all(np.isfinite(dist)) and len(q) > 1:            # band.yaml: caminho com distâncias e rótulos do phonopy
+        d = np.array(dist, float)
+        ticks, labels = [0.0], []
+        lim = np.cumsum(seg) if seg else []
+        for j, n in enumerate(seg):
+            a, b = (rot[j] if j < len(rot) and len(rot[j]) == 2 else ["", ""])
+            a, b = [x.replace("$\\Gamma$", "\u0393").replace("\\Gamma", "\u0393").replace("$", "") for x in (a, b)]
+            if j == 0:
+                labels.append(a)
+            elif labels[-1] != a:
+                labels[-1] = labels[-1] + "|" + a
+            ticks.append(d[lim[j] - 1]); labels.append(b)
+        F.update(tipo="caminho", dist=d, ticks=np.array(ticks), labels=labels if seg else [])
+        return F
+    return _fon_tipo(F)
+
+
+def _fon_tipo(F):
+    """Caminho (dispersão) ou malha (DOS e termodinâmica), pelo mesmo critério das bandas eletrônicas."""
+    q, lat = F["q"], F["lat"]
+    w = F["w"]
+    malha = len(q) < 6 or eh_malha(q, lat) or (np.ptp(w) > 1e-6 * max(w.max(), 1e-12))   # pesos diferentes: malha reduzida
+    if not malha:
+        dist, ticks, labels, _ = kpath(q, lat)
+        malha = len(ticks) > max(3, len(q) / 2)             # quase todo ponto é vértice: lista solta, não caminho
+    if malha:
+        # Γ repetido com direções (LO-TO do CASTEP): fica só a primeira direção; pesos normalizados
+        keep = [i for i in range(len(q)) if not (F["dirs"][i] is not None and i > 0 and np.allclose(q[i], q[i - 1]))]
+        for kk in ("q", "w", "freq", "ir", "raman"):
+            if F.get(kk) is not None:
+                F[kk] = F[kk][keep]
+        F["dirs"] = [F["dirs"][i] for i in keep]
+        F["w"] = F["w"] / F["w"].sum()
+        F["tipo"] = "malha"
+        return F
+    dist, ticks, labels, _ = kpath(q, lat)
+    F.update(tipo="caminho", dist=dist, ticks=ticks, labels=labels)
+    return F
+
+
+VASP_THZ = 15.633302                 # sqrt(eV/(Å² amu))/(2π) em THz (o mesmo fator do phonopy)
+
+
+def _cab(fn, n=400000):
+    with open(fn, encoding="utf-8", errors="replace") as f:
+        return f.read(n)
+
+
+def tipo_fonon(fn):
+    """Tipo do arquivo de fônons/vibrações, ou None. Os marcados com '+' também têm análise eletrônica
+    (saídas de moléculas e o vasprun.xml), e seguem pelo caminho normal depois dos fônons."""
+    if not os.path.isfile(fn):
+        return None
+    b = os.path.basename(fn)
+    bl = b.lower()
+    if bl.endswith(".phonon"):
+        return "castep"
+    if bl.endswith((".yaml", ".yml")):
+        t = _cab(fn, 200000)
+        return "phonopy" if "\nphonon:" in t and "frequency:" in t else None
+    if bl == "vibspectrum" or bl.endswith(".vibspectrum"):
+        return "vibspectrum"
+    if bl.endswith(".vectors"):
+        return "siesta_vec"
+    if bl.endswith(".bands") and os.path.isfile(fn[:-6] + ".vectors"):
+        return "siesta"
+    if bl.endswith((".phdos",)) or bl == "matdyn.dos":
+        return "qe_dos"
+    if bl.endswith((".bands", ".cell", ".castep", ".pdos_bin", ".den_fmt", ".cube", ".png", ".pdf", ".zip", ".gz", ".nc", ".bin")):
+        return None
+    try:
+        with open(fn, "rb") as f:
+            raw = f.read(4096)
+    except OSError:
+        return None
+    if b"\0" in raw:
+        return None
+    t0 = raw.decode("latin-1")
+    if t0.lstrip().startswith("&plot") and "nbnd" in t0:
+        return "qe_freq"
+    if t0.lstrip().startswith("#") and "Frequency[cm^-1]" in t0.replace(" ", ""):
+        return "qe_dos"
+    if "$vibrational spectrum" in t0:
+        return "vibspectrum"
+    if bl.endswith(".xml") and "vasprun" in bl or (bl.endswith(".xml") and "<modeling>" in t0):
+        return "+vasp" if "<dynmat>" in _cab(fn, 10 ** 9) else None
+    if "of ANADDB" in t0:
+        return "anaddb"
+    if not bl.endswith((".out", ".log", ".abo", ".txt", ".dat")) and "." in b:
+        return None
+    t = _cab(fn, 10 ** 9)
+    if ("Entering Gaussian" in t or "Gaussian, Inc." in t) and re.search(r"^\s*Frequencies --\s", t, re.M):
+        return "+gaussian"
+    if "O   R   C   A" in t and "VIBRATIONAL FREQUENCIES" in t:
+        return "+orca"
+    if "Northwest Computational Chemistry Package" in t and "Infra Red Intensities" in t:
+        return "+nwchem"
+    if "Psi4" in t and "Freq [cm^-1]" in t:
+        return "+psi4"
+    return None
+
+
+def eh_fonon(fn):
+    return tipo_fonon(fn) is not None
+
+
+def _fmol(programa, fn, freq, ir=None, raman=None, unid_ir="km/mol", unid_raman=None):
+    n = len(freq)
+    return dict(programa=programa, arquivo=os.path.basename(fn), lat=np.eye(3), atomos=[], molecula=True,
+                q=np.zeros((1, 3)), w=np.ones(1), freq=np.array([freq], float),
+                ir=np.array([ir], float) if ir is not None and len(ir) == n else None,
+                raman=np.array([raman], float) if raman is not None and len(raman) == n else None,
+                dirs=[None], unid_ir=unid_ir, unid_raman=unid_raman, tipo="malha")
+
+
+def _num_i(x):
+    """Frequência com 'i' (imaginária) vira negativa."""
+    x = x.strip()
+    return -float(x[:-1]) if x.endswith("i") else float(x)
+
+
+def ler_gaussian_vib(fn):
+    t = _cab(fn, 10 ** 9)
+    i0 = t.rfind("Harmonic frequencies (cm**-1)")
+    seg = t[i0:] if i0 >= 0 else t
+    fr, ir, ra = [], [], []
+    for l in seg.splitlines():
+        if re.match(r"^\s*Frequencies --\s", l):
+            fr += [_num_i(x) for x in l.split("--", 1)[1].split()]
+        elif re.match(r"^\s*IR Inten\s+--", l):
+            ir += [float(x) for x in l.split("--", 1)[1].split()]
+        elif re.match(r"^\s*Raman Activ\s+--", l):
+            ra += [float(x) for x in l.split("--", 1)[1].split()]
+        elif "- Thermochemistry -" in l:
+            break
+    return _fmol("Gaussian", fn, fr, ir, ra or None, "km/mol", "Å⁴/amu")
+
+
+def ler_orca_vib(fn):
+    L = _cab(fn, 10 ** 9).splitlines()
+    i = max(k for k, l in enumerate(L) if l.strip() == "VIBRATIONAL FREQUENCIES")
+    fr = {}
+    for l in L[i + 1:]:
+        m = re.match(r"^\s*(\d+):\s+(-?[\d.]+)\s+cm\*\*-1", l)
+        if m:
+            fr[int(m.group(1))] = float(m.group(2))
+        elif fr and l.strip() and not m:
+            break
+    n = len(fr)
+    freq = [fr[k] for k in sorted(fr)]
+
+    def tabela(titulo, col_nome):
+        idx = [k for k, l in enumerate(L) if l.strip() == titulo]
+        if not idx:
+            return None, None
+        j = idx[-1]
+        cab = " ".join(L[j + 2:j + 4])
+        out, viu = [0.0] * n, False
+        for l in L[j + 1:j + 400]:
+            m = re.match(r"^\s*(\d+):\s+(.*)$", l)
+            if m and int(m.group(1)) < n:
+                c = m.group(2).replace("(", " ").replace(")", " ").split()
+                out[int(m.group(1))] = float(c[col_nome(cab)]); viu = True
+            elif viu:
+                break
+        return out, cab
+    ir, cab = tabela("IR SPECTRUM", lambda c: 2 if "Int" in c else 1)
+    uir = "km/mol" if cab and "km/mol" in cab else "a.u. (T²)"
+    ra, _ = tabela("RAMAN SPECTRUM", lambda c: 1)
+    return _fmol("ORCA", fn, freq, ir, ra, uir, "Å⁴/amu")
+
+
+def ler_nwchem_vib(fn):
+    L = _cab(fn, 10 ** 9).splitlines()
+    idx = [k for k, l in enumerate(L) if "Projected Infra Red Intensities" in l] or [k for k, l in enumerate(L) if "Infra Red Intensities" in l]
+    j = idx[-1]
+    fr, ir = [], []
+    for l in L[j + 3:]:
+        if "||" not in l:
+            break
+        a, b = l.split("||")
+        fr.append(float(a.split()[1])); ir.append(float(b.split()[2]))
+    return _fmol("NWChem", fn, fr, ir, None, "km/mol")
+
+
+def ler_psi4_vib(fn):
+    L = _cab(fn, 10 ** 9).splitlines()
+    i0 = max(k for k, l in enumerate(L) if "Harmonic Vibrational Analysis" in l)
+    fr, ir = [], []
+    for l in L[i0:]:
+        s = l.strip()
+        if s.startswith("Freq [cm^-1]"):
+            fr += [_num_i(x) for x in s[len("Freq [cm^-1]"):].split()]
+        elif s.startswith("IR activ [km/mol]"):
+            ir += [float(x) for x in s[len("IR activ [km/mol]"):].split()]
+    return _fmol("Psi4", fn, fr, ir if len(ir) == len(fr) else None, None, "km/mol")
+
+
+def ler_vibspectrum(fn):
+    """$vibrational spectrum (xtb e Turbomole aoforce): modo, simetria opcional, número de onda, intensidade IV."""
+    fr, ir = [], []
+    dentro = False
+    for l in _cab(fn, 10 ** 9).splitlines():
+        if l.startswith("$vibrational spectrum"):
+            dentro = True; continue
+        if l.startswith("$end"):
+            break
+        if dentro and l.strip() and not l.lstrip().startswith("#"):
+            nums = re.findall(r"[-+]?\d+\.\d+(?:[eE][-+]?\d+)?", l)
+            if len(nums) >= 2:
+                fr.append(float(nums[0])); ir.append(float(nums[1]))
+    t = _cab(os.path.join(os.path.dirname(fn) or ".", "xtbtopo.mol"), 2000) if os.path.isfile(os.path.join(os.path.dirname(fn) or ".", "xtbtopo.mol")) else ""
+    prog = "xtb" if t or any(os.path.isfile(os.path.join(os.path.dirname(fn) or ".", n)) for n in ("hessian", "g98.out", "xtbrestart")) else "Turbomole/xtb"
+    return _fmol(prog, fn, fr, ir, None, "km/mol")
+
+
+def _fon_caminho_cart(F, qcart, rot=None):
+    """Caminho a partir de q cartesianos (sem a rede): distância acumulada e vértices nas mudanças de direção."""
+    q = np.asarray(qcart, float)
+    st = np.linalg.norm(np.diff(q, axis=0), axis=1)
+    med = np.median(st[st > 1e-8]) if np.any(st > 1e-8) else 1.0
+    salto = st > 4 * med
+    dist = np.concatenate([[0], np.cumsum(np.where(salto, 0.0, st))])
+    vert = [0]
+    for i in range(1, len(q) - 1):
+        d1, d2 = q[i] - q[i - 1], q[i + 1] - q[i]
+        n1, n2 = np.linalg.norm(d1), np.linalg.norm(d2)
+        if salto[i - 1] or salto[i] or n1 < 1e-8 or n2 < 1e-8 or np.dot(d1, d2) / n1 / n2 < 0.999:
+            vert.append(i)
+    vert.append(len(q) - 1)
+    ticks, labels = [], []
+    for i in sorted(set(vert)):
+        if ticks and abs(dist[i] - ticks[-1]) < 1e-9:
+            continue
+        ticks.append(dist[i]); labels.append(rot(q[i]) if rot else ("\u0393" if np.allclose(q[i], 0, atol=1e-6) else ""))
+    F.update(tipo="caminho", dist=dist, ticks=np.array(ticks), labels=labels)
+    return F
+
+
+def _qe_rede(pasta):
+    """Rede (Å) de uma saída do pw.x na mesma pasta, para dar nome aos pontos do caminho do matdyn."""
+    for g in sorted(glob.glob(os.path.join(pasta, "*"))):
+        if not os.path.isfile(g) or os.path.getsize(g) > 5e7:
+            continue
+        try:
+            t = _cab(g, 300000)
+        except OSError:
+            continue
+        m = re.search(r"lattice parameter \(alat\)\s*=\s*([\d.]+)\s*a\.u\.", t)
+        k = t.find("crystal axes: (cart. coord. in units of alat)")
+        if m and k >= 0:
+            a = [[float(x) for x in re.findall(r"[-\d.]+", l.split("(")[2])[:3]] for l in t[k:].splitlines()[1:4]]
+            return np.array(a) * float(m.group(1)) * BOHR2ANG, np.array(a)
+    return None, None
+
+
+def ler_qe_freq(fn):
+    L = _cab(fn, 10 ** 9).splitlines()
+    m = re.search(r"nbnd\s*=\s*(\d+)\s*,\s*nks\s*=\s*(\d+)", L[0])
+    nb, nk = int(m.group(1)), int(m.group(2))
+    vals = " ".join(L[1:]).split()
+    q, fr, p = [], [], 0
+    for _ in range(nk):
+        q.append([float(x) for x in vals[p:p + 3]]); p += 3
+        fr.append([float(x) for x in vals[p:p + nb]]); p += nb
+    F = dict(programa="Quantum ESPRESSO", arquivo=os.path.basename(fn), lat=np.eye(3), atomos=[], q=np.array(q), w=np.full(nk, 1.0 / nk),
+             freq=np.array(fr), ir=None, raman=None, dirs=[None] * nk)
+    latA, a_alat = _qe_rede(os.path.dirname(fn) or ".")
+    if latA is not None:
+        F["lat"] = latA
+        F["q"] = np.array(q) @ a_alat.T                 # q em 2π/alat (cartesiano) → reduzido: q·a_i
+        return _fon_caminho_cart(F, np.array(q)) if nk >= 6 else _fon_tipo(F)
+    return _fon_caminho_cart(F, np.array(q)) if nk >= 6 else _fon_tipo(F)
+
+
+def ler_qe_dos(fn):
+    """DOS de fônons do matdyn (cm-1, estados/cm-1); a 2ª coluna é a total."""
+    x, g = [], []
+    for l in _cab(fn, 10 ** 9).splitlines():
+        if l.strip() and not l.lstrip().startswith("#"):
+            c = l.split()
+            x.append(float(c[0])); g.append(float(c[1]))
+    return dict(programa="Quantum ESPRESSO", arquivo=os.path.basename(fn), lat=np.eye(3), atomos=[], q=np.zeros((0, 3)), w=np.zeros(0),
+                freq=np.zeros((0, 0)), ir=None, raman=None, dirs=[], tipo="dos", dos_prog=(np.array(x), np.array(g)))
+
+
+def ler_vasp_dynmat(fn):
+    t = _cab(fn, 10 ** 9)
+    i = t.rfind("<dynmat>")
+    seg = t[i:t.find("</dynmat>", i)]
+    ev = np.array([float(x) for x in re.search(r'<v name="eigenvalues">(.*?)</v>', seg, re.S).group(1).split()])
+    fr = np.sign(-ev) * np.sqrt(np.abs(ev)) * VASP_THZ * THZ_CM1   # autovalor negativo = modo real
+    els = re.findall(r"<rc><c>\s*(\w+)\s*</c><c>\s*\d+\s*</c></rc>", t[t.find('<array name="atoms"'):t.find("</array>", t.find('<array name="atoms"'))])
+    k = t.rfind('<varray name="basis" >')
+    lat = np.array([[float(x) for x in v.split()] for v in re.findall(r"<v>(.*?)</v>", t[k:t.find("</varray>", k)])]) if k >= 0 else np.eye(3)
+    F = dict(programa="VASP", arquivo=os.path.basename(fn), lat=lat, atomos=[dict(el=e, f=[0, 0, 0], m=np.nan) for e in els],
+             q=np.zeros((1, 3)), w=np.ones(1), freq=np.array([np.sort(fr)]), ir=None, raman=None, dirs=[None], tipo="malha",
+             nota="Γ da célula calculada (IBRION = 5–8); numa supercélula, contém também os q comensuráveis.")
+    return F
+
+
+def ler_siesta_vibra(fn):
+    """vibra do SIESTA: SystemLabel.bands (frequências em cm-1 no caminho, com rótulos) ou SystemLabel.vectors."""
+    if fn.lower().endswith(".vectors"):
+        q, fr = [], []
+        for l in _cab(fn, 10 ** 9).splitlines():
+            if l.startswith("k "):
+                q.append([float(x) for x in l.split("=")[1].split()[:3]]); fr.append([])
+            elif l.startswith("Frequency") and fr:
+                fr[-1].append(float(l.split("=")[1]))
+        F = dict(programa="SIESTA (vibra)", arquivo=os.path.basename(fn), lat=np.eye(3), atomos=[], q=np.array(q), w=np.full(len(q), 1.0 / len(q)),
+                 freq=np.array(fr), ir=None, raman=None, dirs=[None] * len(q))
+        return _fon_caminho_cart(F, F["q"]) if len(q) >= 6 else _fon_tipo(F)
+    L = _cab(fn, 10 ** 9).splitlines()
+    nb, ns, nk = [int(x) for x in L[3].split()[:3]]
+    vals, p, i = [], 0, 4
+    while len(vals) < nk * (1 + nb * ns):
+        vals += [float(x) for x in L[i].split()]; i += 1
+    dist, fr = [], []
+    for _ in range(nk):
+        dist.append(vals[p]); fr.append(vals[p + 1:p + 1 + nb]); p += 1 + nb * ns
+    nl = int(L[i].split()[0])
+    ticks, labels = [], []
+    for l in L[i + 1:i + 1 + nl]:
+        x, lab = l.split(None, 1)
+        lab = lab.strip().strip("'").strip()
+        ticks.append(float(x)); labels.append("\u0393" if lab.lower() in ("gamma", "g") else lab)
+    q = np.zeros((nk, 3))
+    vec = fn[:-6] + ".vectors"
+    if os.path.isfile(vec):
+        qs = [[float(x) for x in l.split("=")[1].split()[:3]] for l in _cab(vec, 10 ** 9).splitlines() if l.startswith("k ")]
+        if len(qs) == nk:
+            q = np.array(qs)
+    return dict(programa="SIESTA (vibra)", arquivo=os.path.basename(fn), lat=np.eye(3), atomos=[], q=q, w=np.full(nk, 1.0 / nk),
+                freq=np.array(fr), ir=None, raman=None, dirs=[None] * nk, tipo="caminho", dist=np.array(dist), ticks=np.array(ticks), labels=labels)
+
+
+def ler_anaddb(fn):
+    L = _cab(fn, 10 ** 9).splitlines()
+    R = [[float(x) for x in l.split("R(%d)=" % j)[1].split("G(")[0].split()] for j in (1, 2, 3) for l in L if ("R(%d)=" % j) in l][:3]
+    q, fr, loto = [], [], []
+    i = 0
+    while i < len(L):
+        l = L[i]
+        if "Phonon wavevector (reduced coordinates)" in l or "non-analyticity in the" in l:
+            if "reduced" in l:
+                qq = [float(x) for x in l.split(":")[1].split()[:3]]; d = None
+            else:
+                d = [float(x) for x in L[i + 1].split(")")[1].split()[:3]]; qq = [0.0, 0.0, 0.0]
+            j = i
+            while "Phonon frequencies in cm-1" not in L[j]:
+                j += 1
+            v = []
+            j += 1
+            while L[j].startswith("-") and re.search(r"\d", L[j]):
+                v += [float(x) for x in L[j][1:].split()]; j += 1
+            if d is None:
+                q.append(qq); fr.append(v)
+            else:
+                loto.append((d, v))
+            i = j
+        i += 1
+    F = dict(programa="ABINIT (anaddb)", arquivo=os.path.basename(fn), lat=np.array(R) * BOHR2ANG if len(R) == 3 else np.eye(3), atomos=[],
+             q=np.array(q), w=np.full(len(q), 1.0 / max(len(q), 1)), freq=np.array(fr), ir=None, raman=None, dirs=[None] * len(q), loto=loto)
+    return _fon_tipo(F)
+
+
+_CUB_P = {"sc": {"X": (0, .5, 0), "M": (.5, .5, 0), "R": (.5, .5, .5)},
+          "fcc": {"X": (0, 1, 0), "L": (.5, .5, .5), "W": (.5, 1, 0), "K": (.75, .75, 0), "U": (.25, 1, .25)},
+          "bcc": {"H": (0, 1, 0), "N": (.5, .5, 0), "P": (.5, .5, .5)}}
+
+
+def _cubica(A):
+    """sc, fcc ou bcc pela forma dos vetores primitivos (qualquer orientação de eixos cúbicos), e o lado a."""
+    A = np.asarray(A, float)
+    m = np.abs(A).max()
+    if m <= 0:
+        return None, None
+    R = np.sort(np.abs(A) / m, axis=1)
+    if np.allclose(R, [[0, 1, 1]] * 3, atol=1e-3):
+        return "fcc", 2 * m
+    if np.allclose(R, [[1, 1, 1]] * 3, atol=1e-3):
+        return "bcc", 2 * m
+    if np.allclose(R, [[0, 0, 1]] * 3, atol=1e-3):
+        return "sc", m
+    return None, None
+
+
+def rotulo_cubico(qred, A):
+    """Nome do ponto especial (Setyawan–Curtarolo) de q em coordenadas reduzidas, para redes cúbicas em qualquer base
+    primitiva (ex.: a do Quantum ESPRESSO, ibrav = 2): q ≡ P se q − g(P) é vetor da rede recíproca."""
+    tipo, a = _cubica(A)
+    if tipo is None:
+        return None
+    if np.allclose(np.asarray(qred) % 1.0 * (1 - np.isclose(np.asarray(qred) % 1.0, 1.0)), 0, atol=1e-5):
+        return "\u0393"
+    from itertools import permutations, product
+    for nome, P in _CUB_P[tipo].items():
+        for pp in set(permutations(P)):
+            for sg in product((1, -1), repeat=3):
+                Pc = np.array(pp) * sg / a                      # 2π/Å
+                Pr = np.asarray(A, float) @ Pc                    # reduzido: P·a_i (2π cancelado)
+                d = np.asarray(qred, float) - Pr
+                if np.allclose(d, np.round(d), atol=2e-4):
+                    return nome
+    return None
+
+
+def _fon_rotular(F):
+    """Dá nome aos vértices do caminho de fônons em redes cúbicas quando a tabela simples não reconheceu."""
+    if F.get("tipo") != "caminho" or not len(F.get("ticks", [])) or _cubica(F["lat"])[0] is None:
+        return F
+    labs = list(F["labels"])
+    for j, t in enumerate(F["ticks"]):
+        i = int(np.argmin(np.abs(F["dist"] - t)))
+        cand = [i] + ([i + 1] if i + 1 < len(F["q"]) and abs(F["dist"][i + 1] - t) < 1e-9 else [])
+        nomes = [rotulo_cubico(F["q"][c], F["lat"]) for c in cand]
+        nomes = [n for n in nomes if n]
+        if nomes and (not labs[j] or labs[j].startswith("(") or labs[j] == "\u0393"):
+            labs[j] = "|".join(dict.fromkeys(nomes))
+    F["labels"] = labs
+    return F
+
+
+def ler_fonons(fn):
+    tp = (tipo_fonon(fn) or "").lstrip("+")
+    f = {"castep": ler_phonon_castep, "phonopy": ler_phonopy_yaml, "gaussian": ler_gaussian_vib, "orca": ler_orca_vib,
+         "nwchem": ler_nwchem_vib, "psi4": ler_psi4_vib, "vibspectrum": ler_vibspectrum, "qe_freq": ler_qe_freq, "qe_dos": ler_qe_dos,
+         "vasp": ler_vasp_dynmat, "siesta": ler_siesta_vibra, "siesta_vec": ler_siesta_vibra, "anaddb": ler_anaddb}.get(tp)
+    if f is None:
+        raise ValueError(f"{fn}: não reconheço como arquivo de fônons")
+    return _fon_rotular(f(fn))
+
+
+def fon_modos_imag(F, tol=5.0):
+    """Modos imaginários (frequência negativa, cm-1). Os 3 acústicos em Γ com |f| < 20 cm-1 são ruído
+    numérico da regra de soma acústica e não contam."""
+    out = []
+    for iq, (q, f) in enumerate(zip(F["q"], F["freq"])):
+        gam = np.allclose(q, 0, atol=1e-6)
+        nac = 6 if F.get("molecula") else 3                 # translações (e rotações, nas moléculas)
+        for j, x in enumerate(f):
+            if x < -tol and not (gam and j < nac and abs(x) < 20.0):
+                out.append((iq, j, float(x)))
+    return out
+
+
+def fon_termo(freq, w, T, corte=1e-3 * THZ_CM1):
+    """Termodinâmica harmônica por célula (mol de células): energia de ponto zero, F, S, Cv e E.
+    freq (nq, nmodos) em cm-1; w pesos que somam 1. Modos abaixo do corte (acústicos em Γ e
+    imaginários) ficam de fora, como no phonopy."""
+    e = freq * CM1_EV
+    ok = freq > corte
+    W = np.broadcast_to(w[:, None], freq.shape)
+    ev, wv = e[ok], W[ok]
+    zpe = 0.5 * np.sum(wv * ev)
+    R = {"T": np.asarray(T, float), "zpe": zpe}
+    Fs, Ss, Cs, Es = [], [], [], []
+    for t in R["T"]:
+        if t <= 0:
+            Fs.append(zpe); Ss.append(0.0); Cs.append(0.0); Es.append(zpe); continue
+        x = ev / (KB_EV * t)
+        ex = np.exp(-x)
+        Fs.append(zpe + KB_EV * t * np.sum(wv * np.log1p(-ex)))
+        Ss.append(KB_EV * np.sum(wv * (x * ex / (1 - ex) - np.log1p(-ex))))
+        Cs.append(KB_EV * np.sum(wv * x * x * ex / (1 - ex) ** 2))
+        Es.append(zpe + np.sum(wv * ev * ex / (1 - ex)))
+    # kJ/mol e J/(K mol), como no thermal_properties.yaml do phonopy
+    R.update(F=np.array(Fs) * EV_KJMOL, S=np.array(Ss) * EV_KJMOL * 1000, Cv=np.array(Cs) * EV_KJMOL * 1000,
+             E=np.array(Es) * EV_KJMOL, zpe_kjmol=zpe * EV_KJMOL)
+    return R
+
+
+def fon_espectro(F, tipo="ir", fwhm=10.0, de=1.0):
+    """Espectro IV ou Raman em Γ: soma de lorentzianas (FWHM em cm-1) com as intensidades do CASTEP."""
+    I = F.get(tipo)
+    if I is None:
+        return None
+    iq = next((k for k, q in enumerate(F["q"]) if np.allclose(q, 0, atol=1e-6)), None)
+    if iq is None:
+        return None
+    f, a = F["freq"][iq], np.nan_to_num(I[iq])
+    sel = (f > 20.0) & (a > 0)
+    x = np.arange(0.0, max(100.0, f.max() * 1.15) + de, de)
+    g = fwhm / 2.0
+    y = np.zeros_like(x)
+    for fi, ai in zip(f[sel], a[sel]):
+        y += ai * (g / np.pi) / ((x - fi) ** 2 + g * g)
+    return dict(x=x, y=y, modos=[(int(j + 1), float(fi), float(ai)) for j, (fi, ai) in enumerate(zip(f, a)) if fi > 20.0 and ai > 0])
+
+
+def fonon_report(fns, a, outdir):
+    """Dispersão, DOS de fônons, modos imaginários, termodinâmica harmônica e espectros IV/Raman."""
+    USADOS.add("baroni2001")
+    os.makedirs(outdir, exist_ok=True)
+    un = getattr(a, "fon_unidade", "cm-1") or "cm-1"
+    k = FON_UNID[un]
+    caminho = malha = dosp = None
+    Fs = []
+    for fn in fns:
+        F = ler_fonons(fn)
+        Fs.append(F)
+        USADOS.add({"CASTEP": "refson2006", "phonopy": "togo2015phonopy"}.get(F["programa"], "baroni2001"))
+        if F["tipo"] == "dos":
+            print(f" Fônons: {F['arquivo']} ({F['programa']}): DOS escrita pelo programa")
+            dosp = dosp or F
+            continue
+        print(f" Fônons: {F['arquivo']} ({F['programa']}): {len(F['q'])} q-pontos, {F['freq'].shape[1]} modos, {F['tipo']}")
+        if F["tipo"] == "caminho" and caminho is None:
+            caminho = F
+        if F["tipo"] == "malha" and (malha is None or len(F["q"]) > len(malha["q"])):
+            malha = F
+    base = os.path.splitext(Fs[0]["arquivo"])[0]
+    out = lambda n: os.path.join(outdir, f"{base}_{n}")
+    linhas = [f"BrUMaRe {VERSAO}: fônons", f"Frequências como escritas por {', '.join(sorted({F['programa'] for F in Fs}))} (o BrUMaRe não as recalcula)", ""]
+    for F in Fs:
+        if F["tipo"] == "dos":
+            x, g = F["dos_prog"]
+            linhas.append(f"{F['arquivo']}: DOS de fônons escrita pelo programa, {len(x)} pontos até {x.max():.1f} cm-1, integral {float(np.sum(0.5 * (g[1:] + g[:-1]) * np.diff(x))):.3f} modos")
+            continue
+        im = fon_modos_imag(F, getattr(a, "fon_tol", 5.0))
+        fmin = float(np.nanmin(F["freq"]))
+        linhas.append(f"{F['arquivo']}: {F['tipo']}, {len(F['q'])} q-pontos, {F['freq'].shape[1]} modos, menor frequência {fmin:.3f} cm-1")
+        if im:
+            linhas.append(f"  ATENÇÃO: {len(im)} modo(s) imaginário(s) (< -{getattr(a, 'fon_tol', 5.0):g} cm-1 fora dos acústicos em Γ); "
+                          f"o mais negativo: {min(x[2] for x in im):.2f} cm-1 no q-ponto {im[0][0] + 1}. A estrutura pode não estar num mínimo "
+                          "(ou a supercélula/malha q é pequena demais).")
+        else:
+            linhas.append("  sem frequências imaginárias: estrutura num mínimo" + (" (molécula)" if F.get("molecula") else " e dinamicamente estável nesta amostragem"))
+        if F.get("nota"):
+            linhas.append("  " + F["nota"])
+        for d, v in F.get("loto", []):
+            linhas.append(f"  Γ com não analiticidade (LO-TO) na direção {tuple(d)}: " + ", ".join(f"{x:.2f}" for x in v if x > 1) + " cm-1")
+    fig = plt.figure(figsize=(9, 5))
+    if caminho is not None and malha is not None and malha.get("molecula") and not caminho.get("molecula"):
+        malha = next((F for F in Fs if F["tipo"] == "malha" and not F.get("molecula")), None)   # cristal com cristal
+    if malha is None and dosp is not None:
+        x, g = dosp["dos_prog"]
+        dx = np.gradient(x)
+        malha = dict(dosp, freq=x[:, None], w=g * dx, q=np.zeros((len(x), 3)), da_dos=True)
+    temdos = malha is not None
+    gs = fig.add_gridspec(1, 2 if (caminho is not None and temdos) else 1, width_ratios=[3, 1] if (caminho is not None and temdos) else [1], wspace=0.05)
+    ylab = {"cm-1": r"Frequência (cm$^{-1}$)", "THz": "Frequência (THz)", "meV": "Energia (meV)"}[un]
+    ax0 = None
+    if caminho is not None:
+        ax0 = fig.add_subplot(gs[0])
+        Y = caminho["freq"] * k
+        for j in range(Y.shape[1]):
+            ax0.plot(caminho["dist"], Y[:, j], color="#000000", lw=1.2)
+        for t in caminho["ticks"][1:-1]:
+            ax0.axvline(t, color="k", lw=0.8)
+        ax0.axhline(0, color="0.5", lw=0.6, ls="--")
+        ax0.set_xlim(caminho["dist"][0], caminho["dist"][-1])
+        ax0.set_xticks(caminho["ticks"]); _sem_minor_x(ax0); ax0.set_xticklabels(caminho["labels"])
+        ax0.set_ylabel(ylab)
+        with open(out("dispersao.dat"), "w", encoding="utf-8") as f:
+            f.write(f"# BrUMaRe {VERSAO}: dispersão de fônons de {caminho['arquivo']} ({caminho['programa']})\n")
+            f.write(f"# coluna 1: distância no caminho; demais: um modo por coluna, em {un}\n")
+            f.write("# vertices: " + "  ".join(f"{l}={t:.6f}" for l, t in zip(caminho["labels"], caminho["ticks"])) + "\n")
+            for d, y in zip(caminho["dist"], Y):
+                f.write(f"{d:12.6f} " + " ".join(f"{v:12.4f}" for v in y) + "\n")
+    if temdos:
+        sig = getattr(a, "fon_sigma", 5.0)
+        fmax = float(np.nanmax(malha["freq"])) * 1.08
+        eg = np.arange(min(0.0, float(np.nanmin(malha["freq"]))) - 3 * sig, fmax + 3 * sig, max(sig / 5, 0.2))
+        g = gaussian_dos(malha["freq"], malha["w"], None, eg, sig)[0] if not malha.get("da_dos") else np.interp(eg, *malha["dos_prog"], left=0, right=0)
+        axd = fig.add_subplot(gs[-1], sharey=ax0) if ax0 is not None else fig.add_subplot(gs[0])
+        if ax0 is not None:
+            axd.plot(g / k, eg * k, color="#000000"); axd.fill_betweenx(eg * k, 0, g / k, color="#7F7F7F", alpha=0.25)
+            axd.set_xlabel("DOS"); plt.setp(axd.get_yticklabels(), visible=False); axd.set_xlim(left=0); axd.set_xticks([]); _sem_minor_x(axd)
+        else:
+            axd.plot(eg * k, g / k, color="#000000"); axd.fill_between(eg * k, 0, g / k, color="#7F7F7F", alpha=0.25)
+            axd.set_xlabel(ylab); axd.set_ylabel(f"DOS (estados/{un} por célula)"); axd.set_ylim(bottom=0)
+        with open(out("dos.dat"), "w", encoding="utf-8") as f:
+            f.write(f"# BrUMaRe {VERSAO}: DOS de fônons de {malha['arquivo']} ({malha['programa']}), gaussiana sigma = {sig:g} cm-1\n")
+            f.write(f"# frequência ({un})  DOS (estados/{un} por célula; integra 3N = {malha['freq'].shape[1]})\n")
+            for x, y in zip(eg, g):
+                f.write(f"{x * k:12.4f} {y / k:14.6e}\n")
+        T = np.arange(0, getattr(a, "fon_tmax", 1000.0) + 1e-9, 10.0)
+        R = fon_termo(malha["freq"], malha["w"], T)
+        mol = bool(malha.get("molecula"))
+        nat = len(malha["atomos"]) or int(round(sum(malha["w"]) if malha.get("da_dos") else malha["freq"].shape[1])) // 3
+        linhas += ["", f"Termodinâmica harmônica ({malha['arquivo']}" + (", da DOS escrita pelo programa" if malha.get("da_dos") else "" if mol else f", {len(malha['q'])} q-pontos") +
+                   (", só a parte vibracional, por mol de moléculas):" if mol else f", por célula de {nat} átomos):")]
+        if len(malha["q"]) < 20 and not mol and not malha.get("da_dos"):
+            linhas.append(f"  ATENÇÃO: só {len(malha['q'])} q-ponto(s){' (Γ)' if len(malha['q']) == 1 else ''}: ZPE, F, S e Cv são estimativas grosseiras; "
+                          "use uma malha q (CASTEP: phonon_fine_kpoint_mp_grid; phonopy: --mesh) e confira a convergência.")
+        linhas += [f"  energia de ponto zero = {R['zpe']:.5f} eV = {R['zpe'] / HA2EV:.6f} Ha = {R['zpe_kjmol']:.4f} kJ/mol" + ("" if mol else f" de células ({R['zpe'] / max(nat, 1) * 1000:.2f} meV/átomo)")]
+        i300 = int(np.argmin(np.abs(T - 300)))
+        linhas.append(f"  a 300 K: F = {R['F'][i300]:.4f} kJ/mol, S = {R['S'][i300]:.4f} J/(K mol), Cv = {R['Cv'][i300]:.4f} J/(K mol)")
+        linhas.append("  A ZPE e F(T) corrigem energias eletrônicas a 0 K: ΔH(T) ≈ ΔE_DFT + Δ[F_vib(T) + T S_vib(T)]. "
+                      "Some a ZPE de cada fase (hidreto, metal e H2) com o mesmo número de fórmulas.")
+        with open(out("termo.dat"), "w", encoding="utf-8") as f:
+            f.write(f"# BrUMaRe {VERSAO}: termodinâmica harmônica de {malha['arquivo']} por mol de células\n")
+            f.write("# T (K)   F (kJ/mol)   S (J/K/mol)   Cv (J/K/mol)   E (kJ/mol)\n")
+            for row in zip(R["T"], R["F"], R["S"], R["Cv"], R["E"]):
+                f.write(f"{row[0]:8.1f} {row[1]:14.6f} {row[2]:14.6f} {row[3]:14.6f} {row[4]:14.6f}\n")
+        f2, (b1, b2) = plt.subplots(1, 2, figsize=(9, 3.6))
+        b1.plot(T, R["F"], label="F"); b1.plot(T, R["E"], label="E"); b1.set_xlabel("T (K)"); b1.set_ylabel("kJ/mol"); b1.legend(frameon=False)
+        b2.plot(T, R["S"], label="S"); b2.plot(T, R["Cv"], label="C$_v$"); b2.set_xlabel("T (K)"); b2.set_ylabel("J/(K mol)"); b2.legend(frameon=False)
+        f2.tight_layout(); f2.savefig(out(f"termo.{a.format}"), dpi=a.dpi); plt.close(f2)
+    fig.savefig(out(f"fonons.{a.format}"), dpi=a.dpi, bbox_inches="tight"); plt.close(fig)
+    for F in Fs:
+        for tipo, nome in (("ir", "IV"), ("raman", "Raman")):
+            Sp = fon_espectro(F, tipo, getattr(a, "fon_fwhm", 10.0))
+            if not Sp or not Sp["modos"]:
+                continue
+            fs, ax = plt.subplots(figsize=(7, 3.4))
+            ax.plot(Sp["x"] * k, Sp["y"], color="#7B4FE0")
+            for _, fi, ai in Sp["modos"]:
+                ax.axvline(fi * k, ymax=0.05, color="k", lw=0.8)
+            ax.set_xlabel(ylab.replace("Frequência", "Número de onda") if un == "cm-1" else ylab)
+            ax.set_ylabel(f"{nome} (u. arb.)"); ax.set_ylim(bottom=0)
+            bF = os.path.join(outdir, f"{os.path.splitext(F['arquivo'])[0]}_{tipo}")
+            fs.tight_layout(); fs.savefig(f"{bF}.{a.format}", dpi=a.dpi); plt.close(fs)
+            with open(f"{bF}.dat", "w", encoding="utf-8") as f:
+                f.write(f"# BrUMaRe {VERSAO}: espectro {nome} em Γ de {F['arquivo']}, lorentzianas com FWHM = {getattr(a, 'fon_fwhm', 10.0):g} cm-1\n")
+                f.write(f"# modos: " + "; ".join(f"{m} {fi:.2f} cm-1 ({ai:.4g} {F['unid_' + ('ir' if tipo == 'ir' else 'raman')] or ''})" for m, fi, ai in Sp["modos"]) + "\n")
+                f.write(f"# número de onda ({un})  intensidade\n")
+                for x, y in zip(Sp["x"], Sp["y"]):
+                    f.write(f"{x * k:12.4f} {y:14.6e}\n")
+            linhas.append(f"  {nome} ({F['arquivo']}): {len(Sp['modos'])} modo(s) ativo(s) em Γ; mais intenso em {max(Sp['modos'], key=lambda m: m[2])[1]:.2f} cm-1")
+    with open(out("fonons.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(linhas) + "\n")
+    print("\n".join(" " + l for l in linhas))
+    print(f" Saídas de fônons em {outdir}/")
+    return Fs
 
 
 def main(argv=None):
@@ -7295,6 +8222,13 @@ def main(argv=None):
     p.add_argument("--log", "--novidades", dest="log", nargs="?", const="todas", metavar="VERSAO", help="mostra o historico de versoes (todas, ou so a VERSAO pedida, ex.: --log 2.0.1), e sai")
     p.add_argument("--sobre", action="store_true", help="mostra autor, links e como citar o BrUMaRe, e sai")
     p.add_argument("--idioma", "--lang", choices=IDIOMAS, help="idioma do --sobre, do rodapé e do como_citar.txt: pt, en, es, fr, it ou la (latim)")
+    p.add_argument("--preencher", action="store_true", help="preenche a DOS e a PDOS com a cor de cada linha (opacidade de 40 por cento)")
+    p.add_argument("--fonons", metavar="ARQ,ARQ", help="fônons: CASTEP .phonon e/ou band.yaml/mesh.yaml do phonopy (dispersão, DOS, modos imaginários, ZPE, F, S, Cv, IV/Raman)")
+    p.add_argument("--fon-unidade", dest="fon_unidade", choices=["cm-1", "THz", "meV"], default="cm-1", help="unidade das frequências de fônons")
+    p.add_argument("--fon-sigma", dest="fon_sigma", type=float, default=5.0, help="alargamento gaussiano da DOS de fônons (cm-1)")
+    p.add_argument("--fon-fwhm", dest="fon_fwhm", type=float, default=10.0, help="largura (FWHM, cm-1) das linhas dos espectros IV e Raman")
+    p.add_argument("--fon-tol", dest="fon_tol", type=float, default=5.0, help="frequência negativa (cm-1) a partir da qual um modo conta como imaginário")
+    p.add_argument("--fon-tmax", dest="fon_tmax", type=float, default=1000.0, help="temperatura máxima (K) da termodinâmica de fônons")
     p.add_argument("--comparar", metavar="A,B,...", help="compara calculos de qualquer programa (seeds do CASTEP/SIESTA ou pastas do VASP), como a aba Comparacao do site")
     p.add_argument("--versao", "--version", action="version", version=f"{NOME} {VERSAO}")
     p.add_argument("--quiet", action="store_true", help="nao mostra o cabecalho com nome e autor")
@@ -7417,6 +8351,7 @@ def main(argv=None):
             LANG["v"] = _x.split("=", 1)[1]
     _ajuda_traduzida(p)
     a = p.parse_args(argv)
+    PREENCHER[0] = bool(getattr(a, 'preencher', False))
     if getattr(a, "ef_zero", False) and a.fermi_ref == "original":
         a.fermi_ref = "mean"
     if getattr(a, "puro", None):                           # --puro X  ==  --field diff --subtract X[,...]
@@ -7452,6 +8387,30 @@ def main(argv=None):
         style(a.fontsize)
         compare_report([x.strip() for x in a.comparar.split(",") if x.strip()], a, a.outdir or "comparacao_plots")
         return
+
+    fon = [x.strip() for x in (a.fonons or "").split(",") if x.strip()]
+    continuar = False
+    if len(fon) > 1:
+        fon = [f for f in fon if not (f.lower().endswith(".vectors") and f[:-8] + ".bands" in fon)]
+    if a.seed and os.path.isfile(a.seed) and tipo_fonon(a.seed):
+        fon.insert(0, a.seed)
+        continuar = tipo_fonon(a.seed).startswith("+")      # saída de molécula / vasprun.xml: também a análise eletrônica
+    elif a.seed and os.path.isdir(a.seed):
+        tps = {f: tipo_fonon(f) for f in sorted(glob.glob(os.path.join(a.seed, "*"))) if os.path.isfile(f)}
+        fon += [f for f, t in tps.items() if t and not (t == "siesta_vec" and tps.get(f[:-8] + ".bands") == "siesta")]
+        eletr = os.path.isfile(os.path.join(a.seed, "vasprun.xml")) or any(f.endswith(".bands") and not tps.get(f) for f in tps) or \
+            any(t and t.startswith("+") for t in tps.values()) and not fon
+        continuar = bool(eletr) or not fon
+    if fon:
+        style(a.fontsize)
+        base = os.path.splitext(os.path.basename(fon[0]))[0]
+        od = (a.outdir or (base + "_fonons")) if not continuar else os.path.join(a.outdir or (base + "_plots"), "fonons")
+        Fs = fonon_report(fon, a, od)
+        write_citation(od, base, [F["programa"].split(" (")[0].replace("Turbomole/xtb", "xtb") for F in Fs])
+        if not continuar:
+            return
+        print(" --- análise eletrônica ---")
+        USADOS.clear()
 
     interactive = bool(sys.stdin) and hasattr(sys.stdin, "isatty") and sys.stdin.isatty()
     if not a.seed and os.path.isfile("vasprun.xml"):
@@ -7582,7 +8541,7 @@ def main(argv=None):
             for l, t in zip(labels, ticks):
                 f.write(f"{l}\t{t:.6f}\n")
 
-    cu, cd = "#1f4e9c", "#c0392b"
+    cu, cd = SPIN_UP, SPIN_DN
     # bandas: um painel por spin
     for s in range(ns if not MALHA["v"] else 0):
         fig, ax = plt.subplots(figsize=(a.width * 0.75, a.height))
@@ -7753,8 +8712,8 @@ def main(argv=None):
                 lim = max(lim, np.abs(yy).max())
                 ax.plot(egrid[win], yy, color=col, lw=1.2,
                         label=lab if s == 0 else None)
-                if fill and col != "k":
-                    ax.fill_between(egrid[win], 0, yy, color=col, alpha=0.13)
+                if fill:
+                    ax.fill_between(egrid[win], 0, yy, color=col, alpha=0.4, lw=0)   # mesma cor da linha, 40 %
         lim = lim * 1.1 if lim > 0 else 1
         ax.set_ylim(-lim if ns == 2 else 0, lim)
         if EIXO["orig"]:
@@ -7777,7 +8736,7 @@ def main(argv=None):
                                                       2.2 * len(panels))))
         axs = np.atleast_1d(axs)
         for k, (ax, (tt, curves)) in enumerate(zip(axs, panels)):
-            panel(ax, curves, rotulo_ef=(k == 0))                     # painéis empilhados: eixo y sem rótulo
+            panel(ax, curves, fill=PREENCHER[0], rotulo_ef=(k == 0))                     # painéis empilhados: eixo y sem rótulo
             if tt:
                 ax.text(0.01, 0.95, tt, transform=ax.transAxes, va="top",
                         fontsize=a.fontsize - 2, fontweight="bold")
@@ -7822,8 +8781,8 @@ def main(argv=None):
             pans = []
             for sh in dict.fromkeys(groups[i]["shell"] for i in ii):
                 jj = [i for i in ii if groups[i]["shell"] == sh]
-                pans.append((f"{el} {sh}", [gcurve(i, "#d62728" if groups[i]["m"] ==
-                                                   "t2g" else "#1f77b4",
+                pans.append((f"{el} {sh}", [gcurve(i, "#D92D45" if groups[i]["m"] ==
+                                                   "t2g" else "#2F6FD6",
                                                    PRETTY[groups[i]["m"]]) for i in jj]))
             dos_figure(f"pdos_{el}_t2g_eg", pans)
     # 5) Sitios individuais
@@ -7852,12 +8811,12 @@ def main(argv=None):
             xx = sg * ys[s][win]
             lim = max(lim, np.abs(xx).max())
             ax2.plot(xx, egrid[win], color=col, lw=1.2, label=lab if s == 0 else None)
-            if col != "k":
-                ax2.fill_betweenx(egrid[win], 0, xx, color=col, alpha=0.15)
+            if PREENCHER[0]:
+                ax2.fill_betweenx(egrid[win], 0, xx, color=col, alpha=0.4, lw=0)
     linha_ef(ax2, "y", rotulo=False)
     ax2.axvline(0, color="k", lw=0.6)
     ax2.set_xlim(-lim * 1.05 if ns == 2 else 0, lim * 1.05)
-    ax2.set_xticks([])
+    ax2.set_xticks([]); _sem_minor_x(ax2)
     ax2.set_xlabel("DOS" + ("\n\u2190 down | up \u2192" if ns == 2 else ""))
     ax2.legend(loc="upper right", fontsize=a.fontsize - 4)
     fig.subplots_adjust(wspace=0.04)
@@ -7932,7 +8891,7 @@ def main(argv=None):
                 if ii:
                     fat_fig(f"fatbands_{el}_orbitais_m", ii,
                             [M_COLORS[k % 7] if groups[i]["cat"] == "lm" else
-                             ("#d62728" if groups[i]["m"] == "t2g" else "#1f77b4")
+                             ("#D92D45" if groups[i]["m"] == "t2g" else "#2F6FD6")
                              for k, i in enumerate(ii)],
                             [groups[i]["label"] for i in ii])
 

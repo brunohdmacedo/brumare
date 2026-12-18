@@ -26,6 +26,7 @@ REGRAS = [  # (arquivo, padrão com um grupo para a versão)
     ("pyproject.toml", r'^version = "([^"]+)"'),
     ("index.html", r"versao: '([^']+)'"),
     ("CITATION.cff", r'^version: "([^"]+)"'),
+    (".zenodo.json", r'"version":\s*"([^"]+)"'),
     ("brumare.bib", r"version\s*=\s*\{([^}]+)\},\s*\n\s*howpublished\s*=\s*\{\\url\{https://brunohdmacedo\.tech/bruma"),
     ("brumare-tutorial.tex", r"\\date\{Versão ([0-9.]+)"),
     ("packaging/windows/brumare.iss", r'#define AppVersion "([^"]+)"'),
@@ -33,11 +34,11 @@ REGRAS = [  # (arquivo, padrão com um grupo para a versão)
     ("index.html", r"version      = \{([0-9.]+)\},"),
     ("README.md", r"version      = \{([0-9.]+)\},"),
     ("README.md", r"Versão ([0-9.]+)\. Foz do Iguaçu"),
-    ("README.md", r"BrUMaRe-Setup-([0-9.]+)\.exe"),
+    ("README.md", r"BrUMaRe-([0-9.]+)-Windows-portatil\.zip"),
+    ("README.md", r"BrUMaRe-([0-9.]+)-macOS\.dmg"),
     ("README.md", r"git tag v([0-9.]+) && git push --tags"),
     ("tutorial.html", r"Versão ([0-9.]+)\. Foz do Iguaçu"),
     ("tutorial.html", r"version      = \{([0-9.]+)\},"),
-    ("docs/MANUAL.md", r"\*BrUMaRe ([0-9.]+) ·"),
     ("docs/manual/preambulo.tex", r"Versão ([0-9.]+) ·"),
 ]
 

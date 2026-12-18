@@ -3,7 +3,10 @@ BrUMaRe para macOS
 
 Instalar
 1. Arraste o BrUMaRe para a pasta Aplicativos.
-2. Na primeira vez, abra com o botão direito (ou Control + clique) → Abrir → Abrir.
+2. Se o macOS disser que o "BrUMaRe está danificado e não pode ser aberto", abra o Terminal e rode:
+       xattr -cr /Applications/BrUMaRe.app
+   (tira a marca de "baixado da internet"; o app não está danificado, só não tem assinatura da Apple).
+   Ou, na primeira vez, abra com o botão direito (ou Control + clique) → Abrir → Abrir.
    O macOS pede essa confirmação porque o app ainda não tem assinatura de desenvolvedor da Apple.
    Se ele não aparecer a opção, vá em Ajustes do Sistema → Privacidade e Segurança → "Abrir Mesmo Assim".
    Das próximas vezes, abre com dois cliques.

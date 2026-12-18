@@ -2,7 +2,7 @@
 # BrUMaRe para macOS: gera dist/BrUMaRe.app e dist/BrUMaRe-<versão>-macOS.dmg.
 # Roda num Mac (no GitHub Actions ou no seu): bash packaging/macos/montar_mac.sh
 # Precisa de: Python 3.10+ com numpy matplotlib pillow scipy scikit-image moyopy imagecodecs "pywebview>=5" pyinstaller.
-# O app é gerado para a arquitetura do Mac que compila (Apple Silicon no GitHub: macos-14).
+# O app é gerado para a arquitetura do Mac que compila (Apple Silicon no GitHub: macos-15).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY=${PYTHON:-python3}

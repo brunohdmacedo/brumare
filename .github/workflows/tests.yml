@@ -28,6 +28,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e ".[completo]" pytest
           python -m pip install pymatgen sumo cclib pybader || echo "referências opcionais indisponíveis"
+      - name: Interface offline
+        run: python tools/montar_app.py
       - name: Testes
         run: python -m pytest -q -rs tests
       - name: Comparação com pymatgen, sumo, sisl, cclib e pybader

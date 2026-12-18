@@ -302,18 +302,18 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
   <a href="#defeito">9. Vitium et distortio</a>
   <a href="#termo">10. Thermodynamica</a>
   <a href="#refs">11. Computationes relationis</a>
-  <a href="#zb">12b. Zona Brillouin et via k</a>
-  <a href="#densidade">12. Densitas oneris</a>
-  <a href="#planos">13. Plana (h k l)</a>
-  <a href="#delta">14. Contributio vitii (Δρ)</a>
-  <a href="#cmp">15. Comparatio</a>
-  <a href="#export">16. Exportationes</a>
-  <a href="#python">17. Scriptum Python</a>
-  <a href="#formulas">18. Formulae</a>
-  <a href="#teoria">18b. Theoria integra et exempla</a>
-  <a href="#cuidados">19. Cautiones</a>
-  <a href="#citar">20. Quomodo citare</a>
-  <a href="#biblio">21. Opera citata</a>
+  <a href="#zb">12. Zona Brillouin et via k</a>
+  <a href="#densidade">13. Densitas oneris</a>
+  <a href="#planos">14. Plana (h k l)</a>
+  <a href="#delta">15. Contributio vitii (Δρ)</a>
+  <a href="#cmp">16. Comparatio</a>
+  <a href="#export">17. Exportationes</a>
+  <a href="#python">18. Scriptum Python</a>
+  <a href="#formulas">19. Formulae</a>
+  <a href="#teoria">20. Theoria integra et exempla</a>
+  <a href="#cuidados">21. Cautiones</a>
+  <a href="#citar">22. Quomodo citare</a>
+  <a href="#biblio">23. Opera citata</a>
 </nav>
 <article class="prose">
 <h2 id="visao">1. Conspectus</h2>
@@ -471,7 +471,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! .den_fmt scribit (densitas oneris
 <tr><td><code>Mg_hcp</code>, <code>Fe_bcc</code>, <code>H_H2</code>…</td><td>potentialia chimica μ</td></tr>
 </table></div>
 <p>Supercellulae idem omnino reticulum k ac vitium adhibent. Relationes elementares eandem densitatem punctorum k adhibent.</p>
-<h2 id="zb">12b. Zona Brillouin et via k</h2>
+<h2 id="zb">12. Zona Brillouin et via k</h2>
 <p>Tabula <b>Zona Brillouin</b> primam zonam (cellulam Wigner–Seitz reticuli reciproci) cuiusvis crystalli computat, puncta altae symmetriae invenit, viam fasciarum construit et data ad computationem parata gignit.</p>
 <ol>
   <li><b>Structuram elige:</b> computationem oneratam, exemplum (Si, Cu, Fe, Mg, rutilum, MgH₂…) vel reticulum manu scriptum (a, b, c, α, β, γ vel tres vectores).</li>
@@ -483,7 +483,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! .den_fmt scribit (densitas oneris
 </ol>
 <p><b>Symmetria et structurae.</b> Cum atomis (computatio onerata, fasciculus CIF/POSCAR/.cell/XSF/QE/XYZ, numerus COD vel <b>bibliotheca 51 materiarum litterarum</b>), tabula <b>gregem spatialem</b> per moyo, successorem spglib, agnoscit: numerum, symbola Hermann–Mauguin et Hall, Pearson, systema, reticulum Bravais, gregem punctalem, operationes, inversionem et situs Wyckoff. Zona <b>cellulam primitivam normatam</b> adhibet, quae (et conventionalis) ut POSCAR, .cell, QE et CIF exportari potest. Cum structura, <b>omnia 14 reticula Bravais</b> (25 casus Setyawan et Curtarolo) puncta et vias normatas accipiunt, cum pymatgen comparata. Linea mandatorum: <code>brumare --estrutura fasciculus.cif</code>.</p>
 <p class="callout">Coordinatae fractae in basi reciproca <b>cellulae electae</b> sunt: eandem cellulam in computatione adhibe. In supercellulis fasciae plicantur; ad viam normalem cellulam primitivam adhibe. Reticula cubica, CFC, CCC, hexagonalia, tetragonalia et orthorhombica Setyawan et Curtarolo (2010) sequuntur; in symmetria humili SeeK-path (Hinuma et al., 2017) commendatur.</p>
-<h2 id="densidade">12. Densitas oneris</h2>
+<h2 id="densidade">13. Densitas oneris</h2>
 <p>In tabula <b>Structura 3D et densitas</b>, quantitates praesto sunt ρ tota, ρ↑, ρ↓, ρ↑ − ρ↓, |ρ↑ − ρ↓|, ζ = (ρ↑ − ρ↓)/ρ et Δρ.</p>
 <ul>
   <li><b>3D:</b> isosuperficies accommodabilis, cum atomis, vinculis et cellula.</li>
@@ -492,7 +492,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! .den_fmt scribit (densitas oneris
   <li><b>Onera et momenta per atomum:</b> partitio Voronoi <a href="#r-voronoi">[12]</a>, communis vel radicalis <a href="#r-gellatly">[13]</a>, et sphaera circa vitium.</li>
   <li><b>Pro VESTA</b> <a href="#r-vesta">[15]</a>: CHGCAR (forma VASP 5 cum elementis, ρ·V) vel XSF exporta. CHGCAR etiam programmati <code>bader</code> <a href="#r-bader">[14]</a> servit.</li>
 </ul>
-<h2 id="planos">13. Plana (h k l), pinacotheca et cellula</h2>
+<h2 id="planos">14. Plana (h k l), pinacotheca et cellula</h2>
 <ul>
   <li><b>Indices cellulae basis:</b> instrumentum multiplicitatem supercellulae agnoscit (exempli gratia 3×3×3 rutili MgH₂), et indices sunt materiae.</li>
   <li><b>Axes naturales:</b> axes sectionis directiones reticuli sequuntur; in (110), horizontalis [1̄10] et verticalis [001].</li>
@@ -502,7 +502,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! .den_fmt scribit (densitas oneris
   <li><b>Tabula cellulae:</b> densitas, capacitas H, coordinatio, distantiae per par et spatia d<sub>hkl</sub>.</li>
 </ul>
 <figure><picture><source srcset="img/site_galeria_planos.jxl" type="image/jxl"><img src="img/site_galeria_planos.png" alt="Pinacotheca planorum" loading="lazy"></picture><figcaption>Pinacotheca planorum per dopans, cum densitate veri CHGCAR.</figcaption></figure>
-<h2 id="delta">14. Contributio vitii: Δρ</h2>
+<h2 id="delta">15. Contributio vitii: Δρ</h2>
 <p>Ut tantum effectum vitii videas, elige <b>Quantitas → contributio vitii</b> et, in <i>Subtrahere ρ(B)</i>, densitatem materiae purae (sponte eligitur cum nomen "puro" continet). Tres modi sunt, a simplicissimo ad mundissimum:</p>
 <ol>
   <li><b>ρ(vitium) − ρ(purum relaxatum):</b> effectum electronicum et relaxationem includit. Dipoli circa atomos motos apparent.</li>
@@ -530,14 +530,14 @@ WRITE_FORMATTED_DENSITY : TRUE               ! .den_fmt scribit (densitas oneris
   <li><b>profilo secundum vinculum.</b></li>
 </ul>
 <p>Omnia ad Origin et VESTA exportari possunt.</p>
-<h2 id="cmp">15. Comparatio computationum</h2>
+<h2 id="cmp">16. Comparatio computationum</h2>
 <p>In tabula <b>Comparatio</b>, computationes et, si adest, structuram puram relationis nota. Accipis:</p>
 <ul>
   <li><b>tabulam cum una columna per computationem:</b> energiae, E<sub>f</sub>, ΔH, ΔΔH, T<sub>d</sub>, E<sub>F</sub>, hiatus, N(E<sub>F</sub>), polarizatio, occupatio et momentum d, Mulliken, Voronoi, ρ in puncto critico, coordinatio, vincula, ⟨λ⟩, σ², translationes, ΔV/V, cellula et vis residua;</li>
   <li><b>graphemata:</b> columnae, DOS et PDOS superpositae (ad E<sub>F</sub> cuiusque computationis alignatae), fasciae iuxta, vincula, translationes, densitas (etiam Δρ contra relationem) in eodem plano et profila.</li>
 </ul>
 <figure><picture><source srcset="img/site_comparacao.jxl" type="image/jxl"><img src="img/site_comparacao.png" alt="Comparatio" loading="lazy"></picture><figcaption>Graphemata tabulae Comparatio (exemplum illustrativum).</figcaption></figure>
-<h2 id="export">16. Exportationes</h2>
+<h2 id="export">17. Exportationes</h2>
 <div class="tw"><table>
 <tr><th>Exitus</th><th>Forma</th><th>Usus</th></tr>
 <tr><td>Figurae</td><td>PNG, JPG, JXL (JPEG XL), WEBP, SVG (scala 3 = 300 dpi in 8×6 pollicibus)</td><td>commentarii, dissertationes, theses</td></tr>
@@ -549,7 +549,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! .den_fmt scribit (densitas oneris
 <tr><td>Citatio</td><td><code>brumare_citacao.bib</code></td><td>BrUMaRe, programmata et methodi adhibiti</td></tr>
 </table></div>
 <p><b>In Origin:</b> <code>.dat</code> trahe; linea nominum <i>Long Name</i> cuiusque columnae fit. In fasciis, columna prima est X; ceteras ut lineas delinea.</p>
-<h2 id="python">17. Scriptum Python</h2>
+<h2 id="python">18. Scriptum Python</h2>
 <pre><code># omnia: fasciae, DOS/PDOS, analysis, vitium, densitas, structura
 python3 brumare.py mgh2_Fe -e Mg,H,Fe
 # vitium cum relatione et thermodynamica
@@ -565,7 +565,7 @@ python3 brumare.py mgh2_Fe --vesta --subtract mgh2_puro.den_fmt --diff-sign puro
 # textus (--sobre, citatio, auxilium -h) Latine; energiae ad E_F relatae loco originalium
 python3 brumare.py mgh2_Fe --idioma la --fermi-ref spin</code></pre>
 <p><code>python3 brumare.py --idioma la -h</code> omnes optiones Latine ostendit.</p>
-<h2 id="formulas">18. Formulae</h2>
+<h2 id="formulas">19. Formulae</h2>
 <p><b>DOS</b>, cum ponderibus \(w_k\) et dilatatione Gaussiana \(\sigma\):</p>
 <p>\[ g_s(E)=\sum_{k}w_k\sum_n \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left[-\frac{(E-\varepsilon_{nks})^2}{2\sigma^2}\right],\qquad g^{\mathrm{PDOS}}_{s,\alpha}(E)=\sum_k w_k\sum_n p^{\alpha}_{nks}\,\delta_\sigma(E-\varepsilon_{nks}) \]</p>
 <p><b>Hiatus</b>, cum \(N\) numero electronum per spin: \(E_g=\min_k\varepsilon_{N+1,k}-\max_k\varepsilon_{N,k}\). <b>Polarizatio:</b> \(P=\dfrac{N_\uparrow(E_F)-N_\downarrow(E_F)}{N_\uparrow(E_F)+N_\downarrow(E_F)}\).</p>
@@ -576,7 +576,7 @@ python3 brumare.py mgh2_Fe --idioma la --fermi-ref spin</code></pre>
 <p>\[ E_f=E_\mathrm{vit}-E_\mathrm{pur}-\sum_i n_i\mu_i,\qquad \Delta H_f=\frac{E-\sum_i N_i\mu_i}{N_\mathrm{H}/2},\qquad T_d=\frac{\Delta H}{\Delta S},\qquad \mu_\mathrm{H}=\tfrac12E(\mathrm{H}_2) \]</p>
 <p>In E<sub>f</sub>, \(n_i>0\) atomos additos significat. ΔH per molem H₂ est et ΔS normalis est 130,7 J/(mol·K).</p>
 <p><b>Densitas:</b> CASTEP et VASP \(\rho V\) scribunt. BrUMaRe \(\rho\) in e/Å³ adhibet, cum \(\int\rho\,dV=N_e\), \(\zeta=(\rho_\uparrow-\rho_\downarrow)/\rho\) et \(\Delta\rho=\rho_A-\rho_B-\rho_C\). In partitione Voronoi radicali, quodque punctum ad atomum pertinet qui \(|\mathbf r-\mathbf R_a|^2-r_a^2\) minuit, cum radiis covalentibus Cordero <a href="#r-cordero">[11]</a>.</p>
-<h2 id="teoria">18b. Theoria integra et exempla</h2>
+<h2 id="teoria">20. Theoria integra et exempla</h2>
 <p>Omnes quantitates quas BrUMaRe computat, cum aequatione adhibita, et exemplum verum cuiusque programmatis, ut probes num effectus tuus sensum habeat.</p>
 <h3>Unitates et lectio cuiusque programmatis</h3>
 <div class="tw"><table>
@@ -626,7 +626,7 @@ python3 brumare.py mgh2_Fe --idioma la --fermi-ref spin</code></pre>
 <tr><td>Comparatio programmatum</td><td><code>brumare --comparar mgh2_Fe,Si_bands/,SrTiO3</code></td><td>tabula <code>comparacao.dat</code>, DOS superpositae, fasciae iuxta et <code>comparacao_citacao.bib</code></td></tr>
 </table></div>
 
-<h2 id="cuidados">19. Cautiones et limites</h2>
+<h2 id="cuidados">21. Cautiones et limites</h2>
 <ul>
   <li><b>DOS viae fasciarum</b> tantum illustrandi causa est; pro numeris, reticulum densum adhibe.</li>
   <li><b>Hiatus et margines</b> tantum ex punctis k viae veniunt.</li>
@@ -636,12 +636,12 @@ python3 brumare.py mgh2_Fe --idioma la --fermi-ref spin</code></pre>
   <li><b>Onera Voronoi</b> aestimationes sunt; pro numeris quantitativis, Bader adhibe.</li>
   <li><b>Δρ cum reticulis vel voluminibus diversis</b> iterum capitur. Optima sunt reticula identica, cum <code>dif_puro_fixo</code>.</li>
 </ul>
-<h2 id="citar">20. Quomodo citare</h2>
+<h2 id="citar">22. Quomodo citare</h2>
 <p>Si BrUMaRe operi tuo profuit, programma cita et, cum convenit, dissertationem et thesim auctoris. Cita etiam CASTEP <a href="#r-clark">[1]</a> (vel VASP vel SIESTA) et VESTA <a href="#r-vesta">[15]</a>, si eo usus es. Bulla <b>Citare (.bib)</b> instrumenti <code>.bib</code> depromit cum iis ipsis quae adhibuisti. Depromenda: <a href="brumare.bib" download>brumare.bib</a> · <a href="CITATION.cff" download>CITATION.cff</a> · <a href="brumare-tutorial.la.pdf" download>institutio in PDF</a> · <a href="brumare-tutorial.tex" download>fons LaTeX (Lusitanice)</a>.</p>
 <h3>ABNT (NBR 6023)</h3>
 <p class="hint">Citationes in lingua originali servantur, ut editae sunt.</p>
 <div class="cite">MACEDO, B. H. D. <b>BrUMaRe</b>: Brillouin-zone Utilities for Materials Research — análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 2.0.1. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/. Acesso em: [dia mês ano].</div>
-<div class="cite">MACEDO, B. H. D. <b>Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂</b>: uma abordagem <i>ab initio</i>. 2025. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Física) – Universidade Federal da Integração Latino-Americana, Foz do Iguaçu, 2025. Disponível em: https://dspace.unila.edu.br/items/8db3836e-925d-422f-9cd2-6ff3f9f02080.</div>
+<div class="cite">MACEDO, B. H. D. <b>Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂</b>: uma abordagem <i>ab initio</i>. 2025. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Física) – Universidade Federal da Integração Latino-Americana, Foz do Iguaçu, 2025. Disponível em: https://dspace.unila.edu.br/handle/123456789/9251.</div>
 <div class="cite">MACEDO, B. H. D.; ZALEWSKI, W. <b>Dataset_Machine_Learning_Exoplanets_2024</b>. Mendeley Data, v. 3, 2024. DOI: 10.17632/wctcv34962.3.</div>
 <div class="cite">MACEDO, B. H. D.; ZALEWSKI, W. Processamento automático de curvas de luz para a identificação de exoplanetas por meio de algoritmos de aprendizado de máquina. <b>Revista Brasileira de Iniciação Científica</b>, v. 11, e024021, 2024.</div>
 <div class="cite">MACEDO, B. H. D. <b>Influência de defeitos substitucionais no MgH₂</b>: uma abordagem <i>ab initio</i>. Dissertação (Mestrado em Física Aplicada) – Programa de Pós-Graduação em Física Aplicada, Universidade Federal da Integração Latino-Americana, Foz do Iguaçu, [ano]. <span class="hint">[em andamento: confira o título definitivo]</span></div>
@@ -659,7 +659,7 @@ python3 brumare.py mgh2_Fe --idioma la --fermi-ref spin</code></pre>
   title        = {Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto {MgH$_2$}: uma abordagem \textit{ab initio}},
   year         = {2025},
   howpublished = {Trabalho de Conclusão de Curso (Bacharelado em Engenharia Física), UNILA},
-  url          = {https://dspace.unila.edu.br/items/8db3836e-925d-422f-9cd2-6ff3f9f02080},
+  url          = {https://dspace.unila.edu.br/handle/123456789/9251},
   note         = {Orientador: Rodrigo Santos da Lapa}
 }
 
@@ -680,7 +680,7 @@ python3 brumare.py mgh2_Fe --idioma la --fermi-ref spin</code></pre>
   note    = {Orientador: J. R. C. Salgado; coorientador: R. S. da Lapa. Bolsa CNPq}
 }</pre></div>
 <p class="hint">O TCC, o artigo e a base de dados foram conferidos no DSpace UNILA, na RBIC e no Mendeley Data; o título da dissertação (em andamento) ainda deve ser conferido. No GitHub, o arquivo CITATION.cff faz aparecer o botão “Cite this repository”.</p>
-<h2 id="biblio">21. Opera citata</h2>
+<h2 id="biblio">23. Opera citata</h2>
 <ol class="refs">
 <li id="r-clark">CLARK, S. J. et al. First principles methods using CASTEP. <i>Z. Kristallogr.</i>, v. 220, p. 567–570, 2005. doi:10.1524/zkri.220.5.567.65075</li>
 <li id="r-pbe">PERDEW, J. P.; BURKE, K.; ERNZERHOF, M. Generalized gradient approximation made simple. <i>Phys. Rev. Lett.</i>, v. 77, p. 3865, 1996. doi:10.1103/PhysRevLett.77.3865</li>
