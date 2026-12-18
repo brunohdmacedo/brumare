@@ -15,10 +15,10 @@ Spin up e down · energia de Fermi exatamente a do CASTEP · Origin e VESTA · w
 
 | Programa | Arquivos | Como gerar |
 |---|---|---|
-| **CASTEP** | `seed.bands`, `.pdos_bin`, `.castep`, `.cell`, `.den_fmt` | `SPECTRAL_TASK`, `PDOS_CALCULATE_WEIGHTS`, `WRITE_FORMATTED_DENSITY` |
+| **CASTEP** | `seed.bands`, `.pdos_bin`, `.castep`, `.cell`, `.den_fmt`, `.phonon` | `SPECTRAL_TASK`, `PDOS_CALCULATE_WEIGHTS`, `WRITE_FORMATTED_DENSITY`; fônons: `TASK : PHONON` (ou `PHONON+EFIELD` para IV) |
 | **VASP** | a **pasta** do cálculo: `vasprun.xml`, `KPOINTS`, `CHGCAR` | `LORBIT = 11`, `ISPIN = 2`, `LCHARG = .TRUE.`; `KPOINTS` em modo de linha |
 | **SIESTA** | `SystemLabel.bands`, `.EIG`, `.KP`, `.PDOS`, `.STRUCT_OUT`/`.XV`, `.RHO`, `.out` | `%block BandLines`, `%block ProjectedDensityOfStates`, `SaveRho true` |
-| **Quantum ESPRESSO** | a pasta `.save` ou o `data-file-schema.xml` | `calculation = 'bands'` para o caminho |
+| **Quantum ESPRESSO** | a pasta `.save` ou o `data-file-schema.xml`; PDOS e bandas com peso: a saída do `projwfc.x` na mesma pasta | `calculation = 'bands'` para o caminho |
 | **ORCA** | a saída `.out` | (molécula: diagrama de níveis, HOMO–LUMO) |
 | **CP2K** (3.0.1) | a **pasta**: `PROJETO-BAND.bs`, `*-ALPHA_k1-1.pdos`/`BETA`, saída `.out` | `&BAND_STRUCTURE` com `&KPOINT_SET`, `&PDOS` |
 | **ABINIT** (3.0.1) | a saída `.abo` (um cálculo por dataset; o de caminho vira bandas e o SCF, DOS) | `kptopt < 0` + `kptbounds` para o caminho |
@@ -74,7 +74,7 @@ brumare si.abo             # ABINIT; também .log/.fchk (Gaussian), .gpw (GPAW),
 | **Página web** | análise interativa, sem instalar nada | [brunohdmacedo.tech/brumare](https://brunohdmacedo.tech/brumare/): arraste os arquivos |
 | **Aplicativo de computador** (`brumare-gui`) | a **mesma interface do site**, numa janela, **sem internet** | `pip install "brumare[gui]"` e `brumare-gui` |
 | **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.0.7-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
-| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.0.7-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos e, na primeira vez, botão direito → Abrir |
+| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.0.7-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
 | **Linha de comando** (`brumare`) | cluster e scripts, sem interface gráfica | `pip install brumare` e `brumare mgh2_Fe` |
 
 Todas têm uma parte **Sobre**, com nome, versão, autor, links e como citar. Na linha de comando, use `brumare --sobre`.
@@ -141,7 +141,7 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `brumare.exe`: a linha de comando;
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
-Para publicar uma versão: `git tag v3.0.7 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+Para publicar uma versão: `git tag v3.4.4 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
 
 ---
 
@@ -191,6 +191,8 @@ Além disso, a PDOS pode ser feita **por átomo**, por exemplo o Fe1 e os H liga
 | PDOS por camada | Componentes m do Fe | Bandas projetadas do Fe-d |
 |---|---|---|
 | ![](docs/img/mgh2_Fe_pdos_camadas.png) | ![](docs/img/mgh2_Fe_pdos_Fe_orbitais_m.png) | ![](docs/img/mgh2_Fe_fatbands_Fe_orbitais_m_up.png) |
+
+Figuras de exemplo com o MgH₂:Fe, dados do cálculo do autor (B. H. D. Macedo, TCC (Engenharia Física, UNILA, 2025), https://dspace.unila.edu.br/handle/123456789/9251).
 
 ---
 
@@ -418,6 +420,37 @@ O `resumo.txt` (Python) e a aba **Análise** (site) trazem:
 **Como o gap é definido:** VBM é o topo da banda N e CBM é o fundo da banda N+1, com N = número de elétrons por spin (ou metade dele, sem polarização). Isso evita que uma banda quase plana no nível de Fermi seja lida como "gap zero".
 
 ---
+
+## Fônons e vibrações (3.2.0 e 3.3.0)
+
+O BrUMaRe lê as frequências de fônons e vibrações que o programa escreveu e gera, na aba **Fônons** e na linha de comando, os mesmos resultados para todos:
+
+| Programa | Arquivo | O que vem |
+|---|---|---|
+| CASTEP | `seed.phonon` | caminho ou malha, IV e Raman em Γ |
+| phonopy (forças de VASP, QE, SIESTA, ABINIT, CP2K, FHI-aims, Elk, exciting, CRYSTAL, WIEN2k, DFTB+…) | `band.yaml`, `mesh.yaml` | caminho, malha |
+| Quantum ESPRESSO (matdyn) | `.freq`, `.phdos`/`matdyn.dos` (+ saída do pw.x na pasta para nomear os pontos) | caminho, DOS do programa |
+| VASP | `vasprun.xml` com `IBRION = 5–8` | Γ da célula/supercélula |
+| SIESTA (vibra) | `SystemLabel.bands` + `.vectors` | caminho com rótulos |
+| ABINIT (anaddb) | saída do anaddb | caminho e LO-TO em Γ |
+| Gaussian, ORCA, NWChem, Psi4 | a saída do cálculo de frequências | moléculas: frequências, IV (e Raman no Gaussian/ORCA) |
+| xtb / Turbomole | `vibspectrum` | moléculas: frequências e IV |
+
+Para cada um:
+
+- dispersão ω(q) no caminho (rótulos do phonopy ou do caminho de Setyawan–Curtarolo) e DOS de fônons na malha;
+- modos imaginários (frequências negativas fora dos 3 acústicos em Γ), com aviso;
+- termodinâmica harmônica por mol de células: energia de ponto zero, F(T), S(T), C<sub>v</sub>(T) e E(T) — iguais ao `thermal_properties.yaml` do phonopy para o mesmo `mesh.yaml` (teste em `tests/test_fonons.py`);
+- espectros IV e Raman em Γ (lorentzianas) quando o CASTEP escreveu as intensidades (`PHONON+EFIELD`, `CALCULATE_RAMAN : TRUE`).
+
+```bash
+brumare seed.phonon                                   # CASTEP
+brumare --fonons band.yaml,mesh.yaml --fon-unidade THz # phonopy
+brumare pasta_matdyn/                                  # QE: .freq + .phdos (+ saída do pw.x)
+brumare freq.out                                       # Gaussian/ORCA/NWChem/Psi4: elétrons + vibrações (subpasta fonons/)
+```
+
+Saídas: `*_fonons.png`, `*_dispersao.dat`, `*_dos.dat`, `*_termo.dat`/`.png`, `*_ir.dat`/`.png`, `*_raman.dat`/`.png`, `*_fonons.txt` e o `.bib`. Aproximação harmônica: sem expansão térmica nem anarmonicidade; a ZPE e F(T) servem para corrigir ΔH e T<sub>d</sub> dos hidretos (ver o Guia).
 
 ## Defeito, distorção e termodinâmica
 
@@ -791,14 +824,14 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
-> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.0.7. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.4.4. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.0.7},
+  version      = {3.4.4},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
@@ -821,9 +854,13 @@ A **Benedet, R. O.** — sem ela, isso nunca teria acontecido.
 
 ## Créditos e licença
 
+**Dados do MgH₂.** Todos os exemplos e arquivos de teste de MgH₂ (MgH2, MgH2_Fe, mgh2_*) são cálculos do autor, do TCC: B. H. D. Macedo, *Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂: uma abordagem ab initio*, Engenharia Física, UNILA, 2025, https://dspace.unila.edu.br/handle/123456789/9251.
+
+**Trabalhos relacionados e inspiração.** O BrUMaRe parte de ideias consolidadas na área e as cita: o sumo (Ganose, Jackson e Scanlon, 2018) mostrou figuras de bandas e DOS prontas para artigo a partir da linha de comando; o pymatgen, o ASE, o PyProcar, o VASPKIT, o VESTA, o programa Bader, o c2x, o cclib, o sisl e o phonopy resolvem partes do mesmo problema. Nenhum código desses projetos foi copiado: a comparação por impressões digitais de código (método do MOSS) e de texto está em [docs/AUDITORIA-PLAGIO.md](docs/AUDITORIA-PLAGIO.md). Componentes e dados de terceiros que estão no repositório (bibliotecas, fontes, cores dos elementos, arquivos de teste) e as suas licenças estão em [vendor/LEIAME.md](vendor/LEIAME.md), [tests/data/ORIGEM.md](tests/data/ORIGEM.md), [tests/data/programas/ORIGEM.md](tests/data/programas/ORIGEM.md) e [tests/data/fonons/ORIGEM.md](tests/data/fonons/ORIGEM.md).
+
 Baseado nos scripts `plot_all_dos_bands.sh` (Bruno H. D. Macedo) e `separar_up_down.py` (Luiz Cláudio), de 07/2025.
 
-Escolha uma licença antes de publicar. A MIT é uma opção comum para ferramentas científicas: no GitHub, use *Add file → Create new file → LICENSE → Choose a license template*.
+Licença: **GPL-3.0-or-later** (arquivo `LICENSE`; resumo em português em `LICENCA.md`). Os componentes de terceiros mantêm as suas licenças (MIT, BSD-3-Clause, Apache-2.0, MPL-2.0, SIL OFL 1.1), todas compatíveis com a GPL-3.0.
 
 **Estrutura do repositório**
 
@@ -833,7 +870,7 @@ brumare/
 ├── brumare_gui.py              # aplicativo igual ao site (janela nativa, offline): brumare-gui
 ├── brumare_lote.py             # análise em lote com janela (Tkinter): brumare-lote
 ├── brumare_app/web/            # cópia offline do site usada pelo aplicativo (tools/montar_app.py)
-├── vendor/                   # Plotly, JSZip, MathJax e fontes embutidos (mesmas versões do site)
+├── vendor/                   # Plotly, JSZip, MathJax, moyo, libjxl e fontes embutidos (licenças em vendor/licencas)
 ├── index.html                # BrUMaRe na web (GitHub Pages)
 ├── tutorial.html             # tutorial completo
 ├── brumare-tutorial.tex / .pdf # tutorial em LaTeX e PDF

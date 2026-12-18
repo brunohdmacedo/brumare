@@ -302,18 +302,18 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
   <a href="#defeito">9. Defect and distortion</a>
   <a href="#termo">10. Thermodynamics</a>
   <a href="#refs">11. Reference calculations</a>
-  <a href="#zb">12b. Brillouin zone and k-path</a>
-  <a href="#densidade">12. Charge density</a>
-  <a href="#planos">13. (h k l) planes</a>
-  <a href="#delta">14. Defect contribution (Δρ)</a>
-  <a href="#cmp">15. Comparison</a>
-  <a href="#export">16. Exports</a>
-  <a href="#python">17. Python script</a>
-  <a href="#formulas">18. Formulas</a>
-  <a href="#teoria">18b. Complete theory and examples</a>
-  <a href="#cuidados">19. Caveats</a>
-  <a href="#citar">20. How to cite</a>
-  <a href="#biblio">21. References</a>
+  <a href="#zb">12. Brillouin zone and k-path</a>
+  <a href="#densidade">13. Charge density</a>
+  <a href="#planos">14. (h k l) planes</a>
+  <a href="#delta">15. Defect contribution (Δρ)</a>
+  <a href="#cmp">16. Comparison</a>
+  <a href="#export">17. Exports</a>
+  <a href="#python">18. Python script</a>
+  <a href="#formulas">19. Formulas</a>
+  <a href="#teoria">20. Complete theory and examples</a>
+  <a href="#cuidados">21. Caveats</a>
+  <a href="#citar">22. How to cite</a>
+  <a href="#biblio">23. References</a>
 </nav>
 <article class="prose">
 <h2 id="visao">1. Overview</h2>
@@ -471,7 +471,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! writes the .den_fmt (charge and s
 <tr><td><code>Mg_hcp</code>, <code>Fe_bcc</code>, <code>H_H2</code>…</td><td>chemical potentials μ</td></tr>
 </table></div>
 <p>The supercells use exactly the same k mesh as the defect. The elemental references use the same k-point density.</p>
-<h2 id="zb">12b. Brillouin zone and k-path</h2>
+<h2 id="zb">12. Brillouin zone and k-path</h2>
 <p>The <b>Brillouin zone</b> tab computes the first zone (the Wigner–Seitz cell of the reciprocal lattice) of any crystal, finds the high-symmetry points, builds the band path and writes ready-to-use inputs for the calculation.</p>
 <ol>
   <li><b>Choose the structure:</b> a loaded calculation, one of the examples (Si, Cu, Fe, Mg, rutile, MgH₂…) or a lattice typed by hand (a, b, c, α, β, γ or the three vectors).</li>
@@ -483,7 +483,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! writes the .den_fmt (charge and s
 </ol>
 <p><b>Symmetry and structures.</b> With atoms (a loaded calculation, a CIF/POSCAR/.cell/XSF/QE/XYZ file, a COD number or the <b>library of 51 literature materials</b>), the tab identifies the <b>space group</b> with moyo, the successor of spglib (used by SeeK-path): number, Hermann–Mauguin and Hall symbols, Pearson symbol, crystal system, Bravais lattice, point group, operations, inversion and the Wyckoff positions of every atom. The zone and points then use the <b>standardized primitive cell</b>, which can be exported (as can the conventional cell) as POSCAR, .cell, QE and CIF. With a structure, <b>all 14 Bravais lattices</b> (the 25 Setyawan–Curtarolo cases, from CUB to TRI) get their standard points and paths, checked against pymatgen; without atoms, low-symmetry lattices get an automatic path. Command line: <code>brumare --estrutura file.cif</code>.</p>
 <p class="callout">Fractional coordinates refer to the reciprocal basis of the <b>chosen cell</b>: use the same cell in the calculation. For supercells the zone is smaller and the bands are folded; for the standard path of the material, use the primitive cell. Cubic, FCC, BCC, hexagonal, tetragonal and orthorhombic lattices get the labels and paths of Setyawan and Curtarolo (2010); for low-symmetry lattices the path is automatic (Γ to each face centre) and SeeK-path (Hinuma et al., 2017) is recommended.</p>
-<h2 id="densidade">12. Charge density</h2>
+<h2 id="densidade">13. Charge density</h2>
 <p>In the <b>3D structure and density</b> tab, the available quantities are total ρ, ρ↑, ρ↓, ρ↑ − ρ↓, |ρ↑ − ρ↓|, ζ = (ρ↑ − ρ↓)/ρ and Δρ.</p>
 <ul>
   <li><b>3D:</b> adjustable isosurface, with atoms, bonds and cell.</li>
@@ -492,7 +492,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! writes the .den_fmt (charge and s
   <li><b>Charges and moments per atom:</b> Voronoi partition <a href="#r-voronoi">[12]</a>, standard or radical <a href="#r-gellatly">[13]</a>, and a sphere around the defect.</li>
   <li><b>For VESTA</b> <a href="#r-vesta">[15]</a>: export CHGCAR (VASP 5 format with the elements, ρ·V) or XSF. The CHGCAR also works with the <code>bader</code> program <a href="#r-bader">[14]</a>.</li>
 </ul>
-<h2 id="planos">13. (h k l) planes, gallery and cell</h2>
+<h2 id="planos">14. (h k l) planes, gallery and cell</h2>
 <ul>
   <li><b>Base-cell indices:</b> the tool detects the supercell multiplicity (for example 3×3×3 of rutile MgH₂), and the indices are those of the material.</li>
   <li><b>Natural axes:</b> the slice axes follow lattice directions; for (110), horizontal [1̄10] and vertical [001].</li>
@@ -502,7 +502,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! writes the .den_fmt (charge and s
   <li><b>Cell panel:</b> density, H capacity, coordination, distances per pair and d<sub>hkl</sub> spacings.</li>
 </ul>
 <figure><picture><source srcset="img/site_galeria_planos.jxl" type="image/jxl"><img src="img/site_galeria_planos.png" alt="Plane gallery" loading="lazy"></picture><figcaption>Gallery of planes through the dopant, with the density of a real CHGCAR.</figcaption></figure>
-<h2 id="delta">14. Defect contribution: Δρ</h2>
+<h2 id="delta">15. Defect contribution: Δρ</h2>
 <p>To see only the effect of the defect, choose <b>Quantity → defect contribution</b> and, in <i>Subtract ρ(B)</i>, the density of the pure material (it is chosen automatically when its name contains "puro"). There are three ways, from the simplest to the cleanest:</p>
 <ol>
   <li><b>ρ(defect) − ρ(relaxed pure):</b> includes the electronic effect and the relaxation. Dipoles appear around the atoms that moved.</li>
@@ -530,14 +530,14 @@ WRITE_FORMATTED_DENSITY : TRUE               ! writes the .den_fmt (charge and s
   <li><b>profile along the bond.</b></li>
 </ul>
 <p>Everything can be exported to Origin and VESTA.</p>
-<h2 id="cmp">15. Comparison between calculations</h2>
+<h2 id="cmp">16. Comparison between calculations</h2>
 <p>In the <b>Comparison</b> tab, tick the calculations and, if available, the pure reference structure. You get:</p>
 <ul>
   <li><b>a table with one column per calculation:</b> energies, E<sub>f</sub>, ΔH, ΔΔH, T<sub>d</sub>, E<sub>F</sub>, gaps, N(E<sub>F</sub>), polarization, d occupation and moment, Mulliken, Voronoi, ρ at the critical point, coordination, bonds, ⟨λ⟩, σ², displacements, ΔV/V, cell and residual force;</li>
   <li><b>plots:</b> bars, overlaid DOS and PDOS, bands side by side, bonds, displacements, density (including Δρ against the reference) on the same plane and profiles.</li>
 </ul>
 <figure><picture><source srcset="img/site_comparacao.jxl" type="image/jxl"><img src="img/site_comparacao.png" alt="Comparison" loading="lazy"></picture><figcaption>Plots of the Comparison tab (illustrative example).</figcaption></figure>
-<h2 id="export">16. Exports</h2>
+<h2 id="export">17. Exports</h2>
 <div class="tw"><table>
 <tr><th>Output</th><th>Format</th><th>Use</th></tr>
 <tr><td>Figures</td><td>PNG, JPG, JXL (JPEG XL), WEBP, SVG (scale 3 = 300 dpi at 8×6 in)</td><td>papers, theses, dissertations</td></tr>
@@ -549,7 +549,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! writes the .den_fmt (charge and s
 <tr><td>Citation</td><td><code>brumare_citacao.bib</code></td><td>BrUMaRe, the codes and the methods you used</td></tr>
 </table></div>
 <p><b>In Origin:</b> drag the <code>.dat</code>; the header line becomes the <i>Long Name</i> of each column. For bands, column 1 is X; plot the others as lines.</p>
-<h2 id="python">17. Python script</h2>
+<h2 id="python">18. Python script</h2>
 <pre><code># everything: bands, DOS/PDOS, analysis, defect, density, structure
 python3 brumare.py mgh2_Fe -e Mg,H,Fe
 # defect with reference and thermodynamics
@@ -565,7 +565,7 @@ python3 brumare.py mgh2_Fe --vesta --subtract mgh2_puro.den_fmt --diff-sign puro
 # texts (--sobre, citation) in English
 python3 brumare.py mgh2_Fe --idioma en</code></pre>
 <p>Use <code>python3 brumare.py -h</code> for all options.</p>
-<h2 id="formulas">18. Formulas</h2>
+<h2 id="formulas">19. Formulas</h2>
 <p><b>DOS</b>, with weights \(w_k\) and Gaussian broadening \(\sigma\):</p>
 <p>\[ g_s(E)=\sum_{k}w_k\sum_n \frac{1}{\sigma\sqrt{2\pi}}\exp\!\left[-\frac{(E-\varepsilon_{nks})^2}{2\sigma^2}\right],\qquad g^{\mathrm{PDOS}}_{s,\alpha}(E)=\sum_k w_k\sum_n p^{\alpha}_{nks}\,\delta_\sigma(E-\varepsilon_{nks}) \]</p>
 <p><b>Gap</b>, with \(N\) the number of electrons per spin: \(E_g=\min_k\varepsilon_{N+1,k}-\max_k\varepsilon_{N,k}\). <b>Polarization:</b> \(P=\dfrac{N_\uparrow(E_F)-N_\downarrow(E_F)}{N_\uparrow(E_F)+N_\downarrow(E_F)}\).</p>
@@ -576,7 +576,7 @@ python3 brumare.py mgh2_Fe --idioma en</code></pre>
 <p>\[ E_f=E_\mathrm{def}-E_\mathrm{pure}-\sum_i n_i\mu_i,\qquad \Delta H_f=\frac{E-\sum_i N_i\mu_i}{N_\mathrm{H}/2},\qquad T_d=\frac{\Delta H}{\Delta S},\qquad \mu_\mathrm{H}=\tfrac12E(\mathrm{H}_2) \]</p>
 <p>In E<sub>f</sub>, \(n_i>0\) indicates added atoms. ΔH is per mole of H₂ and the standard ΔS is 130.7 J/(mol·K).</p>
 <p><b>Density:</b> CASTEP and VASP write \(\rho V\). BrUMaRe uses \(\rho\) in e/Å³, with \(\int\rho\,dV=N_e\), \(\zeta=(\rho_\uparrow-\rho_\downarrow)/\rho\) and \(\Delta\rho=\rho_A-\rho_B-\rho_C\). In the radical Voronoi partition, each point goes to the atom that minimizes \(|\mathbf r-\mathbf R_a|^2-r_a^2\), with Cordero’s covalent radii <a href="#r-cordero">[11]</a>.</p>
-<h2 id="teoria">18b. Complete theory and examples</h2>
+<h2 id="teoria">20. Complete theory and examples</h2>
 <p>Every quantity BrUMaRe computes, with the equation used, and a real example for each code, so you can check that your result makes sense.</p>
 <h3>Units and reading of each code</h3>
 <div class="tw"><table>
@@ -626,7 +626,7 @@ python3 brumare.py mgh2_Fe --idioma en</code></pre>
 <tr><td>Comparison between codes</td><td><code>brumare --comparar mgh2_Fe,Si_bands/,SrTiO3</code></td><td><code>comparacao.dat</code> table, overlaid DOS, bands side by side and <code>comparacao_citacao.bib</code></td></tr>
 </table></div>
 
-<h2 id="cuidados">19. Caveats and limitations</h2>
+<h2 id="cuidados">21. Caveats and limitations</h2>
 <ul>
   <li><b>DOS from the band path</b> is only illustrative; for numbers, use a dense mesh.</li>
   <li><b>Gap and edges</b> come only from the k-points of the path.</li>
@@ -636,12 +636,12 @@ python3 brumare.py mgh2_Fe --idioma en</code></pre>
   <li><b>Voronoi charges</b> are estimates; for quantitative numbers, use Bader.</li>
   <li><b>Δρ with different grids or volumes</b> is resampled. Identical grids, with <code>dif_puro_fixo</code>, are ideal.</li>
 </ul>
-<h2 id="citar">20. How to cite</h2>
+<h2 id="citar">22. How to cite</h2>
 <p>If BrUMaRe helped your work, cite the software and, when relevant, the author’s bachelor thesis and dissertation. Also cite CASTEP <a href="#r-clark">[1]</a> (or VASP or SIESTA) and VESTA <a href="#r-vesta">[15]</a>, if you used it. The <b>Cite (.bib)</b> button in the tool downloads a <code>.bib</code> with exactly what you used. Downloads: <a href="brumare.bib" download>brumare.bib</a> · <a href="CITATION.cff" download>CITATION.cff</a> · <a href="brumare-tutorial.en.pdf" download>tutorial in PDF</a> · <a href="brumare-tutorial.tex" download>LaTeX source</a>.</p>
 <h3>ABNT (NBR 6023)</h3>
 <p class="hint">Citations are kept in their original language, as published.</p>
 <div class="cite">MACEDO, B. H. D. <b>BrUMaRe</b>: Brillouin-zone Utilities for Materials Research — análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 2.0.1. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/. Acesso em: [dia mês ano].</div>
-<div class="cite">MACEDO, B. H. D. <b>Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂</b>: uma abordagem <i>ab initio</i>. 2025. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Física) – Universidade Federal da Integração Latino-Americana, Foz do Iguaçu, 2025. Disponível em: https://dspace.unila.edu.br/items/8db3836e-925d-422f-9cd2-6ff3f9f02080.</div>
+<div class="cite">MACEDO, B. H. D. <b>Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂</b>: uma abordagem <i>ab initio</i>. 2025. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Física) – Universidade Federal da Integração Latino-Americana, Foz do Iguaçu, 2025. Disponível em: https://dspace.unila.edu.br/handle/123456789/9251.</div>
 <div class="cite">MACEDO, B. H. D.; ZALEWSKI, W. <b>Dataset_Machine_Learning_Exoplanets_2024</b>. Mendeley Data, v. 3, 2024. DOI: 10.17632/wctcv34962.3.</div>
 <div class="cite">MACEDO, B. H. D.; ZALEWSKI, W. Processamento automático de curvas de luz para a identificação de exoplanetas por meio de algoritmos de aprendizado de máquina. <b>Revista Brasileira de Iniciação Científica</b>, v. 11, e024021, 2024.</div>
 <div class="cite">MACEDO, B. H. D. <b>Influência de defeitos substitucionais no MgH₂</b>: uma abordagem <i>ab initio</i>. Dissertação (Mestrado em Física Aplicada) – Programa de Pós-Graduação em Física Aplicada, Universidade Federal da Integração Latino-Americana, Foz do Iguaçu, [ano]. <span class="hint">[em andamento: confira o título definitivo]</span></div>
@@ -659,7 +659,7 @@ python3 brumare.py mgh2_Fe --idioma en</code></pre>
   title        = {Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto {MgH$_2$}: uma abordagem \textit{ab initio}},
   year         = {2025},
   howpublished = {Trabalho de Conclusão de Curso (Bacharelado em Engenharia Física), UNILA},
-  url          = {https://dspace.unila.edu.br/items/8db3836e-925d-422f-9cd2-6ff3f9f02080},
+  url          = {https://dspace.unila.edu.br/handle/123456789/9251},
   note         = {Orientador: Rodrigo Santos da Lapa}
 }
 
@@ -680,7 +680,7 @@ python3 brumare.py mgh2_Fe --idioma en</code></pre>
   note    = {Orientador: J. R. C. Salgado; coorientador: R. S. da Lapa. Bolsa CNPq}
 }</pre></div>
 <p class="hint">O TCC, o artigo e a base de dados foram conferidos no DSpace UNILA, na RBIC e no Mendeley Data; o título da dissertação (em andamento) ainda deve ser conferido. No GitHub, o arquivo CITATION.cff faz aparecer o botão “Cite this repository”.</p>
-<h2 id="biblio">21. References</h2>
+<h2 id="biblio">23. References</h2>
 <ol class="refs">
 <li id="r-clark">CLARK, S. J. et al. First principles methods using CASTEP. <i>Z. Kristallogr.</i>, v. 220, p. 567–570, 2005. doi:10.1524/zkri.220.5.567.65075</li>
 <li id="r-pbe">PERDEW, J. P.; BURKE, K.; ERNZERHOF, M. Generalized gradient approximation made simple. <i>Phys. Rev. Lett.</i>, v. 77, p. 3865, 1996. doi:10.1103/PhysRevLett.77.3865</li>

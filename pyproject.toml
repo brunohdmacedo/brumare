@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "brumare"
-version = "3.0.7"
+version = "3.4.4"
 description = "BrUMaRe (Brillouin-zone Utilities for Materials Research): bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.9"
 license = { text = "GPL-3.0-or-later" }
 authors = [{ name = "Bruno Henrique Dourado Macedo", email = "brunohdmacedo@gmail.com" }]
-keywords = ["CASTEP", "VASP", "SIESTA", "DFT", "band structure", "density of states", "charge density", "point defects", "hydrogen storage"]
+keywords = ["DFT", "CASTEP", "VASP", "SIESTA", "Quantum ESPRESSO", "CP2K", "ABINIT", "FHI-aims", "Elk", "exciting", "OpenMX", "DFTB+", "CRYSTAL", "WIEN2k", "GPAW", "Wannier90", "ORCA", "Gaussian", "NWChem", "Psi4", "xtb", "Bader", "phonons", "phonopy", "band structure", "density of states", "charge density", "point defects", "hydrogen storage"]
 classifiers = [
   "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
   "Development Status :: 5 - Production/Stable",

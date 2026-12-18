@@ -272,14 +272,18 @@ class Api:
                     pasta, nome = (alvo, None) if os.path.isdir(alvo) else (os.path.dirname(alvo), os.path.basename(alvo))
                     ext = os.path.splitext(nome or "")[1].lower()
                     argv = []
+                    tfon = brumare.tipo_fonon(alvo) if nome else None   # fônons e vibrações: o próprio arquivo
                     if ext in (".cif", ".vasp", ".xsf", ".xyz", ".extxyz", ".pwi") or (nome or "").upper() in ("POSCAR", "CONTCAR"):
                         argv = ["--estrutura", alvo]
+                    elif tfon and not tfon.startswith("+"):
+                        argv = [alvo]
+                        if o.get("fon_unidade"): argv += ["--fon-unidade", o["fon_unidade"]]
                     else:
                         try:                                 # .abo, .log, .fchk, .molden, saída do ORCA, vasprun.xml: o próprio arquivo
                             direto = brumare.detect_code(alvo) in ("novo", "orca", "qe", "vasp")
                         except Exception:
                             direto = False
-                        seed = alvo if os.path.isdir(alvo) or direto else os.path.splitext(alvo)[0]
+                        seed = alvo if os.path.isdir(alvo) or direto or tfon else os.path.splitext(alvo)[0]
                         argv = [seed]
                         if o.get("elementos"): argv += ["-e", o["elementos"]]
                         if o.get("emin") not in (None, ""): argv += ["--emin", str(o["emin"])]
@@ -397,6 +401,11 @@ def autoteste():
         chk("diferença de densidade: figuras 2D (110)/(1̄10) e 3D", _autoteste_diferenca(tempfile.mkdtemp(prefix="brumare_dif_")))
     except Exception as e:
         chk("diferença de densidade: figuras 2D e 3D", False, f"{type(e).__name__}: {e}")
+    try:
+        R = brumare.fon_termo(brumare.np.array([[1000.0]]), brumare.np.array([1.0]), [0.0])
+        chk("fônons (ZPE de um modo de 1000 cm-1 = 0,0619921 eV)", abs(R["zpe"] - 0.5 * 1000 * brumare.CM1_EV) < 1e-9 and abs(R["zpe"] - 0.0619921) < 1e-6)
+    except Exception as e:
+        chk("fônons", False, str(e))
     try:
         import webview  # noqa
         chk("janela nativa (pywebview)", True, getattr(webview, "__version__", "ok"))

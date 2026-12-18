@@ -1,4 +1,5 @@
 #!/bin/bash
+# mgh2_Fe: MgH2 com Fe, cálculo do autor (B. H. D. Macedo, TCC (Engenharia Física, UNILA, 2025), https://dspace.unila.edu.br/handle/123456789/9251)
 # Exemplo: rodar o CASTEP e, na sequência, o BrUMaRe no mesmo job SLURM.
 #SBATCH --job-name=castep+brumare
 #SBATCH --ntasks=32

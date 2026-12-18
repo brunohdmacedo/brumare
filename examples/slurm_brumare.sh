@@ -1,4 +1,5 @@
 #!/bin/bash
+# mgh2_Fe: MgH2 com Fe, cálculo do autor (B. H. D. Macedo, TCC (Engenharia Física, UNILA, 2025), https://dspace.unila.edu.br/handle/123456789/9251)
 # Exemplo de job SLURM para rodar o BrUMaRe depois de um cálculo CASTEP.
 # Envie com:  sbatch slurm_brumare.sh mgh2_Fe
 #SBATCH --job-name=brumare

@@ -98,3 +98,34 @@ Tudo criptografado. ¦ Everything encrypted. ¦ Todo cifrado. ¦ Tout est chiffr
 
 # 3.0.4: menu comum
 Trajetória ¦ Path ¦ Trayectoria ¦ Parcours ¦ Percorso ¦ Iter
+# 3.1.0: Guia interativo
+Δρ: números ¦ Δρ: numbers ¦ Δρ: números ¦ Δρ : valeurs ¦ Δρ: numeri ¦ Δρ: numeri
+Δρ: figuras ¦ Δρ: figures ¦ Δρ: figuras ¦ Δρ : figures ¦ Δρ: figure ¦ Δρ: figurae
+Guia ¦ Guide ¦ Guía ¦ Guide ¦ Guida ¦ Dux
+Buscar no Guia… ¦ Search the Guide… ¦ Buscar en la Guía… ¦ Rechercher dans le guide… ¦ Cerca nella guida… ¦ Quaere in duce…
+Como interpretar ¦ How to read it ¦ Cómo interpretar ¦ Comment l'interpréter ¦ Come interpretarlo ¦ Quomodo interpretari
+Passo a passo ¦ Step by step ¦ Paso a paso ¦ Pas à pas ¦ Passo dopo passo ¦ Gradatim
+Cuidados ¦ Caveats ¦ Precauciones ¦ Précautions ¦ Avvertenze ¦ Cautiones
+De quais arquivos ¦ Which files ¦ De qué archivos ¦ Quels fichiers ¦ Da quali file ¦ Ex quibus fasciculis
+Ver a teoria e as equações ¦ See the theory and equations ¦ Ver la teoría y las ecuaciones ¦ Voir la théorie et les équations ¦ Vedi la teoria e le equazioni ¦ Theoriam et aequationes vide
+# 3.2.0: fônons
+Fônons ¦ Phonons ¦ Fonones ¦ Phonons ¦ Fononi ¦ Phonones
+Caminho (dispersão) ¦ Path (dispersion) ¦ Camino (dispersión) ¦ Chemin (dispersion) ¦ Percorso (dispersione) ¦ Iter (dispersio)
+Malha (DOS e termodinâmica) ¦ Mesh (DOS and thermodynamics) ¦ Malla (DOS y termodinámica) ¦ Maillage (DOS et thermodynamique) ¦ Griglia (DOS e termodinamica) ¦ Rete (DOS et thermodynamica)
+Unidade ¦ Unit ¦ Unidad ¦ Unité ¦ Unità ¦ Unitas
+Limpar fônons ¦ Clear phonons ¦ Borrar fonones ¦ Effacer les phonons ¦ Cancella fononi ¦ Phonones dele
+Dispersão e DOS de fônons ¦ Phonon dispersion and DOS ¦ Dispersión y DOS de fonones ¦ Dispersion et DOS des phonons ¦ Dispersione e DOS dei fononi ¦ Dispersio et DOS phononum
+Termodinâmica harmônica ¦ Harmonic thermodynamics ¦ Termodinámica armónica ¦ Thermodynamique harmonique ¦ Termodinamica armonica ¦ Thermodynamica harmonica
+Espectros IV e Raman em Γ ¦ IR and Raman spectra at Γ ¦ Espectros IR y Raman en Γ ¦ Spectres IR et Raman en Γ ¦ Spettri IR e Raman in Γ ¦ Spectra IR et Raman in Γ
+Baixar figura ¦ Download figure ¦ Descargar figura ¦ Télécharger la figure ¦ Scarica figura ¦ Figuram depone
+# 3.3.0: fônons de outros programas
+σ da DOS (cm⁻¹) ¦ DOS σ (cm⁻¹) ¦ σ de la DOS (cm⁻¹) ¦ σ de la DOS (cm⁻¹) ¦ σ della DOS (cm⁻¹) ¦ σ DOS (cm⁻¹)
+FWHM IV/Raman (cm⁻¹) ¦ IR/Raman FWHM (cm⁻¹) ¦ FWHM IR/Raman (cm⁻¹) ¦ FWHM IR/Raman (cm⁻¹) ¦ FWHM IR/Raman (cm⁻¹) ¦ FWHM IR/Raman (cm⁻¹)
+T máx (K) ¦ T max (K) ¦ T máx (K) ¦ T max (K) ¦ T max (K) ¦ T max (K)
+Modo imaginário abaixo de −(cm⁻¹) ¦ Imaginary mode below −(cm⁻¹) ¦ Modo imaginario por debajo de −(cm⁻¹) ¦ Mode imaginaire en dessous de −(cm⁻¹) ¦ Modo immaginario sotto −(cm⁻¹) ¦ Modus imaginarius infra −(cm⁻¹)
+Dispersão (.dat) ¦ Dispersion (.dat) ¦ Dispersión (.dat) ¦ Dispersion (.dat) ¦ Dispersione (.dat) ¦ Dispersio (.dat)
+Espectros (.dat) ¦ Spectra (.dat) ¦ Espectros (.dat) ¦ Spectres (.dat) ¦ Spettri (.dat) ¦ Spectra (.dat)
+# 3.4.3: bandas com peso e painéis
+Bandas com peso ¦ Weighted bands ¦ Bandas con peso ¦ Bandes pondérées ¦ Bande pesate ¦ Taeniae ponderatae
+Editar gráfico ¦ Edit chart ¦ Editar gráfico ¦ Modifier le graphique ¦ Modifica grafico ¦ Graphicum muta
+Preencher a DOS com a cor da linha (40 %) ¦ Fill the DOS with the line colour (40 %) ¦ Rellenar la DOS con el color de la línea (40 %) ¦ Remplir la DOS avec la couleur de la ligne (40 %) ¦ Riempi la DOS con il colore della linea (40 %) ¦ DOS colore lineae imple (40 %)
