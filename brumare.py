@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.4.4  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.4.5  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,18 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.4.4"
+VERSAO = "3.4.5"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.4.5",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Edição de gráficos nos Controles: o editor de título, eixos, fonte, fundo, grade, legenda e tabela de curvas agora fica integrado ao painel ⚙ Controles para todas as…",
+   "Bandas com peso e projetadas: opção de juntar todas as projeções em um único gráfico (em Controles e na barra rápida acima do gráfico), com ordenação por peso total…",
+   "Publicação web direta do repositório via GitHub Pages (.github/workflows/pages.yml) em brunohdmacedo.tech/brumare/, sem duplicação no repositório do site pessoal"
+  ]
+ },
  {
   "versao": "3.4.4",
   "data": "dezembro de 2026",
@@ -1497,19 +1506,20 @@ def make_groups(O, els, orbs, sites):
     return G
 
 
-def draw_fat(ax, dist, E, W, color, scale, bands):
+def draw_fat(ax, dist, E, W, color, scale, bands, base=True, alpha=0.85, zorder=2):
     """Bandas 'gordas': largura da linha proporcional ao peso do orbital."""
     from matplotlib.collections import LineCollection
     segs, widths = [], []
     for j in bands:
-        ax.plot(dist, E[:, j], color="0.78", lw=0.5, zorder=1)
+        if base:
+            ax.plot(dist, E[:, j], color="0.78", lw=0.5, zorder=1)
         pts = np.column_stack([dist, E[:, j]])
         segs.append(np.stack([pts[:-1], pts[1:]], axis=1))
         widths.append(0.5 * (W[:-1, j] + W[1:, j]))
     if segs:
         lc = LineCollection(np.concatenate(segs), linewidths=scale *
-                            np.concatenate(widths), colors=color, alpha=0.85,
-                            capstyle="round", zorder=2)
+                            np.concatenate(widths), colors=color, alpha=alpha,
+                            capstyle="round", zorder=zorder)
         ax.add_collection(lc)
 
 
@@ -8282,6 +8292,12 @@ def main(argv=None):
                    help="nao gerar bandas projetadas (fat bands)")
     p.add_argument("--fat-scale", type=float, default=6.0,
                    help="espessura maxima das fat bands (pt)")
+    p.add_argument("--fat-layout", choices=["paineis", "unico", "ambos"], default="paineis",
+                   help="arranjo das bandas com peso/projetadas: paineis separados (padrao), unico (todas no mesmo grafico) ou ambos")
+    p.add_argument("--fat-opacidade", type=float, default=0.75,
+                   help="opacidade das faixas nas bandas com peso (0.1 a 1.0)")
+    p.add_argument("--sem-bandas-fundo", action="store_true",
+                   help="nao desenhar as bandas de fundo cinza nas bandas com peso/projetadas")
     p.add_argument("--down-negative", action="store_true",
                    help="grava a DOS de spin down com sinal negativo nos .dat")
     g = p.add_argument_group("defeito e termodinamica")
@@ -8864,24 +8880,52 @@ def main(argv=None):
                       if W[:, bands, i].max() > 0.02] if bands else []
                 if not ok:
                     return
-                ncol = min(len(ok), 4)
-                nrow = int(np.ceil(len(ok) / ncol))
-                fig, axs = plt.subplots(nrow, ncol, sharey=True, squeeze=False,
-                                        figsize=(a.width * 0.42 * ncol + 1,
-                                                 a.height * 0.85 * nrow))
-                for ax in axs.ravel()[len(ok):]:
-                    ax.axis("off")
-                for k, (ax, (i, c, lb)) in enumerate(zip(axs.ravel(), ok)):
-                    draw_fat(ax, dist, E[s], W[:, :, i], c, a.fat_scale, bands)
-                    deco_bands(ax, dist, ticks, labels, a.ymin, a.ymax,
-                               ylab if k % ncol == 0 else False)
-                    ax.set_title(lb, fontsize=a.fontsize)
-                    ax.tick_params(axis="x", labelsize=a.fontsize - 3)
-                if ns == 2:
-                    fig.suptitle(f"Spin {SPIN_TAG[s]}", y=0.94)
-                fig.subplots_adjust(wspace=0.07, hspace=0.25)
-                fig.savefig(out(f"{fname}{tag(s)}.{a.format}"), dpi=a.dpi)
-                plt.close(fig)
+                base_on = not getattr(a, "sem_bandas_fundo", False)
+                op = max(0.05, min(1.0, float(getattr(a, "fat_opacidade", 0.75))))
+                layout_fat = getattr(a, "fat_layout", "paineis")
+                if layout_fat in ("paineis", "ambos"):
+                    ncol = min(len(ok), 4)
+                    nrow = int(np.ceil(len(ok) / ncol))
+                    fig, axs = plt.subplots(nrow, ncol, sharey=True, squeeze=False,
+                                            figsize=(a.width * 0.42 * ncol + 1,
+                                                     a.height * 0.85 * nrow))
+                    for ax in axs.ravel()[len(ok):]:
+                        ax.axis("off")
+                    for k, (ax, (i, c, lb)) in enumerate(zip(axs.ravel(), ok)):
+                        draw_fat(ax, dist, E[s], W[:, :, i], c, a.fat_scale, bands,
+                                 base=base_on, alpha=op)
+                        deco_bands(ax, dist, ticks, labels, a.ymin, a.ymax,
+                                   ylab if k % ncol == 0 else False)
+                        ax.set_title(lb, fontsize=a.fontsize)
+                        ax.tick_params(axis="x", labelsize=a.fontsize - 3)
+                    if ns == 2:
+                        fig.suptitle(f"Spin {SPIN_TAG[s]}", y=0.94)
+                    fig.subplots_adjust(wspace=0.07, hspace=0.25)
+                    fig.savefig(out(f"{fname}{tag(s)}.{a.format}"), dpi=a.dpi)
+                    plt.close(fig)
+                if layout_fat in ("unico", "ambos"):
+                    from matplotlib.lines import Line2D
+                    pal = COLORS + M_COLORS
+                    cols_ok = [c for _, c, _ in ok]
+                    if len(set(cols_ok)) < len(ok):
+                        ok_u = [(i, pal[k % len(pal)], lb) for k, (i, _, lb) in enumerate(ok)]
+                    else:
+                        ok_u = list(ok)
+                    ok_ord = sorted(ok_u, key=lambda t: float(W[:, bands, t[0]].sum()), reverse=True)
+                    fig, ax = plt.subplots(figsize=(a.width, a.height))
+                    op_u = min(op, 0.65) if len(ok_ord) > 1 else op
+                    for k, (i, c, lb) in enumerate(ok_ord):
+                        draw_fat(ax, dist, E[s], W[:, :, i], c, a.fat_scale, bands,
+                                 base=(base_on and k == 0), alpha=op_u, zorder=2 + k)
+                    deco_bands(ax, dist, ticks, labels, a.ymin, a.ymax, ylab)
+                    if ns == 2:
+                        ax.set_title(f"Spin {SPIN_TAG[s]}", fontsize=a.fontsize)
+                    handles = [Line2D([0], [0], color=c, lw=max(2.5, a.fat_scale * 0.5),
+                                      alpha=op_u, label=lb) for _, c, lb in ok_u]
+                    ax.legend(handles=handles, loc="upper right", fontsize=a.fontsize - 3)
+                    suf = "_unico" if layout_fat == "ambos" else ""
+                    fig.savefig(out(f"{fname}{suf}{tag(s)}.{a.format}"), dpi=a.dpi)
+                    plt.close(fig)
 
             fat_fig("fatbands", fat_l,
                     [ORB_COLORS[ORB_NAMES[groups[i]["l"]]] for i in fat_l],

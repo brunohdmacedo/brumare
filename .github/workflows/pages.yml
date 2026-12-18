@@ -1,0 +1,49 @@
+# Publica a interface web do BrUMaRe diretamente em https://brunohdmacedo.tech/brumare/
+# (GitHub Pages do repositório brumare, servido sob o domínio personalizado do User Site).
+name: Publicar BrUMaRe (GitHub Pages)
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Montar arquivos web em _site/
+        run: |
+          rm -rf _site
+          mkdir -p _site/assets _site/img _site/vendor/fonts _site/vendor/licencas
+          cp index.html tutorial.html brumare-tutorial.pdf brumare-tutorial.tex brumare.bib CITATION.cff LICENCA.md CONTRIBUTING.md _site/
+          cp tutorial.*.html brumare-tutorial.*.pdf _site/ 2>/dev/null || true
+          cp LICENSE _site/LICENSE.txt
+          [ -f docs/teoria/teoria-brumare.pdf ] && cp docs/teoria/teoria-brumare.pdf _site/ || true
+          cp vendor/brumare-jxl.js vendor/brumare-moyo.js vendor/plotly.min.js vendor/jszip.min.js vendor/reserva.js vendor/LEIAME.md _site/vendor/
+          cp vendor/fonts/*.woff2 _site/vendor/fonts/
+          cp vendor/licencas/* _site/vendor/licencas/
+          cp img/* _site/img/
+          cp assets/brumare-*.svg assets/brumare-64.png assets/brumare-256.png assets/brumare-512.png assets/brumare-logo-*.png assets/brumare-og.png _site/assets/
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

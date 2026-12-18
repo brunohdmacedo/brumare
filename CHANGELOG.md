@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.4.5 — dezembro de 2026
+- Edição de gráficos nos Controles: o editor de título, eixos, fonte, fundo, grade, legenda e tabela de curvas agora fica integrado ao painel ⚙ Controles para todas as abas de bandas e DOS (Bandas, DOS e PDOS, Bandas + DOS, Bandas com peso e Bandas projetadas), com o botão ✎ Editar gráfico como atalho direto.
+- Bandas com peso e projetadas: opção de juntar todas as projeções em um único gráfico (em Controles e na barra rápida acima do gráfico), com ordenação por peso total, controle de opacidade, espessura/traço/cor individuais por curva e curva editável "bandas de fundo"; no Python, novas opções --fat-layout {paineis,unico,ambos}, --fat-opacidade e --sem-bandas-fundo.
+- Publicação web direta do repositório via GitHub Pages (.github/workflows/pages.yml) em brunohdmacedo.tech/brumare/, sem duplicação no repositório do site pessoal.
+
 ## 3.4.4 — dezembro de 2026
 - Bandas: spin ↑ em laranja e spin ↓ em roxo, as cores da logo e do site (web, Python, Windows, macOS e Linux).
 - Quantum ESPRESSO: lê a saída do projwfc.x na pasta do cálculo e passa a ter PDOS (elemento, camada, orbital m, átomo) e bandas com peso e projetadas, como o CASTEP e o VASP. Funciona com e sem spin e com spinores (página e Python). Conferido: a soma dos pesos de cada estado é o |ψ|² que o próprio projwfc.x escreve. Novos testes em tests/test_qe_projwfc.py, com arquivos do aiida-quantumespresso.

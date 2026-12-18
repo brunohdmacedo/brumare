@@ -54,3 +54,31 @@ def test_pagina_le_o_mesmo_projwfc(tmp_path):
         P = bm.read_projwfc_out(a)
         assert W[a]["n"] == P["w"].shape[0] and W[a]["soma"] == pytest.approx(float(P["w"].sum()), rel=1e-9)
         assert [tuple(e) for e in W[a]["est"]] == [tuple(e) for e in P["estados"]]
+
+
+def test_fatbands_layout_unico_python(tmp_path):
+    """--fat-layout ambos gera os painéis separados e a figura única combinada."""
+    bm._VIRT.clear()
+    with contextlib.redirect_stdout(io.StringIO()):
+        bm.main(["--quiet", os.path.join(D, "nonpolarised"), "--outdir", str(tmp_path),
+                 "--dpi", "40", "--no-defect", "--fat-layout", "ambos"])
+    nomes = os.listdir(tmp_path)
+    assert any("fatbands.png" in n for n in nomes), nomes
+    assert any("fatbands_unico.png" in n for n in nomes), nomes
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="Node.js nao instalado")
+def test_editor_em_controles_e_fatw_unico(tmp_path):
+    """Editor de gráficos integrado em Controles, controles de fatw e sintaxe JS válida."""
+    H = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+    aside = re.search(r"<aside\b[^>]*id=\"side\"[^>]*>(.*?)</aside>", H, flags=re.S)
+    assert aside is not None
+    assert 'id="editor"' in aside.group(1)
+    for tok in ('id="fatBar"', 'id="inFatOp"', 'id="chkFatBase"', 'BAND_BASE', 'baseBandCurve'):
+        assert tok in H, tok
+    for idx, sc in enumerate(re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", H, flags=re.S)):
+        if not sc.strip():
+            continue
+        p = tmp_path / f"sc_{idx}.js"; p.write_text(sc, encoding="utf-8")
+        r = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True, timeout=60)
+        assert r.returncode == 0, f"script #{idx}: {r.stderr}"

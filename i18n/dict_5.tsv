@@ -129,3 +129,11 @@ Espectros (.dat) ¦ Spectra (.dat) ¦ Espectros (.dat) ¦ Spectres (.dat) ¦ Spe
 Bandas com peso ¦ Weighted bands ¦ Bandas con peso ¦ Bandes pondérées ¦ Bande pesate ¦ Taeniae ponderatae
 Editar gráfico ¦ Edit chart ¦ Editar gráfico ¦ Modifier le graphique ¦ Modifica grafico ¦ Graphicum muta
 Preencher a DOS com a cor da linha (40 %) ¦ Fill the DOS with the line colour (40 %) ¦ Rellenar la DOS con el color de la línea (40 %) ¦ Remplir la DOS avec la couleur de la ligne (40 %) ¦ Riempi la DOS con il colore della linea (40 %) ¦ DOS colore lineae imple (40 %)
+# 3.4.5: edição nos Controles e junção nas bandas com peso
+Bandas com peso e projetadas ¦ Weighted and projected bands ¦ Bandas con peso y proyectadas ¦ Bandes pondérées et projetées ¦ Bande pesate e proiettate ¦ Taeniae ponderatae et proiectae
+Espessura / marcador máx. ¦ Max thickness / marker ¦ Grosor / marcador máx. ¦ Épaisseur / marqueur max. ¦ Spessore / marcatore max. ¦ Crassitudo / signum max.
+Opacidade do peso ¦ Weight opacity ¦ Opacidad del peso ¦ Opacité du poids ¦ Opacità del peso ¦ Opacitas ponderis
+Mostrar bandas de fundo ¦ Show background bands ¦ Mostrar bandas de fondo ¦ Afficher les bandes de fond ¦ Mostra bande di sfondo ¦ Taenias fundi monstra
+bandas de fundo ¦ background bands ¦ bandas de fondo ¦ bandes de fond ¦ bande di sfondo ¦ taeniae fundi
+Arranjo: ¦ Layout: ¦ Disposición: ¦ Disposition : ¦ Disposizione: ¦ Dispositio:
+Vale para Bandas com peso e Bandas projetadas; as projeções seguem a seção Projeção. ¦ Applies to Weighted bands and Projected bands; projections follow the Projection section. ¦ Válido para Bandas con peso y Bandas proyectadas; las proyecciones siguen la sección Proyección. ¦ S'applique aux Bandes pondérées et Bandes projetées ; les projections suivent la section Projection. ¦ Vale per Bande pesate e Bande proiettate; le proiezioni seguono la sezione Proiezione. ¦ Ad Taenias ponderatas et proiectas pertinet; proiectiones sectionem Proiectionis sequuntur.
