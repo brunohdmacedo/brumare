@@ -3,7 +3,7 @@
 <p align="center"><b>Bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA</b><br>
 Spin up e down · energia de Fermi exatamente a do CASTEP · Origin e VESTA · web, Python e Windows</p>
 
-<p align="center"><a href="https://brunohdmacedo.tech/brumare/">Abrir no navegador</a> · <a href="https://brunohdmacedo.tech/brumare/tutorial.html">Tutorial</a> · <a href="brumare-tutorial.pdf">Tutorial em PDF</a> · <a href="https://github.com/brunohdmacedo/brumare/releases/latest">Baixar para Windows</a> · <a href="#como-citar">Como citar</a> · <a href="docs/MANUAL.md">Manual do autor</a></p>
+<p align="center"><a href="https://brunohdmacedo.tech/brumare/">Abrir no navegador</a> · <a href="https://brunohdmacedo.tech/brumare/tutorial.html">Tutorial</a> · <a href="brumare-tutorial.pdf">Tutorial em PDF</a> · <a href="https://github.com/brunohdmacedo/brumare/releases/latest">Baixar para Windows</a> · <a href="#como-citar">Como citar</a></p>
 
 ---
 
@@ -141,7 +141,11 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `brumare.exe`: a linha de comando;
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
+<<<<<<< HEAD
 Para publicar uma versão: `git tag v3.4.4 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+=======
+Para publicar uma versão: `git tag v3.0.71 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+>>>>>>> e1fd29970388b0f2d054ef24d5d159d985396126
 
 ---
 
@@ -824,14 +828,22 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
+<<<<<<< HEAD
 > MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.4.4. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+=======
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.0.71. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+>>>>>>> e1fd29970388b0f2d054ef24d5d159d985396126
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
+<<<<<<< HEAD
   version      = {3.4.4},
+=======
+  version      = {3.0.71},
+>>>>>>> e1fd29970388b0f2d054ef24d5d159d985396126
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }

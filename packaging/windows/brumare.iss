@@ -3,7 +3,11 @@
 ;   "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\windows\brumare.iss
 #define AppName "BrUMaRe"
 #ifndef AppVersion
+<<<<<<< HEAD
   #define AppVersion "3.4.4"
+=======
+  #define AppVersion "3.0.71"
+>>>>>>> e1fd29970388b0f2d054ef24d5d159d985396126
 #endif
 #define AppPublisher "Bruno Henrique Dourado Macedo"
 #define AppURL "https://brunohdmacedo.tech/brumare/"

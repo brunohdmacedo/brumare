@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
+<<<<<<< HEAD
 #  BrUMaRe 3.4.4  -  Brillouin-zone Utilities for Materials Research          #
+=======
+#  BrUMaRe 3.0.71  -  Brillouin-zone Utilities for Materials Research          #
+>>>>>>> e1fd29970388b0f2d054ef24d5d159d985396126
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,7 +40,11 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
+<<<<<<< HEAD
 VERSAO = "3.4.4"
+=======
+VERSAO = "3.0.71"
+>>>>>>> e1fd29970388b0f2d054ef24d5d159d985396126
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
  {
