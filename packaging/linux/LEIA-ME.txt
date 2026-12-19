@@ -1,0 +1,26 @@
+BrUMaRe para Linux (x86_64)
+===========================
+
+Instalar (sem sudo)
+    tar xzf BrUMaRe-<versão>-Linux-x86_64.tar.gz
+    cd BrUMaRe-<versão>-Linux-x86_64
+    bash instalar.sh
+Depois abra "BrUMaRe" no menu de aplicativos, ou rode no terminal:
+    brumare-gui                 a janela
+    brumare pasta_do_calculo    a linha de comando (igual ao "brumare" do Python)
+Sem instalar, dá para rodar direto: ./BrUMaRe/BrUMaRe
+Desinstalar: bash instalar.sh --remover
+
+O que é
+- A mesma interface do site (https://brunohdmacedo.tech/brumare/), numa janela do computador, sem internet.
+- A janela abre em Chrome, Chromium, Edge ou Brave em modo aplicativo (sem barra de endereço). Se nenhum estiver
+  instalado, usa o pywebview (precisa de GTK/WebKit ou Qt) e, por último, o navegador padrão.
+- Os arquivos dos cálculos não saem do seu computador.
+- Registro de erros: ~/.brumare/brumare.log
+- Teste da instalação:  brumare-gui --autoteste
+
+Requisitos: Linux de 64 bits com glibc 2.35 ou mais nova (Ubuntu 22.04+, Debian 12+, Fedora 36+).
+Em outras arquiteturas (ARM) ou distribuições mais antigas, use pelo Python:  pip install "brumare[gui]"  e depois  brumare-gui
+
+Autor: Bruno H. D. Macedo (PPGFISA/UNILA) · Licença GPL-3.0-or-later
+Agradecimento a Benedet, R. O. — sem ela, isso nunca teria acontecido.

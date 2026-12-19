@@ -140,7 +140,6 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
 Para publicar uma versão: `git tag v3.4.5 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
->>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
 
 ---
 
@@ -824,7 +823,6 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 ## Como citar
 
 > MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.4.5. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
->>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
 
 ```bibtex
 @misc{macedo2026brumare,
@@ -832,7 +830,6 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
   version      = {3.4.5},
->>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }

@@ -3,7 +3,8 @@
 #   2) Python: pacote no PyPI (Trusted Publishing; versão que já existe no PyPI é pulada, sem erro);
 #   3) Windows: BrUMaRe.exe + brumare-cli.exe, testados no próprio Windows, instalador e versão portátil;
 #   3b) macOS: BrUMaRe.app (Apple Silicon) e brumare-cli, testados no próprio Mac, num .dmg;
-#   4) Release no GitHub com as notas do CHANGELOG.md, o instalador, o .zip portátil, o .dmg, o .whl e o .tar.gz.
+#   3c) Linux: programa nativo (x86_64) e brumare-cli, testados no próprio Linux, num .tar.gz com instalador;
+#   4) Release no GitHub com as notas do CHANGELOG.md, o instalador, o .zip portátil, o .dmg, o Linux, o .whl e o .tar.gz.
 # Como usar: Actions → "Publicar versão" → Run workflow → digite a versão (ex.: 2.0.2).
 # Também roda sozinho quando alguém envia uma tag v* (git push origin v2.0.2).
 # O arquivo continua chamado pypi.yml porque o Trusted Publishing do PyPI está ligado a este nome.
@@ -26,6 +27,10 @@ on:
         default: true
       macos:
         description: "Compilar e publicar o programa para macOS (.dmg)"
+        type: boolean
+        default: true
+      linux:
+        description: "Compilar e publicar o programa para Linux (.tar.gz)"
         type: boolean
         default: true
       rascunho:
@@ -219,9 +224,40 @@ jobs:
           name: BrUMaRe-macOS
           path: dist/BrUMaRe-*-macOS.dmg
 
+  linux:
+    needs: preparar
+    if: github.event_name == 'push' || github.event.inputs.linux == 'true'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.preparar.outputs.tag }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy matplotlib pillow scipy scikit-image moyopy imagecodecs "pywebview>=5" pyinstaller
+          sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Autoteste em Python (antes de compilar)
+        run: python tools/montar_app.py && python brumare_gui.py --autoteste
+      - name: Compilar o programa e o .tar.gz
+        run: PYTHON=python bash packaging/linux/montar_linux.sh
+      - name: Autoteste do programa compilado
+        run: |
+          dist/BrUMaRe/BrUMaRe --autoteste || { tail -40 ~/.brumare/brumare.log; exit 1; }
+      - name: Janela abre e carrega a interface (Chrome em modo aplicativo, tela virtual)
+        run: |
+          xvfb-run -a dist/BrUMaRe/BrUMaRe --teste-janela --motor app || { tail -40 ~/.brumare/brumare.log; exit 1; }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: BrUMaRe-Linux
+          path: dist/BrUMaRe-*-Linux-*.tar.gz
+
   release:
-    needs: [preparar, pypi, windows, macos]
-    if: always() && needs.preparar.result == 'success' && needs.pypi.result != 'failure' && needs.windows.result != 'failure' && needs.macos.result != 'failure' && needs.pypi.result != 'cancelled' && needs.windows.result != 'cancelled' && needs.macos.result != 'cancelled'
+    needs: [preparar, pypi, windows, macos, linux]
+    if: always() && needs.preparar.result == 'success' && needs.pypi.result != 'failure' && needs.windows.result != 'failure' && needs.macos.result != 'failure' && needs.linux.result != 'failure' && needs.pypi.result != 'cancelled' && needs.windows.result != 'cancelled' && needs.macos.result != 'cancelled' && needs.linux.result != 'cancelled'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -244,6 +280,7 @@ jobs:
           corpo += ("\n\n---\n**Windows (recomendado):** baixe `BrUMaRe-" + v + "-Windows-portatil.zip`, extraia e abra `BrUMaRe.exe`; na primeira vez ele oferece criar os atalhos. Se aparecer \"O Windows protegeu o computador\", clique em **Mais informações → Executar assim mesmo**. "
                     "O instalador `BrUMaRe-Setup-" + v + ".exe` também está aqui, mas o Smart App Control do Windows 11 pode bloqueá-lo enquanto o programa não tiver assinatura digital.\n"
                     "**macOS (Apple Silicon):** baixe `BrUMaRe-" + v + "-macOS.dmg`, arraste o BrUMaRe para Aplicativos e, se o macOS disser que está danificado, rode no Terminal `xattr -cr /Applications/BrUMaRe.app` (o app ainda não tem assinatura da Apple).\n"
+                    "**Linux (x86_64):** baixe `BrUMaRe-" + v + "-Linux-x86_64.tar.gz`, extraia e rode `bash instalar.sh` (sem sudo); abra pelo menu ou com `brumare-gui`.\n"
                     "**Python:** `pip install \"brumare[completo]==" + v + "\"`, depois `brumare` (linha de comando) ou `brumare-gui` (janela).\n"
                     "**Web:** https://brunohdmacedo.tech/brumare/")
           open("notas.md", "w", encoding="utf-8").write(corpo)
@@ -261,4 +298,5 @@ jobs:
           files: |
             pacotes/BrUMaRe-Windows/*
             pacotes/BrUMaRe-macOS/*
+            pacotes/BrUMaRe-Linux/*
             pacotes/BrUMaRe-Python/*
