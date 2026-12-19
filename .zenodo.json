@@ -2,7 +2,7 @@
   "title": "BrUMaRe: Brillouin-zone Utilities for Materials Research",
   "description": "Unified, browser-native and command-line post-processing of 21 electronic-structure codes and phonon/vibrational outputs (CASTEP, VASP, SIESTA, Quantum ESPRESSO, CP2K, ABINIT, FHI-aims, Elk, exciting, OpenMX, DFTB+, CRYSTAL, WIEN2k, GPAW, Wannier90, ORCA, Gaussian, NWChem, Psi4, xtb, Molden and phonopy): band structures, weighted/projected bands, DOS/PDOS, phonons and harmonic thermodynamics, band-gap corrections, effective masses, point defects, charge densities, Voronoi and Bader partitions, cross-code comparison and automatic citation.",
   "upload_type": "software",
-  "version": "3.4.8",
+  "version": "3.5.0",
   "license": "GPL-3.0-or-later",
   "creators": [{"name": "Macedo, Bruno Henrique Dourado", "affiliation": "Universidade Federal da Integração Latino-Americana (UNILA)", "orcid": "0000-0002-8152-0950"}],
   "keywords": ["density functional theory", "band structure", "density of states", "charge density", "point defects", "Bader analysis", "phonons", "phonopy", "CASTEP", "VASP", "SIESTA", "Quantum ESPRESSO", "CP2K", "ABINIT", "FHI-aims", "Elk", "WIEN2k", "GPAW", "Wannier90", "ORCA"],

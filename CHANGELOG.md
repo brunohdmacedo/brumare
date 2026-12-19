@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## 3.5.0 — dezembro de 2026
+- Foto do autor: vem junto do programa (`assets/autor.png`) e aparece na aba Sobre e no painel da conta, sem depender da internet; se faltar, usa a foto do GitHub e por último as iniciais.
+- Edição separada do menu: os controles de edição dos gráficos, das figuras e da exportação ficam num painel flutuante à direita ("Editar e exportar"), com o nome da aba em destaque. O menu lateral mostra "Controles da aba" com o nome da aba atual.
+- Botões de download (figuras, dados .dat/.txt/.csv/.bib, zip) em destaque, com o degradê das cores do sistema e ícone de download.
+- Integração com o CapivaTeX: botão "Enviar ao CapivaTeX". Escolha o projeto, dê um nome à figura (por exemplo `fig-dos`) e ela vai para `figuras/brumare/` do projeto; no texto, `\brumare{fig-dos}` mostra a figura no lugar da citação. Funciona na versão web (mesmo site do CapivaTeX); no programa instalado, o botão baixa o PNG para arrastar ao editor.
+
 ## 3.4.8 — dezembro de 2026
 - PyPI: as imagens do README (logo e capturas de tela) usam endereços absolutos e aparecem na página do projeto; antes os caminhos relativos mostravam imagens quebradas. O logo é uma só imagem, e os links para `docs/`, `vendor/` e `tests/` apontam para o GitHub.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.4.8  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.5.0  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,19 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.4.8"
+VERSAO = "3.5.0"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.5.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Foto do autor: vem junto do programa (assets/autor.png) e aparece na aba Sobre e no painel da conta, sem depender da internet",
+   "Edição separada do menu: os controles de edição dos gráficos, das figuras e da exportação ficam num painel flutuante à direita (\"Editar e exportar\"), com o nome da aba…",
+   "Botões de download (figuras, dados .dat/.txt/.csv/.bib, zip) em destaque, com o degradê das cores do sistema e ícone de download",
+   "Integração com o CapivaTeX: botão \"Enviar ao CapivaTeX\""
+  ]
+ },
  {
   "versao": "3.4.8",
   "data": "dezembro de 2026",
