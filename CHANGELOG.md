@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 3.4.8 — dezembro de 2026
+- PyPI: as imagens do README (logo e capturas de tela) usam endereços absolutos e aparecem na página do projeto; antes os caminhos relativos mostravam imagens quebradas. O logo é uma só imagem, e os links para `docs/`, `vendor/` e `tests/` apontam para o GitHub.
+
 ## 3.4.7 — dezembro de 2026
 - Aba Sobre: o bloco "Baixar a versão" (Windows portátil e instalador, macOS, Linux e Python/PyPI, com os links da versão e o comando `pip install`) aparece antes do histórico de versões, em seis idiomas.
 - Linha de comando: `brumare --log` mostra os mesmos links de download antes do histórico.

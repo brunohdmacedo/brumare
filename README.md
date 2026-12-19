@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/brumare-logo-claro.svg#gh-light-mode-only" alt="BrUMaRe" width="440"><img src="assets/brumare-logo-escuro.svg#gh-dark-mode-only" alt="BrUMaRe" width="440"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/brunohdmacedo/brumare/main/assets/brumare-logo-claro.png" alt="BrUMaRe" width="440"></p>
 
 <p align="center"><b>Bandas, DOS, PDOS, fônons, densidade de carga, defeitos e termodinâmica a partir de 21 programas de estrutura eletrônica</b><br>
 Spin up e down · energia de Fermi exatamente a do programa · Origin e VESTA · web, Python, Windows, macOS e Linux</p>
@@ -71,8 +71,8 @@ brumare si.abo             # ABINIT; também .log/.fchk (Gaussian), .gpw (GPAW),
 |---|---|---|
 | **Página web** | análise interativa, sem instalar nada | [brunohdmacedo.tech/brumare](https://brunohdmacedo.tech/brumare/): arraste os arquivos |
 | **Aplicativo de computador** (`brumare-gui`) | a **mesma interface do site**, numa janela, **sem internet** | `pip install "brumare[gui]"` e `brumare-gui` |
-| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.4.7-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
-| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.4.7-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
+| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.4.8-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
+| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.4.8-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
 | **Programa para Linux** (`BrUMaRe`) | o mesmo aplicativo, numa janela do Linux (x86_64, glibc 2.35 ou mais nova) | `BrUMaRe-3.4.6-Linux-x86_64.tar.gz` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): extraia e rode `bash instalar.sh` (sem sudo); abra pelo menu ou com `brumare-gui` |
 | **Linha de comando** (`brumare`) | cluster e scripts, sem interface gráfica | `pip install brumare` e `brumare mgh2_Fe` |
 
@@ -140,7 +140,7 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `brumare.exe`: a linha de comando;
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
-Para publicar uma versão: `git tag v3.4.7 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+Para publicar uma versão: `git tag v3.4.8 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
 
 ---
 
@@ -189,7 +189,7 @@ Além disso, a PDOS pode ser feita **por átomo**, por exemplo o Fe1 e os H liga
 
 | PDOS por camada | Componentes m do Fe | Bandas projetadas do Fe-d |
 |---|---|---|
-| ![](docs/img/mgh2_Fe_pdos_camadas.png) | ![](docs/img/mgh2_Fe_pdos_Fe_orbitais_m.png) | ![](docs/img/mgh2_Fe_fatbands_Fe_orbitais_m_up.png) |
+| ![](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/mgh2_Fe_pdos_camadas.png) | ![](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/mgh2_Fe_pdos_Fe_orbitais_m.png) | ![](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/mgh2_Fe_fatbands_Fe_orbitais_m_up.png) |
 
 Figuras de exemplo com o MgH₂:Fe, dados do cálculo do autor (B. H. D. Macedo, TCC (Engenharia Física, UNILA, 2025), https://dspace.unila.edu.br/handle/123456789/9251).
 
@@ -334,7 +334,7 @@ O visual segue o do [brunohdmacedo.tech](https://brunohdmacedo.tech): tema escur
    - As edições valem em todas as abas. Por exemplo, a cor escolhida para "Fe-d" é usada na DOS, em Bandas + DOS e nas bandas projetadas.
    - **Restaurar curvas** desfaz só as edições das curvas. **Restaurar tudo** volta título, legenda e fontes ao padrão.
 
-   ![Editor do gráfico](docs/img/site_editor.png)
+   ![Editor do gráfico](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/site_editor.png)
 
 6. Em **Exportar**:
    - **Baixar figura:** PNG, SVG ou JPEG. 800 × 600 px com escala 3 equivale a 8 × 6 polegadas a 300 dpi.
@@ -348,7 +348,7 @@ O visual segue o do [brunohdmacedo.tech](https://brunohdmacedo.tech): tema escur
 
 A barra de zoom do gráfico permite aproximar uma região. Com duplo clique, o gráfico volta à janela definida.
 
-![Aba Análise](docs/img/site_analise.png)
+![Aba Análise](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/site_analise.png)
 
 ---
 
@@ -455,7 +455,7 @@ Saídas: `*_fonons.png`, `*_dispersao.dat`, `*_dos.dat`, `*_termo.dat`/`.png`, `
 
 Disponível na aba **Defeito e termodinâmica** do site e no Python, que gera `defeito.txt`, `defeito_vizinhos.dat`, `defeito_deslocamentos.dat` e `defeito.png`. Funciona para qualquer defeito pontual: **substitucional, vacância ou intersticial**, em qualquer posição da supercélula.
 
-![Aba Defeito e termodinâmica](docs/img/site_defeito.png)
+![Aba Defeito e termodinâmica](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/site_defeito.png)
 
 ### O que é calculado
 
@@ -670,7 +670,7 @@ Os três cálculos *single point* são gerados pelo gerador de referências, na 
 
 | Isosuperfície 3D | Corte 2D |
 |---|---|
-| ![](docs/img/site_densidade_3d.png) | ![](docs/img/site_densidade_2d.png) |
+| ![](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/site_densidade_3d.png) | ![](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/site_densidade_2d.png) |
 
 *Densidade de um `CHGCAR` real gerado pelo `den2vasp` (90×90×60 pontos, 651 elétrons). Os elementos foram atribuídos pela ordem dos átomos do `mgh2_Fe.cell`.*
 
@@ -690,7 +690,7 @@ Na mesma aba, o corte 2D pode ser feito por qualquer plano (h k l). Há atalhos 
 
 | (110) do MgH₂:Fe com a densidade real do CHGCAR | Galeria de planos pelo dopante |
 |---|---|
-| ![](docs/img/site_plano_110.png) | ![](docs/img/site_galeria_planos.png) |
+| ![](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/site_plano_110.png) | ![](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/site_galeria_planos.png) |
 
 No rutilo, (110) e (1̄10) são equivalentes por simetria no material puro, mas pelo sítio do dopante cortam arranjos diferentes de H. A ligação apical do octaedro MgH₆ (ou FeH₆) fica num deles e as equatoriais no outro. A galeria permite comparar os dois diretamente.
 
@@ -780,7 +780,7 @@ Os μ, o tipo de energia e o ΔS vêm da aba **Defeito e termodinâmica**. A jan
 
 **Cada cálculo continua referido ao seu próprio E<sub>F</sub>,** exatamente como o CASTEP escreveu.
 
-![Comparação](docs/img/site_comparacao.png)
+![Comparação](https://raw.githubusercontent.com/brunohdmacedo/brumare/main/docs/img/site_comparacao.png)
 
 *Exemplo com o `mgh2_Fe` e uma cópia modificada (autovalores acima de E<sub>F</sub> +0,3 eV e H vizinhos afastados 0,1 Å), só para ilustrar.*
 
@@ -823,14 +823,14 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
-> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.4.7. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.4.8. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.4.7},
+  version      = {3.4.8},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
@@ -855,7 +855,7 @@ A **Benedet, R. O.** — sem ela, isso nunca teria acontecido.
 
 **Dados do MgH₂.** Todos os exemplos e arquivos de teste de MgH₂ (MgH2, MgH2_Fe, mgh2_*) são cálculos do autor, do TCC: B. H. D. Macedo, *Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂: uma abordagem ab initio*, Engenharia Física, UNILA, 2025, https://dspace.unila.edu.br/handle/123456789/9251.
 
-**Trabalhos relacionados e inspiração.** O BrUMaRe parte de ideias consolidadas na área e as cita: o sumo (Ganose, Jackson e Scanlon, 2018) mostrou figuras de bandas e DOS prontas para artigo a partir da linha de comando; o pymatgen, o ASE, o PyProcar, o VASPKIT, o VESTA, o programa Bader, o c2x, o cclib, o sisl e o phonopy resolvem partes do mesmo problema. Nenhum código desses projetos foi copiado: a comparação por impressões digitais de código (método do MOSS) e de texto está em [docs/AUDITORIA-PLAGIO.md](docs/AUDITORIA-PLAGIO.md). Componentes e dados de terceiros que estão no repositório (bibliotecas, fontes, cores dos elementos, arquivos de teste) e as suas licenças estão em [vendor/LEIAME.md](vendor/LEIAME.md), [tests/data/ORIGEM.md](tests/data/ORIGEM.md), [tests/data/programas/ORIGEM.md](tests/data/programas/ORIGEM.md) e [tests/data/fonons/ORIGEM.md](tests/data/fonons/ORIGEM.md).
+**Trabalhos relacionados e inspiração.** O BrUMaRe parte de ideias consolidadas na área e as cita: o sumo (Ganose, Jackson e Scanlon, 2018) mostrou figuras de bandas e DOS prontas para artigo a partir da linha de comando; o pymatgen, o ASE, o PyProcar, o VASPKIT, o VESTA, o programa Bader, o c2x, o cclib, o sisl e o phonopy resolvem partes do mesmo problema. Nenhum código desses projetos foi copiado: a comparação por impressões digitais de código (método do MOSS) e de texto está em [docs/AUDITORIA-PLAGIO.md](https://github.com/brunohdmacedo/brumare/blob/main/docs/AUDITORIA-PLAGIO.md). Componentes e dados de terceiros que estão no repositório (bibliotecas, fontes, cores dos elementos, arquivos de teste) e as suas licenças estão em [vendor/LEIAME.md](https://github.com/brunohdmacedo/brumare/blob/main/vendor/LEIAME.md), [tests/data/ORIGEM.md](https://github.com/brunohdmacedo/brumare/blob/main/tests/data/ORIGEM.md), [tests/data/programas/ORIGEM.md](https://github.com/brunohdmacedo/brumare/blob/main/tests/data/programas/ORIGEM.md) e [tests/data/fonons/ORIGEM.md](https://github.com/brunohdmacedo/brumare/blob/main/tests/data/fonons/ORIGEM.md).
 
 Baseado nos scripts `plot_all_dos_bands.sh` (Bruno H. D. Macedo) e `separar_up_down.py` (Luiz Cláudio), de 07/2025.
 
