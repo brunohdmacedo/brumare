@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.4.6  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.4.7  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,17 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.4.6"
+VERSAO = "3.4.7"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.4.7",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Aba Sobre: o bloco \"Baixar a versão\" (Windows portátil e instalador, macOS, Linux e Python/PyPI, com os links da versão e o comando pip install) aparece antes do…",
+   "Linha de comando: brumare --log mostra os mesmos links de download antes do histórico"
+  ]
+ },
  {
   "versao": "3.4.6",
   "data": "dezembro de 2026",
@@ -8228,6 +8236,18 @@ def fonon_report(fns, a, outdir):
     return Fs
 
 
+def downloads_texto(v):
+    """Links para baixar a versão v (Windows, macOS, Linux e Python); mostrados antes do histórico em --log."""
+    rel = f"https://github.com/brunohdmacedo/brumare/releases/download/v{v}/"
+    linhas = [("Windows (portátil)", f"{rel}BrUMaRe-{v}-Windows-portatil.zip"),
+              ("Windows (instalador)", f"{rel}BrUMaRe-Setup-{v}.exe"),
+              ("macOS (Apple Silicon)", f"{rel}BrUMaRe-{v}-macOS.dmg"),
+              ("Linux (x86_64)", f"{rel}BrUMaRe-{v}-Linux-x86_64.tar.gz"),
+              ("Python", 'https://pypi.org/project/brumare/  (pip install "brumare[completo]")'),
+              ("Todas as versões", "https://github.com/brunohdmacedo/brumare/releases")]
+    return f"Baixar o {NOME} {v}:\n" + "\n".join(f"  {a:<22}{b}" for a, b in linhas) + "\n"
+
+
 def main(argv=None):
     for _s in (sys.stdout, sys.stderr):           # console do Windows: nunca quebrar por acento
         try:
@@ -8401,6 +8421,7 @@ def main(argv=None):
         sel = [v for v in HISTORICO if a.log == "todas" or v["versao"].startswith(a.log)]
         if not sel:
             print(f" versao {a.log} nao encontrada; versoes: " + ", ".join(v["versao"] for v in HISTORICO)); return
+        print(downloads_texto(VERSAO))
         for v in sel:
             print(f"{NOME} {v['versao']}" + (f" ({v['data']})" if v["data"] else ""))
             print("\n".join("  - " + x for x in v["itens"]) + "\n")

@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.4.7 — dezembro de 2026
+- Aba Sobre: o bloco "Baixar a versão" (Windows portátil e instalador, macOS, Linux e Python/PyPI, com os links da versão e o comando `pip install`) aparece antes do histórico de versões, em seis idiomas.
+- Linha de comando: `brumare --log` mostra os mesmos links de download antes do histórico.
+
 ## 3.4.6 — dezembro de 2026
 - Linux nativo: programa para Linux (x86_64) em `BrUMaRe-<versão>-Linux-x86_64.tar.gz`, com `instalar.sh` (sem sudo), atalho no menu e os comandos `brumare-gui` e `brumare`. A janela abre em Chrome, Chromium, Edge ou Brave em modo aplicativo; sem nenhum deles usa o pywebview e, por último, o navegador padrão. Novo workflow `linux.yml` e job `linux` em "Publicar versão".
 - Builds do Windows, macOS e Python voltam a funcionar: os scripts de `tools/` (montar_app.py, log_build.py e outros) tinham sido apagados do repositório e foram restaurados.
