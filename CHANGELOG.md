@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 3.5.1 — dezembro de 2026
+- Integração automática com o CapivaTeX instalado: "Enviar ao CapivaTeX" procura o aplicativo aberto (servidor local em 127.0.0.1, portas 47831 a 47835) e grava a figura em `figuras/brumare/` do projeto; `\brumare{nome}` no texto a mostra, sem baixar nem arrastar. Funciona no BrUMaRe instalado e na versão web, e junto com o CapivaTeX web (mesmo site). Sem nenhum dos dois aberto, o botão continua baixando o PNG. Requer o CapivaTeX 1.10.0.
+
 ## 3.5.0 — dezembro de 2026
 - Foto do autor: vem junto do programa (`assets/autor.png`) e aparece na aba Sobre e no painel da conta, sem depender da internet; se faltar, usa a foto do GitHub e por último as iniciais.
 - Edição separada do menu: os controles de edição dos gráficos, das figuras e da exportação ficam num painel flutuante à direita ("Editar e exportar"), com o nome da aba em destaque. O menu lateral mostra "Controles da aba" com o nome da aba atual.
