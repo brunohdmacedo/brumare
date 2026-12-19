@@ -47,7 +47,7 @@ def test_pagina_le_o_mesmo_projwfc(tmp_path):
     js += "\nconst fs = require('fs'); const out = {};\nfor (const f of process.argv.slice(2)){ const P = parseProjwfc(fs.readFileSync(f, 'utf8')); out[f] = {est: P.estados, soma: P.w.flat(2).reduce((a, b) => a + b, 0), n: P.w.length}; }\nconsole.log(JSON.stringify(out));\n"
     f = tmp_path / "p.js"; f.write_text(js, encoding="utf-8")
     arqs = [os.path.join(D, c, "aiida.out") for c in CASOS]
-    r = subprocess.run(["node", str(f)] + arqs, capture_output=True, text=True, timeout=120)
+    r = subprocess.run(["node", str(f)] + arqs, capture_output=True, text=True, encoding="utf-8", timeout=120)
     assert r.returncode == 0, r.stderr
     W = json.loads(r.stdout)
     for a in arqs:
@@ -81,5 +81,5 @@ def test_editor_em_controles_e_fatw_unico(tmp_path):
         if not sc.strip():
             continue
         p = tmp_path / f"sc_{idx}.js"; p.write_text(sc, encoding="utf-8")
-        r = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True, encoding="utf-8", timeout=60)
         assert r.returncode == 0, f"script #{idx}: {r.stderr}"

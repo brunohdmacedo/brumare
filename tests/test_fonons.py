@@ -88,7 +88,7 @@ console.log(JSON.stringify(out));
     f = tmp_path / "fon.js"
     f.write_text(js, encoding="utf-8")
     arqs = [os.path.join(D, "phonopy_NaCl", "mesh.yaml"), os.path.join(D, "castep", "Na2SO4.phonon"), os.path.join(D, "castep", "Si2-sc-skew-666-grid.phonon")]
-    r = subprocess.run(["node", str(f)] + arqs, capture_output=True, text=True, timeout=300)
+    r = subprocess.run(["node", str(f)] + arqs, capture_output=True, text=True, encoding="utf-8", timeout=300)
     assert r.returncode == 0, r.stderr
     W = json.loads(r.stdout)
     for fn in arqs:
@@ -191,7 +191,7 @@ console.log(JSON.stringify(out));
     arqs = [os.path.join(M, x) for x in ("gaussian16_dvb_raman.out", "orca6_dvb_raman.out", "nwchem7_dvb_ir.out", "psi4_dvb_ir_rhf.out", "xtb_dvb/vibspectrum")] + \
         [os.path.join(D, "qe_AlAs", "alas.freq"), os.path.join(D, "qe_AlAs", "alas.phdos"), os.path.join(D, "vasp", "vasprun.xml"),
          os.path.join(D, "siesta_Hchain", "h_chain_vibra.bands"), os.path.join(D, "abinit", "trf2_5.abo")]
-    r = subprocess.run(["node", str(f)] + arqs, capture_output=True, text=True, timeout=300)
+    r = subprocess.run(["node", str(f)] + arqs, capture_output=True, text=True, encoding="utf-8", timeout=300)
     assert r.returncode == 0, r.stderr
     W = json.loads(r.stdout)
     for fn in arqs:
