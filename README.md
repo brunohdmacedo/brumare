@@ -140,6 +140,7 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
 Para publicar uma versão: `git tag v3.4.5 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+>>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
 
 ---
 
@@ -823,6 +824,7 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 ## Como citar
 
 > MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.4.5. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+>>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
 
 ```bibtex
 @misc{macedo2026brumare,
@@ -830,6 +832,7 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
   version      = {3.4.5},
+>>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
@@ -854,7 +857,7 @@ A **Benedet, R. O.** — sem ela, isso nunca teria acontecido.
 
 **Dados do MgH₂.** Todos os exemplos e arquivos de teste de MgH₂ (MgH2, MgH2_Fe, mgh2_*) são cálculos do autor, do TCC: B. H. D. Macedo, *Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂: uma abordagem ab initio*, Engenharia Física, UNILA, 2025, https://dspace.unila.edu.br/handle/123456789/9251.
 
-**Trabalhos relacionados e inspiração.** O BrUMaRe parte de ideias consolidadas na área e as cita: o sumo (Ganose, Jackson e Scanlon, 2018) mostrou figuras de bandas e DOS prontas para artigo a partir da linha de comando; o pymatgen, o ASE, o PyProcar, o VASPKIT, o VESTA, o programa Bader, o c2x, o cclib, o sisl e o phonopy resolvem partes do mesmo problema. Nenhum código desses projetos foi copiado. Componentes e dados de terceiros que estão no repositório (bibliotecas, fontes, cores dos elementos, arquivos de teste) e as suas licenças estão em [vendor/LEIAME.md](vendor/LEIAME.md), [tests/data/ORIGEM.md](tests/data/ORIGEM.md), [tests/data/programas/ORIGEM.md](tests/data/programas/ORIGEM.md) e [tests/data/fonons/ORIGEM.md](tests/data/fonons/ORIGEM.md).
+**Trabalhos relacionados e inspiração.** O BrUMaRe parte de ideias consolidadas na área e as cita: o sumo (Ganose, Jackson e Scanlon, 2018) mostrou figuras de bandas e DOS prontas para artigo a partir da linha de comando; o pymatgen, o ASE, o PyProcar, o VASPKIT, o VESTA, o programa Bader, o c2x, o cclib, o sisl e o phonopy resolvem partes do mesmo problema. Nenhum código desses projetos foi copiado: a comparação por impressões digitais de código (método do MOSS) e de texto está em [docs/AUDITORIA-PLAGIO.md](docs/AUDITORIA-PLAGIO.md). Componentes e dados de terceiros que estão no repositório (bibliotecas, fontes, cores dos elementos, arquivos de teste) e as suas licenças estão em [vendor/LEIAME.md](vendor/LEIAME.md), [tests/data/ORIGEM.md](tests/data/ORIGEM.md), [tests/data/programas/ORIGEM.md](tests/data/programas/ORIGEM.md) e [tests/data/fonons/ORIGEM.md](tests/data/fonons/ORIGEM.md).
 
 Baseado nos scripts `plot_all_dos_bands.sh` (Bruno H. D. Macedo) e `separar_up_down.py` (Luiz Cláudio), de 07/2025.
 

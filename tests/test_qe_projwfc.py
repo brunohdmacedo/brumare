@@ -56,6 +56,7 @@ def test_pagina_le_o_mesmo_projwfc(tmp_path):
         assert [tuple(e) for e in W[a]["est"]] == [tuple(e) for e in P["estados"]]
 
 
+
 def test_fatbands_layout_unico_python(tmp_path):
     """--fat-layout ambos gera os painéis separados e a figura única combinada."""
     bm._VIRT.clear()

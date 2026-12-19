@@ -2,6 +2,7 @@
 # -*- coding: utf-8 -*-
 ##############################################################################
 #  BrUMaRe 3.4.5  -  Brillouin-zone Utilities for Materials Research          #
+>>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -40,15 +41,7 @@ VERSAO = "3.4.5"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
  {
-  "versao": "3.4.5",
-  "data": "dezembro de 2026",
-  "itens": [
-   "Edição de gráficos nos Controles: o editor de título, eixos, fonte, fundo, grade, legenda e tabela de curvas agora fica integrado ao painel ⚙ Controles para todas as…",
-   "Bandas com peso e projetadas: opção de juntar todas as projeções em um único gráfico (em Controles e na barra rápida acima do gráfico), com ordenação por peso total…",
-   "Publicação web direta do repositório via GitHub Pages (.github/workflows/pages.yml) em brunohdmacedo.tech/brumare/, sem duplicação no repositório do site pessoal"
-  ]
- },
- {
+>>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
   "versao": "3.4.4",
   "data": "dezembro de 2026",
   "itens": [
@@ -67,14 +60,14 @@ HISTORICO = [
    "Nova aba \"Bandas com peso\", ao lado das bandas: cada banda vira uma faixa cuja espessura é proporcional ao peso da projeção (elemento, orbital ou átomo), grossa onde a…",
    "Painéis flutuantes: Controles, Conta/Contato e o editor do gráfico (agora flutuante, com o botão \"✎ Editar gráfico\") têm um X para fechar; Esc fecha todos",
    "Citações: o TCC do autor (handle do DSpace da UNILA) como origem dos dados do CASTEP do MgH₂:Fe",
-   "Auditoria interna: o código Bader não tem nada em comum com o pybader, e as cargas diferem 0,0008 e em média. Cores t2g/eg trocadas pelas da paleta do site"
+   "Auditoria interna: o código Bader não tem nada em comum com o pybader, e as cargas diferem 0,0008 e em média (docs/AUDITORIA-PLAGIO.md, seção 6). Cores t2g/eg trocadas pelas da paleta do site"
   ]
  },
  {
   "versao": "3.4.2",
   "data": "dezembro de 2026",
   "itens": [
-   "Auditoria de originalidade e origem: código, texto e visual comparados com sumo, pymatgen, ASE, PyProcar, cclib, seekpath e phonopy",
+   "Auditoria de originalidade e origem (docs/AUDITORIA-PLAGIO.md): código, texto e visual comparados com sumo, pymatgen, ASE, PyProcar, cclib, seekpath e phonopy"
    "Cores dos elementos nas estruturas agora vêm do esquema \"VESTA\" do pymatgen (109 elementos, MIT, com crédito); as da 3.4.0 tinham 20 diferenças",
    "Licenças que faltavam em vendor/licencas (moyo, libjxl, jSquash, pymatgen) e vendor/LEIAME.md reescrito com todos os componentes e tabelas de terceiros",
    "tests/data/ORIGEM.md com a origem de todas as pastas de teste, conferida pelo hash dos arquivos",
@@ -133,7 +126,7 @@ HISTORICO = [
    "Barra de gaps quebra em linhas no celular; o seletor de idioma mostra o nome inteiro (no celular, só a sigla)",
    "Tutorial: a seção \"Programas suportados\" lista os 21 programas com arquivos e como gerar (antes dizia só CASTEP, VASP e SIESTA)",
    "pyproject: Python 3.9 ou mais novo (o mesmo testado no CI) e palavras-chave com os 21 programas",
-   "Auditoria completa do programa (física, software, interface e publicação)",
+   "Auditoria completa do programa em docs/AUDITORIA-3.1.md (física, software, interface e publicação)",
    "Nada muda nos cálculos nem nas funções de salvar figuras e dados"
   ]
  },

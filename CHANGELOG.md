@@ -5,6 +5,7 @@
 - Bandas com peso e projetadas: opção de juntar todas as projeções em um único gráfico (em Controles e na barra rápida acima do gráfico), com ordenação por peso total, controle de opacidade, espessura/traço/cor individuais por curva e curva editável "bandas de fundo"; no Python, novas opções --fat-layout {paineis,unico,ambos}, --fat-opacidade e --sem-bandas-fundo.
 - Publicação web direta do repositório via GitHub Pages (.github/workflows/pages.yml) em brunohdmacedo.tech/brumare/, sem duplicação no repositório do site pessoal.
 
+
 ## 3.4.4 — dezembro de 2026
 - Bandas: spin ↑ em laranja e spin ↓ em roxo, as cores da logo e do site (web, Python, Windows, macOS e Linux).
 - Quantum ESPRESSO: lê a saída do projwfc.x na pasta do cálculo e passa a ter PDOS (elemento, camada, orbital m, átomo) e bandas com peso e projetadas, como o CASTEP e o VASP. Funciona com e sem spin e com spinores (página e Python). Conferido: a soma dos pesos de cada estado é o |ψ|² que o próprio projwfc.x escreve. Novos testes em tests/test_qe_projwfc.py, com arquivos do aiida-quantumespresso.
@@ -17,10 +18,11 @@
 - Nova aba "Bandas com peso", ao lado das bandas: cada banda vira uma faixa cuja espessura é proporcional ao peso da projeção (elemento, orbital ou átomo), grossa onde a contribuição é maior e fina onde é menor. No Python, as figuras *_fatbands já usam a espessura da linha.
 - Painéis flutuantes: Controles, Conta/Contato e o editor do gráfico (agora flutuante, com o botão "✎ Editar gráfico") têm um X para fechar; Esc fecha todos.
 - Citações: o TCC do autor (handle do DSpace da UNILA) como origem dos dados do CASTEP do MgH₂:Fe; JPEG XL (ISO/IEC 18181-1:2022, Sneyers et al. 2025, libjxl) no .bib e no Citar quando a figura sai em .jxl. O codificador embutido foi conferido: é o do @jsquash/jxl 1.3.0.
-- Auditoria interna: o código Bader não tem nada em comum com o pybader, e as cargas diferem 0,0008 e em média. Cores t2g/eg trocadas pelas da paleta do site.
+- Auditoria interna: o código Bader não tem nada em comum com o pybader, e as cargas diferem 0,0008 e em média (docs/AUDITORIA-PLAGIO.md, seção 6). Cores t2g/eg trocadas pelas da paleta do site.
 
 ## 3.4.2 — dezembro de 2026
-- Auditoria de originalidade e origem: código, texto e visual comparados com sumo, pymatgen, ASE, PyProcar, cclib, seekpath e phonopy. Nada copiado; coincidências só de uma linha (argparse, matplotlib) e as tabelas publicadas de Setyawan e Curtarolo. Texto sem nenhum trecho em comum com o sumo.
+- Auditoria de originalidade e origem (docs/AUDITORIA-PLAGIO.md): código, texto e visual comparados com sumo, pymatgen, ASE, PyProcar, cclib, seekpath e phonopy. Nada copiado; coincidências só de uma linha (argparse, matplotlib) e as tabelas publicadas de Setyawan e Curtarolo. Texto sem nenhum trecho em comum com o sumo. Ferramentas em tools/auditoria/.
+
 - Cores dos elementos nas estruturas agora vêm do esquema "VESTA" do pymatgen (109 elementos, MIT, com crédito); as da 3.4.0 tinham 20 diferenças.
 - Licenças que faltavam em vendor/licencas (moyo, libjxl, jSquash, pymatgen) e vendor/LEIAME.md reescrito com todos os componentes e tabelas de terceiros.
 - tests/data/ORIGEM.md com a origem de todas as pastas de teste, conferida pelo hash dos arquivos.
@@ -64,7 +66,7 @@
 - Barra de gaps quebra em linhas no celular; o seletor de idioma mostra o nome inteiro (no celular, só a sigla).
 - Tutorial: a seção "Programas suportados" lista os 21 programas com arquivos e como gerar (antes dizia só CASTEP, VASP e SIESTA); numeração das seções corrigida nos 6 idiomas (sem 12b e 18b).
 - pyproject: Python 3.9 ou mais novo (o mesmo testado no CI) e palavras-chave com os 21 programas.
-- Auditoria completa do programa (física, software, interface e publicação).
+- Auditoria completa do programa em docs/AUDITORIA-3.1.md (física, software, interface e publicação).
 - Nada muda nos cálculos nem nas funções de salvar figuras e dados.
 
 ## 3.0.7 — dezembro de 2026

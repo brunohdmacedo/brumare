@@ -4,6 +4,7 @@
 #define AppName "BrUMaRe"
 #ifndef AppVersion
   #define AppVersion "3.4.5"
+>>>>>>> 2c82f0c40010b30017c4eca8cdcb897dd9580a5b
 #endif
 #define AppPublisher "Bruno Henrique Dourado Macedo"
 #define AppURL "https://brunohdmacedo.tech/brumare/"
