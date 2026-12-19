@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.4.5  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.4.6  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,20 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.4.5"
+VERSAO = "3.4.6"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.4.6",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Linux nativo: programa para Linux (x86_64) em BrUMaRe-<versão>-Linux-x86_64.tar.gz, com instalar.sh (sem sudo), atalho no menu e os comandos brumare-gui e brumare",
+   "Builds do Windows, macOS e Python voltam a funcionar: os scripts de tools/ (montar_app.py, log_build.py e outros) tinham sido apagados do repositório e foram restaurados",
+   "Conflitos de merge que sobraram em brumare.py, pyproject.toml, CITATION.cff, brumare.bib, brumare.iss e README foram removidos",
+   "Instalação no Python 3.10: o moyopy (simetria) só é exigido no Python 3.11 ou mais novo; no 3.10 a simetria fica indisponível, o resto funciona",
+   "Testes: a saída do Node é lida como UTF-8, o que corrige 2 falhas no Windows (Γ e ↑ lidos como cp1252)"
+  ]
+ },
  {
   "versao": "3.4.5",
   "data": "dezembro de 2026",

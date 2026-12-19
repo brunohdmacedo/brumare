@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 3.4.6 — dezembro de 2026
+- Linux nativo: programa para Linux (x86_64) em `BrUMaRe-<versão>-Linux-x86_64.tar.gz`, com `instalar.sh` (sem sudo), atalho no menu e os comandos `brumare-gui` e `brumare`. A janela abre em Chrome, Chromium, Edge ou Brave em modo aplicativo; sem nenhum deles usa o pywebview e, por último, o navegador padrão. Novo workflow `linux.yml` e job `linux` em "Publicar versão".
+- Builds do Windows, macOS e Python voltam a funcionar: os scripts de `tools/` (montar_app.py, log_build.py e outros) tinham sido apagados do repositório e foram restaurados.
+- Conflitos de merge que sobraram em brumare.py, pyproject.toml, CITATION.cff, brumare.bib, brumare.iss e README foram removidos.
+- Instalação no Python 3.10: o moyopy (simetria) só é exigido no Python 3.11 ou mais novo; no 3.10 a simetria fica indisponível, o resto funciona.
+- Testes: a saída do Node é lida como UTF-8, o que corrige 2 falhas no Windows (Γ e ↑ lidos como cp1252).
+
 ## 3.4.5 — dezembro de 2026
 - Edição de gráficos nos Controles: o editor de título, eixos, fonte, fundo, grade, legenda e tabela de curvas agora fica integrado ao painel ⚙ Controles para todas as abas de bandas e DOS (Bandas, DOS e PDOS, Bandas + DOS, Bandas com peso e Bandas projetadas), com o botão ✎ Editar gráfico como atalho direto.
 - Bandas com peso e projetadas: opção de juntar todas as projeções em um único gráfico (em Controles e na barra rápida acima do gráfico), com ordenação por peso total, controle de opacidade, espessura/traço/cor individuais por curva e curva editável "bandas de fundo"; no Python, novas opções --fat-layout {paineis,unico,ambos}, --fat-opacidade e --sem-bandas-fundo.
