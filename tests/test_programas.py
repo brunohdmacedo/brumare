@@ -128,7 +128,7 @@ def test_pagina_le_os_mesmos_numeros(rel, tmp_path):
     import js_programas
     js = tmp_path / "programas.js"
     js.write_text(js_programas.script(), encoding="utf-8")
-    r = subprocess.run(["node", str(js), os.path.join(D, rel)], capture_output=True, text=True, timeout=300)
+    r = subprocess.run(["node", str(js), os.path.join(D, rel)], capture_output=True, text=True, encoding="utf-8", timeout=300)
     assert r.returncode == 0, r.stderr
     W = json.loads(r.stdout)
     s, ds, code, B = carrega(rel)
