@@ -1,0 +1,48 @@
+# Teste de compilação para Linux (sem publicar). Para lançar uma versão use "Publicar versão" (pypi.yml),
+# que também gera o .tar.gz do Linux e o coloca no Release.
+name: linux (teste)
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["brumare_gui.py", "brumare.py", "packaging/**", ".github/workflows/linux.yml"]
+jobs:
+  build:
+    runs-on: ubuntu-22.04        # glibc 2.35: o programa roda em distribuições dessa idade ou mais novas
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Dependências
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy matplotlib pillow scipy scikit-image moyopy imagecodecs "pywebview>=5" pyinstaller
+          sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Autoteste em Python (antes de compilar)
+        run: python tools/montar_app.py && python brumare_gui.py --autoteste
+      - name: Compilar o programa e o .tar.gz
+        run: PYTHON=python bash packaging/linux/montar_linux.sh
+      - name: Autoteste do programa compilado
+        run: |
+          dist/BrUMaRe/BrUMaRe --autoteste || { tail -40 ~/.brumare/brumare.log; exit 1; }
+      - name: Janela abre e carrega a interface (Chrome em modo aplicativo, tela virtual)
+        run: |
+          xvfb-run -a dist/BrUMaRe/BrUMaRe --teste-janela --motor app || { tail -40 ~/.brumare/brumare.log; exit 1; }
+      - name: Análise real com a linha de comando compilada
+        run: |
+          cp tests/data/castep_MgH2_Fe/* "$RUNNER_TEMP"/
+          python tools/densidade_teste.py tests/data/bader_MgH2_Fe/CHGCAR tests/data/castep_MgH2_Fe/mgh2_Fe Fe "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          "$GITHUB_WORKSPACE/dist/brumare-cli/brumare-cli" mgh2_Fe --no-split --density CHGCAR_def --puro CHGCAR_puro --diff-formatos png --diff-dpi 150 --outdir saida
+          "$GITHUB_WORKSPACE/dist/brumare-cli/brumare-cli" --log | head -5
+          for f in mgh2_Fe_resumo.txt mgh2_Fe_diferenca_figura_artigo.png mgh2_Fe_diferenca_plano_110.png; do test -f "saida/$f" || { echo "faltou $f"; exit 1; }; done
+      - name: Instalador do .tar.gz (instalar.sh e remoção)
+        run: |
+          tar xzf dist/BrUMaRe-*-Linux-*.tar.gz -C "$RUNNER_TEMP"
+          bash "$RUNNER_TEMP"/BrUMaRe-*-Linux-*/instalar.sh
+          "$HOME/.local/bin/brumare" --sobre | head -3
+          bash "$RUNNER_TEMP"/BrUMaRe-*-Linux-*/instalar.sh --remover
+      - uses: actions/upload-artifact@v6
+        with:
+          name: BrUMaRe-Linux
+          path: dist/BrUMaRe-*-Linux-*.tar.gz

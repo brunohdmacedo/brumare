@@ -13,3 +13,4 @@ docs/teoria/*.blg
 docs/teoria/*.log
 docs/teoria/*.out
 docs/teoria/*.toc
+*.spec

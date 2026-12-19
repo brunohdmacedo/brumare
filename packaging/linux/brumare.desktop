@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=BrUMaRe
+GenericName=Bandas, DOS e densidade de carga
+Comment=Brillouin-zone Utilities for Materials Research
+Exec=@DIR@/BrUMaRe/BrUMaRe
+Icon=@DIR@/brumare.png
+Terminal=false
+Categories=Science;Physics;Education;
+Keywords=DFT;CASTEP;VASP;bandas;DOS;Brillouin;
+StartupWMClass=BrUMaRe
