@@ -308,6 +308,7 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
   <a href="#delta">15. Contributo del difetto (Δρ)</a>
   <a href="#cmp">16. Confronto</a>
   <a href="#export">17. Esportazioni</a>
+  <a href="#capivatex">17.1 Invia a CapivaTeX</a>
   <a href="#python">18. Script Python</a>
   <a href="#formulas">19. Formule</a>
   <a href="#teoria">20. Teoria completa ed esempi</a>
@@ -549,6 +550,16 @@ WRITE_FORMATTED_DENSITY : TRUE               ! scrive il .den_fmt (densità di c
 <tr><td>Citazione</td><td><code>brumare_citacao.bib</code></td><td>BrUMaRe, i programmi e i metodi usati</td></tr>
 </table></div>
 <p><b>In Origin:</b> trascina il <code>.dat</code>; la riga di intestazione diventa il <i>Long Name</i> di ogni colonna. Per le bande, la colonna 1 è la X; traccia le altre come linee.</p>
+<h3 id="capivatex">17.1 Inviare le figure a CapivaTeX</h3>
+<p>Ogni figura di BrUMaRe può andare direttamente nel tuo progetto in <b>CapivaTeX</b> (l’editor LaTeX dello stesso autore), nel punto in cui l’hai citata nel testo, senza scaricare né trascinare file.</p>
+<ol><li><b>Apri CapivaTeX</b> con il progetto che riceverà la figura: l’app installata (versione 1.10 o successiva) o l’app web su <a href="https://brunohdmacedo.tech/capivatex/app/">brunohdmacedo.tech/capivatex/app</a>.</li><li>Nel testo del progetto scrivi il comando <code>\brumare{fig-dos}</code>. Quando digiti <code>\brumare</code>, il completamento automatico di CapivaTeX propone il comando e aggiunge la definizione al preambolo se manca. Il nome (qui <code>fig-dos</code>) lo scegli tu: lettere, numeri, <code>-</code>, <code>_</code> e <code>.</code>.</li><li><b>In BrUMaRe</b>, genera la figura e fai clic su <b>Invia a CapivaTeX</b>. Il pulsante compare su ogni figura: nelle schede delle figure (per esempio Δρ) è uno dei pulsanti arancioni sotto l’immagine; negli altri grafici è l’icona dell’aeroplano di carta nella barra degli strumenti che appare passando il mouse sul grafico; è anche nel pannello <i>Modifica ed esporta</i>, per la figura della scheda corrente.</li><li>Nella finestra che si apre scegli il <b>progetto</b> (l’elenco mostra i progetti aperti in CapivaTeX; quelli dell’app hanno “(app)”), scrivi il <b>nome della figura</b> uguale a quello del comando (le figure già citate nel testo compaiono come suggerimento) e fai clic su <b>Invia</b>.</li><li>La figura viene scritta in <code>figuras/brumare/fig-dos.png</code> del progetto e compare nel PDF al posto di <code>\brumare{fig-dos}</code>. Reinviare con lo stesso nome <b>sostituisce</b> la figura, così puoi rifinire il grafico e aggiornare il testo senza toccare il LaTeX.</li></ol>
+<p>Per cambiare la dimensione usa l’argomento opzionale: <code>\brumare[width=0.6\linewidth]{fig-dos}</code>. Il valore predefinito è 0,9 della larghezza della riga. Prima di inviare, regola dimensione e scala in <i>Modifica ed esporta</i> (la figura parte in PNG).</p>
+<div class="tw"><table>
+<tr><th>Dove si trova CapivaTeX</th><th>Come avviene l’invio</th></tr>
+<tr><td>App installata (1.10 o successiva)</td><td>automatico, tramite la porta locale 127.0.0.1 (da 47831 a 47835); il BrUMaRe installato o la versione web parlano con essa</td></tr><tr><td>App web (brunohdmacedo.tech/capivatex/app)</td><td>automatico, nello stesso browser (BrUMaRe web è sullo stesso sito)</td></tr><tr><td>Nessuno aperto, o un altro computer</td><td>il pulsante <b>Scarica solo il PNG</b> salva <code>fig-dos.png</code>; trascina il file nell’editor di CapivaTeX, che lo conserva in <code>figuras/brumare/</code> se il nome corrisponde a una citazione</td></tr>
+</table></div>
+<p><b>Sicurezza:</b> l’app accetta solo immagini o PDF con nome semplice, scritti dentro <code>figuras/brumare/</code> dei progetti aperti, fino a 40 MB, e solo da pagine di BrUMaRe. La prima volta Chrome può chiedere il permesso di accedere alla rete locale; è questo dialogo tra i due programmi, che non esce dal tuo computer.</p>
+
 <h2 id="python">18. Script Python</h2>
 <pre><code># tutto: bande, DOS/PDOS, analisi, difetto, densità, struttura
 python3 brumare.py mgh2_Fe -e Mg,H,Fe

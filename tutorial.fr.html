@@ -308,6 +308,7 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
   <a href="#delta">15. Contribution du défaut (Δρ)</a>
   <a href="#cmp">16. Comparaison</a>
   <a href="#export">17. Exports</a>
+  <a href="#capivatex">17.1 Envoyer à CapivaTeX</a>
   <a href="#python">18. Script Python</a>
   <a href="#formulas">19. Formules</a>
   <a href="#teoria">20. Théorie complète et exemples</a>
@@ -549,6 +550,16 @@ WRITE_FORMATTED_DENSITY : TRUE               ! écrit le .den_fmt (densité de c
 <tr><td>Citation</td><td><code>brumare_citacao.bib</code></td><td>BrUMaRe, les codes et les méthodes utilisés</td></tr>
 </table></div>
 <p><b>Dans Origin :</b> glissez le <code>.dat</code> ; la ligne d’en-tête devient le <i>Long Name</i> de chaque colonne. Pour les bandes, la colonne 1 est X ; tracez les autres en lignes.</p>
+<h3 id="capivatex">17.1 Envoyer les figures à CapivaTeX</h3>
+<p>Chaque figure de BrUMaRe peut aller directement dans votre projet <b>CapivaTeX</b> (l’éditeur LaTeX du même auteur), à l’endroit où vous l’avez citée dans le texte, sans télécharger ni glisser de fichiers.</p>
+<ol><li><b>Ouvrez CapivaTeX</b> avec le projet qui recevra la figure : l’application installée (version 1.10 ou plus récente) ou l’appli web à <a href="https://brunohdmacedo.tech/capivatex/app/">brunohdmacedo.tech/capivatex/app</a>.</li><li>Dans le texte du projet, écrivez la commande <code>\brumare{fig-dos}</code>. Quand vous tapez <code>\brumare</code>, l’autocomplétion de CapivaTeX propose la commande et ajoute sa définition au préambule si elle n’y est pas. Vous choisissez le nom (ici <code>fig-dos</code>) : lettres, chiffres, <code>-</code>, <code>_</code> et <code>.</code>.</li><li><b>Dans BrUMaRe</b>, créez la figure et cliquez sur <b>Envoyer à CapivaTeX</b>. Le bouton est sur chaque figure : sur les cartes de figure (par exemple Δρ), c’est l’un des boutons orange sous l’image ; sur les autres graphiques, c’est l’icône d’avion en papier de la barre d’outils qui apparaît au survol ; il est aussi dans le panneau <i>Modifier et exporter</i>, pour la figure de l’onglet courant.</li><li>Dans la fenêtre qui s’ouvre, choisissez le <b>projet</b> (la liste montre les projets ouverts dans CapivaTeX ; ceux de l’application portent « (application) »), saisissez le <b>nom de la figure</b> identique à celui de la commande (les figures déjà citées apparaissent en suggestion) et cliquez sur <b>Envoyer</b>.</li><li>La figure est écrite dans <code>figuras/brumare/fig-dos.png</code> du projet et apparaît dans le PDF à la place de <code>\brumare{fig-dos}</code>. Renvoyer avec le même nom <b>remplace</b> la figure : vous pouvez affiner le graphique et mettre à jour le texte sans toucher au LaTeX.</li></ol>
+<p>Pour changer la taille, utilisez l’argument optionnel : <code>\brumare[width=0.6\linewidth]{fig-dos}</code>. Par défaut, 0,9 de la largeur de ligne. Avant d’envoyer, réglez taille et échelle dans <i>Modifier et exporter</i> (la figure part en PNG).</p>
+<div class="tw"><table>
+<tr><th>Où est CapivaTeX</th><th>Comment se fait l’envoi</th></tr>
+<tr><td>Application installée (1.10 ou plus récente)</td><td>automatique, par le port local 127.0.0.1 (47831 à 47835) ; le BrUMaRe installé ou la version web lui parlent</td></tr><tr><td>Appli web (brunohdmacedo.tech/capivatex/app)</td><td>automatique, dans le même navigateur (BrUMaRe web est sur le même site)</td></tr><tr><td>Aucun ouvert, ou autre ordinateur</td><td>le bouton <b>Télécharger seulement le PNG</b> enregistre <code>fig-dos.png</code> ; glissez le fichier dans l’éditeur CapivaTeX, qui le range dans <code>figuras/brumare/</code> si le nom correspond à une citation</td></tr>
+</table></div>
+<p><b>Sécurité :</b> l’application n’accepte que des images ou PDF à nom simple, écrits dans <code>figuras/brumare/</code> des projets ouverts, jusqu’à 40 Mo, et seulement depuis des pages BrUMaRe. La première fois, Chrome peut demander l’autorisation d’accéder au réseau local ; c’est cet échange entre les deux programmes, qui ne quitte pas votre ordinateur.</p>
+
 <h2 id="python">18. Script Python</h2>
 <pre><code># tout : bandes, DOS/PDOS, analyse, défaut, densité, structure
 python3 brumare.py mgh2_Fe -e Mg,H,Fe
