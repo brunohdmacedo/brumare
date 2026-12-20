@@ -2,6 +2,7 @@
 
 ## 3.5.3 — dezembro de 2026
 - Enviar ao CapivaTeX: a janela agora mostra um trecho de LaTeX pronto para colar (`figure` com `\includegraphics{figuras/brumare/nome.png}`, `\caption`, `\label` e observação/fonte), com campos editáveis de **título da figura** e **observação / fonte** e o botão "Copiar o trecho". O trecho não depende do comando `\brumare`, então a figura aparece no PDF mesmo sem a definição no preâmbulo (o comando curto continua como alternativa).
+- Enviar ao CapivaTeX: a janela pede também a **largura** e manda, junto com o PNG, o arquivo `figuras/brumare/nome.tex` com o ambiente `figure` pronto (título, fonte, largura, rótulo); no CapivaTeX 1.10.1 ou mais novo, `\brumare{nome}` usa esse arquivo, e o aplicativo antigo continua recebendo só o PNG.
 - Edição da legenda: ao desmarcar uma curva no menu de edição, ela some do gráfico e da legenda da figura (e da figura exportada ou enviada), mas continua na lista do menu para ser marcada de novo. Antes ficava na legenda, apagada.
 - Tutorial (seção 17.1, 6 idiomas) e textos da interface (6 idiomas) atualizados.
 

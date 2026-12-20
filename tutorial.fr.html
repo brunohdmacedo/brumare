@@ -561,6 +561,7 @@ WRITE_FORMATTED_DENSITY : TRUE               ! écrit le .den_fmt (densité de c
   \label{fig:fig-dos}
   \par\footnotesize Fonte: autor, 2026
 \end{figure}</pre>
+<p><b>Réglages envoyés avec la figure.</b> En plus du PNG, BrUMaRe envoie le fichier <code>figuras/brumare/nom.tex</code> avec l’environnement <code>figure</code> prêt, construit avec le <i>Titre</i>, la <i>Remarque / source</i> et la <i>Largeur</i> saisis. Dans CapivaTeX, <code>\brumare{nom}</code> utilise ce fichier et la figure apparaît dans le PDF avec légende, étiquette et source ; sans le fichier, seule l’image est insérée. Pour modifier, renvoyez avec le même nom. En acceptant <code>\brumare</code> dans l’autocomplétion, CapivaTeX met à jour la définition de la commande si elle est ancienne. Nécessite CapivaTeX 1.10.1 ou plus récent.</p>
 <p>Pour changer la taille, utilisez l’argument optionnel : <code>\brumare[width=0.6\linewidth]{fig-dos}</code>. Par défaut, 0,9 de la largeur de ligne. Avant d’envoyer, réglez taille et échelle dans <i>Modifier et exporter</i> (la figure part en PNG).</p>
 <div class="tw"><table>
 <tr><th>Où est CapivaTeX</th><th>Comment se fait l’envoi</th></tr>
