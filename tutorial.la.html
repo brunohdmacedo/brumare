@@ -553,6 +553,14 @@ WRITE_FORMATTED_DENSITY : TRUE               ! .den_fmt scribit (densitas oneris
 <h3 id="capivatex">17.1 Figuras ad CapivaTeX mittere</h3>
 <p>Quaeque figura BrUMaRe recta in inceptum tuum in <b>CapivaTeX</b> (editorem LaTeX eiusdem auctoris) mitti potest, ubi in textu eam citavisti, sine fasciculis deponendis aut trahendis.</p>
 <ol><li><b>Aperi CapivaTeX</b> cum incepto quod figuram accipiet: applicatio instituta (versio 1.10 vel recentior) aut app interretialis in <a href="https://brunohdmacedo.tech/capivatex/app/">brunohdmacedo.tech/capivatex/app</a>.</li><li>In textu incepti scribe mandatum <code>\brumare{fig-dos}</code>. Cum <code>\brumare</code> scribis, autocompletio CapivaTeX mandatum offert et definitionem in praeambulum addit si nondum adest. Nomen (hic <code>fig-dos</code>) tu eligis: litterae, numeri, <code>-</code>, <code>_</code> et <code>.</code>.</li><li><b>In BrUMaRe</b> figuram crea et preme <b>Mitte ad CapivaTeX</b>. Bulla in omni figura adest: in tabellis figurarum (exempli gratia Δρ) una est ex bullis aurantiacis sub imagine; in ceteris graphis est icon aeroplani chartacei in instrumentorum virga quae apparet cum mus supra graphum movetur; item in tabula <i>Edita et exporta</i>, pro figura tabulae praesentis.</li><li>In fenestra quae aperitur <b>inceptum</b> elige (index incepta in CapivaTeX aperta monstrat; ea quae in applicatione sunt “(applicatio)” habent), <b>nomen figurae</b> idem ac in mandato scribe (figurae in textu iam citatae ut suggestiones apparent) et preme <b>Mitte</b>.</li><li>Figura in <code>figuras/brumare/fig-dos.png</code> incepti scribitur et in PDF loco <code>\brumare{fig-dos}</code> apparet. Iterum mittere eodem nomine figuram <b>substituit</b>, ut graphum poliri et textum renovari possit sine LaTeX tangendo.</li></ol>
+<p><b>Exscriptum ad inserendum paratum.</b> In fenestra missionis imple <i>Titulum figurae</i> (inscriptionem) et, si vis, <i>Notam / fontem</i>; BrUMaRe exscriptum subiectum componit, cum plica, tabella et nomine iam scriptis, et <b>Exscriptum copia</b> id in tabulam transcriptionis ponit. Insere in textum CapivaTeX (praeambulum <code>\usepackage{graphicx}</code> requirit). Ab imperio <code>\brumare</code> non pendet, itaque valet etiam si definitio in praeambulo deest.</p>
+<pre>\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figuras/brumare/fig-dos.png}
+  \caption{Densidade de estados.}
+  \label{fig:fig-dos}
+  \par\footnotesize Fonte: autor, 2026
+\end{figure}</pre>
 <p>Magnitudinem mutaturus argumentum optionale adhibe: <code>\brumare[width=0.6\linewidth]{fig-dos}</code>. Praeter id 0,9 latitudinis lineae est. Antequam mittis, magnitudinem et scalam in <i>Edita et exporta</i> adiusta (figura ut PNG it).</p>
 <div class="tw"><table>
 <tr><th>Ubi CapivaTeX sit</th><th>Quomodo missio fiat</th></tr>

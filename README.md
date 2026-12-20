@@ -71,8 +71,8 @@ brumare si.abo             # ABINIT; também .log/.fchk (Gaussian), .gpw (GPAW),
 |---|---|---|
 | **Página web** | análise interativa, sem instalar nada | [brunohdmacedo.tech/brumare](https://brunohdmacedo.tech/brumare/): arraste os arquivos |
 | **Aplicativo de computador** (`brumare-gui`) | a **mesma interface do site**, numa janela, **sem internet** | `pip install "brumare[gui]"` e `brumare-gui` |
-| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.5.2-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
-| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.5.2-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
+| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.5.3-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
+| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.5.3-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
 | **Programa para Linux** (`BrUMaRe`) | o mesmo aplicativo, numa janela do Linux (x86_64, glibc 2.35 ou mais nova) | `BrUMaRe-3.4.6-Linux-x86_64.tar.gz` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): extraia e rode `bash instalar.sh` (sem sudo); abra pelo menu ou com `brumare-gui` |
 | **Linha de comando** (`brumare`) | cluster e scripts, sem interface gráfica | `pip install brumare` e `brumare mgh2_Fe` |
 
@@ -140,7 +140,7 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `brumare.exe`: a linha de comando;
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
-Para publicar uma versão: `git tag v3.5.2 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+Para publicar uma versão: `git tag v3.5.3 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
 
 ---
 
@@ -823,14 +823,14 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
-> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.5.2. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.5.3. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.5.2},
+  version      = {3.5.3},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
