@@ -308,6 +308,7 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
   <a href="#delta">15. Contribuição do defeito (Δρ)</a>
   <a href="#cmp">16. Comparação</a>
   <a href="#export">17. Exportações</a>
+  <a href="#capivatex">17.1 Enviar ao CapivaTeX</a>
   <a href="#python">18. Script Python</a>
   <a href="#formulas">19. Fórmulas</a>
   <a href="#teoria">20. Teoria e exemplos</a>
@@ -581,6 +582,16 @@ WRITE_FORMATTED_DENSITY : TRUE               ! gera o .den_fmt (densidade de car
 </table></div>
 <p><b>No Origin:</b> arraste o <code>.dat</code>; a linha de nomes vira o <i>Long Name</i> de cada coluna. Nas bandas, a coluna 1 é o X; plote as demais como linhas.</p>
 
+<h3 id="capivatex">17.1 Enviar figuras ao CapivaTeX</h3>
+<p>Cada figura do BrUMaRe pode ir direto para o seu projeto no <b>CapivaTeX</b> (editor LaTeX do mesmo autor), no lugar em que você a citou no texto, sem baixar nem arrastar arquivos.</p>
+<ol><li><b>Abra o CapivaTeX</b> com o projeto que vai receber a figura: o aplicativo instalado (versão 1.10 ou mais nova) ou o app web em <a href="https://brunohdmacedo.tech/capivatex/app/">brunohdmacedo.tech/capivatex/app</a>.</li><li>No texto do projeto escreva o comando <code>\brumare{fig-dos}</code>. Ao digitar <code>\brumare</code>, o autocompletar do CapivaTeX oferece o comando e coloca a definição no preâmbulo se ela ainda não existir. O nome (aqui <code>fig-dos</code>) é você quem escolhe: letras, números, <code>-</code>, <code>_</code> e <code>.</code>.</li><li><b>No BrUMaRe</b>, gere a figura e clique em <b>Enviar ao CapivaTeX</b>. O botão aparece em toda figura: nos cartões de figura (por exemplo, Δρ) ele é um dos botões laranja abaixo da imagem; nos demais gráficos é o ícone de avião de papel na barra de ferramentas que surge ao passar o mouse sobre o gráfico; e também no painel <i>Editar e exportar</i>, para a figura da aba atual.</li><li>Na janela que abre, escolha o <b>projeto</b> (a lista mostra os projetos abertos no CapivaTeX; os que estão no aplicativo trazem “(aplicativo)”), digite o <b>nome da figura</b> igual ao do comando (as figuras já citadas no texto aparecem como sugestão) e clique em <b>Enviar</b>.</li><li>A figura é gravada em <code>figuras/brumare/fig-dos.png</code> do projeto e aparece no PDF no lugar do <code>\brumare{fig-dos}</code>. Enviar de novo com o mesmo nome <b>substitui</b> a figura, o que permite refinar o gráfico e atualizar o texto sem mexer no LaTeX.</li></ol>
+<p>Para mudar o tamanho, use o argumento opcional: <code>\brumare[width=0.6\linewidth]{fig-dos}</code>. O padrão é 0,9 da largura da linha. Antes de enviar, ajuste tamanho e escala em <i>Editar e exportar</i> (a figura vai em PNG).</p>
+<div class="tw"><table>
+<tr><th>Onde está o CapivaTeX</th><th>Como o envio acontece</th></tr>
+<tr><td>Aplicativo instalado (1.10 ou mais novo)</td><td>automático, pela porta local 127.0.0.1 (47831 a 47835); o BrUMaRe instalado ou a versão web falam com ele</td></tr><tr><td>App web (brunohdmacedo.tech/capivatex/app)</td><td>automático, no mesmo navegador (o BrUMaRe da web está no mesmo site)</td></tr><tr><td>Nenhum aberto, ou outro computador</td><td>o botão <b>Só baixar o PNG</b> salva <code>fig-dos.png</code>; arraste o arquivo para o editor do CapivaTeX, que o guarda em <code>figuras/brumare/</code> se o nome bater com uma citação</td></tr>
+</table></div>
+<p><b>Segurança:</b> o aplicativo só aceita imagem ou PDF com nome simples, gravados dentro de <code>figuras/brumare/</code> de projetos abertos, até 40 MB, e só de páginas do BrUMaRe. Na primeira vez, o Chrome pode pedir permissão para acessar a rede local; é essa conversa entre os dois programas, que não sai do seu computador.</p>
+
 <h2 id="python">18. Script Python</h2>
 <pre><code># tudo: bandas, DOS/PDOS, análise, defeito, densidade, estrutura
 python3 brumare.py mgh2_Fe -e Mg,H,Fe
@@ -677,7 +688,7 @@ python3 brumare.py mgh2_Fe --vesta --subtract mgh2_puro.den_fmt --diff-sign puro
 <h2 id="citar">22. Como citar</h2>
 <p>Se o BrUMaRe ajudou no seu trabalho, cite o software e, quando fizer sentido, o TCC e a dissertação do autor. Cite também o CASTEP <a href="#r-clark">[1]</a> e o VESTA <a href="#r-vesta">[15]</a>, se usá-lo. Downloads: <a href="brumare.bib" download>brumare.bib</a> · <a href="CITATION.cff" download>CITATION.cff</a> · <a href="brumare-tutorial.pdf" download>tutorial em PDF</a> · <a href="brumare-tutorial.tex" download>fonte LaTeX</a>.</p>
 <h3>ABNT (NBR 6023)</h3>
-<div class="cite">MACEDO, B. H. D. <b>BrUMaRe</b>: Brillouin-zone Utilities for Materials Research — análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.5.1. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/. Acesso em: [dia mês ano].</div>
+<div class="cite">MACEDO, B. H. D. <b>BrUMaRe</b>: Brillouin-zone Utilities for Materials Research — análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.5.2. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/. Acesso em: [dia mês ano].</div>
 <div class="cite">MACEDO, B. H. D. <b>Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂</b>: uma abordagem <i>ab initio</i>. 2025. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Física) – Universidade Federal da Integração Latino-Americana, Foz do Iguaçu, 2025. Disponível em: https://dspace.unila.edu.br/handle/123456789/9251.</div>
 <div class="cite">MACEDO, B. H. D.; ZALEWSKI, W. <b>Dataset_Machine_Learning_Exoplanets_2024</b>. Mendeley Data, v. 3, 2024. DOI: 10.17632/wctcv34962.3.</div>
 <div class="cite">MACEDO, B. H. D.; ZALEWSKI, W. Processamento automático de curvas de luz para a identificação de exoplanetas por meio de algoritmos de aprendizado de máquina. <b>Revista Brasileira de Iniciação Científica</b>, v. 11, e024021, 2024.</div>
@@ -687,7 +698,7 @@ python3 brumare.py mgh2_Fe --vesta --subtract mgh2_puro.den_fmt --diff-sign puro
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {{BrUMaRe}: {Brillouin-zone Utilities for Materials Research} --- análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.5.1},
+  version      = {3.5.2},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }</pre></div>
