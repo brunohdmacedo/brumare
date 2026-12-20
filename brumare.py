@@ -43,6 +43,8 @@ HISTORICO = [
   "versao": "3.5.2",
   "data": "dezembro de 2026",
   "itens": [
+   "\"Enviar ao CapivaTeX\" em cada figura: nos cartões de figura (Δρ) como botão laranja ao lado de PNG, SVG e JPG",
+   "Tutorial (seção 17.1, nos 6 idiomas): passo a passo do envio de figuras ao CapivaTeX com \\brumare{nome}, onde cada coisa funciona e o que fazer quando o CapivaTeX não…",
    "Figuras de Δρ (e das demais abas com cartão de figura): os botões \"PNG (alta resolução)\", \"SVG (vetorial)\" e \"JPG\" ficavam quase apagados (texto claro sobre fundo claro)"
   ]
  },

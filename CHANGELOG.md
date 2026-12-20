@@ -1,6 +1,8 @@
 # Histórico de versões
 
 ## 3.5.2 — dezembro de 2026
+- "Enviar ao CapivaTeX" em cada figura: nos cartões de figura (Δρ) como botão laranja ao lado de PNG, SVG e JPG; nos demais gráficos como ícone na barra de ferramentas do gráfico (passe o mouse sobre ele). O nome da figura já vem sugerido (da aba ou do cartão) e a janela lista os projetos abertos no CapivaTeX, instalado ou na web. O nome sugerido na aba atual usa a aba (por exemplo `fig-bands`).
+- Tutorial (seção 17.1, nos 6 idiomas): passo a passo do envio de figuras ao CapivaTeX com `\brumare{nome}`, onde cada coisa funciona e o que fazer quando o CapivaTeX não está aberto.
 - Figuras de Δρ (e das demais abas com cartão de figura): os botões "PNG (alta resolução)", "SVG (vetorial)" e "JPG" ficavam quase apagados (texto claro sobre fundo claro). Agora têm o laranja do programa, ícone de download e realce ao passar o mouse, nos temas claro e escuro.
 
 ## 3.5.1 — dezembro de 2026

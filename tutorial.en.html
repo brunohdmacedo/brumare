@@ -308,6 +308,7 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
   <a href="#delta">15. Defect contribution (Δρ)</a>
   <a href="#cmp">16. Comparison</a>
   <a href="#export">17. Exports</a>
+  <a href="#capivatex">17.1 Send to CapivaTeX</a>
   <a href="#python">18. Python script</a>
   <a href="#formulas">19. Formulas</a>
   <a href="#teoria">20. Complete theory and examples</a>
@@ -549,6 +550,16 @@ WRITE_FORMATTED_DENSITY : TRUE               ! writes the .den_fmt (charge and s
 <tr><td>Citation</td><td><code>brumare_citacao.bib</code></td><td>BrUMaRe, the codes and the methods you used</td></tr>
 </table></div>
 <p><b>In Origin:</b> drag the <code>.dat</code>; the header line becomes the <i>Long Name</i> of each column. For bands, column 1 is X; plot the others as lines.</p>
+<h3 id="capivatex">17.1 Send figures to CapivaTeX</h3>
+<p>Every BrUMaRe figure can go straight into your project in <b>CapivaTeX</b> (the same author’s LaTeX editor), at the place where you cited it in the text, with no downloading or dragging files.</p>
+<ol><li><b>Open CapivaTeX</b> with the project that will receive the figure: the installed app (version 1.10 or newer) or the web app at <a href="https://brunohdmacedo.tech/capivatex/app/">brunohdmacedo.tech/capivatex/app</a>.</li><li>In the project text write the command <code>\brumare{fig-dos}</code>. When you type <code>\brumare</code>, CapivaTeX autocomplete offers the command and adds its definition to the preamble if it is not there yet. You choose the name (here <code>fig-dos</code>): letters, numbers, <code>-</code>, <code>_</code> and <code>.</code>.</li><li><b>In BrUMaRe</b>, build the figure and click <b>Send to CapivaTeX</b>. The button is on every figure: on figure cards (for example Δρ) it is one of the orange buttons under the image; on the other plots it is the paper-plane icon in the toolbar that appears when you hover over the plot; and it is also in the <i>Edit and export</i> panel, for the figure of the current tab.</li><li>In the window that opens, choose the <b>project</b> (the list shows the projects open in CapivaTeX; those in the app are marked “(app)”), type the <b>figure name</b> equal to the one in the command (figures already cited in the text show up as suggestions) and click <b>Send</b>.</li><li>The figure is written to <code>figuras/brumare/fig-dos.png</code> in the project and appears in the PDF in place of <code>\brumare{fig-dos}</code>. Sending again with the same name <b>replaces</b> the figure, so you can refine the plot and update the text without touching the LaTeX.</li></ol>
+<p>To change the size, use the optional argument: <code>\brumare[width=0.6\linewidth]{fig-dos}</code>. The default is 0.9 of the line width. Before sending, adjust size and scale in <i>Edit and export</i> (the figure goes as PNG).</p>
+<div class="tw"><table>
+<tr><th>Where CapivaTeX is</th><th>How the sending happens</th></tr>
+<tr><td>Installed app (1.10 or newer)</td><td>automatic, through the local port 127.0.0.1 (47831 to 47835); installed BrUMaRe or the web version talk to it</td></tr><tr><td>Web app (brunohdmacedo.tech/capivatex/app)</td><td>automatic, in the same browser (web BrUMaRe is on the same site)</td></tr><tr><td>None open, or another computer</td><td>the <b>Download PNG only</b> button saves <code>fig-dos.png</code>; drag the file into the CapivaTeX editor, which stores it in <code>figuras/brumare/</code> if the name matches a citation</td></tr>
+</table></div>
+<p><b>Security:</b> the app accepts only images or PDFs with a simple name, written inside <code>figuras/brumare/</code> of open projects, up to 40 MB, and only from BrUMaRe pages. The first time, Chrome may ask for permission to access the local network; that is this conversation between the two programs, which never leaves your computer.</p>
+
 <h2 id="python">18. Python script</h2>
 <pre><code># everything: bands, DOS/PDOS, analysis, defect, density, structure
 python3 brumare.py mgh2_Fe -e Mg,H,Fe
