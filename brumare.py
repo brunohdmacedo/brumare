@@ -44,6 +44,7 @@ HISTORICO = [
   "data": "dezembro de 2026",
   "itens": [
    "Enviar ao CapivaTeX: a janela agora mostra um trecho de LaTeX pronto para colar (figure com \\includegraphics{figuras/brumare/nome.png}, \\caption, \\label e…",
+   "Enviar ao CapivaTeX: a janela pede também a largura e manda, junto com o PNG, o arquivo figuras/brumare/nome.tex com o ambiente figure pronto (título, fonte, largura…",
    "Edição da legenda: ao desmarcar uma curva no menu de edição, ela some do gráfico e da legenda da figura (e da figura exportada ou enviada), mas continua na lista do menu…",
    "Tutorial (seção 17.1, 6 idiomas) e textos da interface (6 idiomas) atualizados"
   ]
