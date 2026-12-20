@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 3.5.4 — dezembro de 2026
+- Uma só logo: a atual (polvo plano com a linha de Fermi) agora está em todo lugar, inclusive nos PDFs (capa do tutorial em 6 idiomas, teoria completa, manual), no README, nos ícones do Windows, macOS e Linux e na imagem de compartilhamento (`brumare-og.png`). As versões antigas (polvo-robô e as ondas) foram removidas e `tools/logo_png.py` passou a gerar todos os PNG/ICO a partir dos SVG de `assets/`.
+
 ## 3.5.3 — dezembro de 2026
 - Enviar ao CapivaTeX: a janela agora mostra um trecho de LaTeX pronto para colar (`figure` com `\includegraphics{figuras/brumare/nome.png}`, `\caption`, `\label` e observação/fonte), com campos editáveis de **título da figura** e **observação / fonte** e o botão "Copiar o trecho". O trecho não depende do comando `\brumare`, então a figura aparece no PDF mesmo sem a definição no preâmbulo (o comando curto continua como alternativa).
 - Enviar ao CapivaTeX: a janela pede também a **largura** e manda, junto com o PNG, o arquivo `figuras/brumare/nome.tex` com o ambiente `figure` pronto (título, fonte, largura, rótulo); no CapivaTeX 1.10.1 ou mais novo, `\brumare{nome}` usa esse arquivo, e o aplicativo antigo continua recebendo só o PNG.
