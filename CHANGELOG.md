@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 3.8.3 — dezembro de 2026
+- Corrigido no macOS: o programa instalado não conseguia consultar o GitHub (o Python empacotado vem sem certificados de segurança e a conexão HTTPS era recusada), então o indicador ficava amarelo "não consegui verificar" e a atualização por dentro do programa não funcionava. Agora o BrUMaRe usa os certificados do sistema (ou o certifi, se existir) na verificação e no download da atualização.
+
 ## 3.8.2 — dezembro de 2026
 - Verificação de atualização corrigida: quando a consulta ao GitHub falhava (limite de consultas por IP, rede bloqueada), o indicador mostrava "atualizado" mesmo havendo versão nova. Agora há um plano B que lê a última versão pelo próprio site do GitHub (sem limite de consultas) e, se tudo falhar, o indicador fica **amarelo** ("não consegui verificar · tentar de novo") com o motivo ao passar o mouse.
 - Verificação automática ao abrir, **a cada 30 minutos** e ao voltar para a janela; o botão ↻ confere na hora e abre o pop-up se houver versão nova.

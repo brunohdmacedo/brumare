@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.8.2  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.8.3  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,16 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.8.2"
+VERSAO = "3.8.3"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.8.3",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Corrigido no macOS: o programa instalado não conseguia consultar o GitHub (o Python empacotado vem sem certificados de segurança e a conexão HTTPS era recusada), então o…"
+  ]
+ },
  {
   "versao": "3.8.2",
   "data": "dezembro de 2026",
