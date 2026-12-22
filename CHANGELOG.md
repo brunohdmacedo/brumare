@@ -1,5 +1,8 @@
 # Histórico de versões
 
+## 3.7.0 — dezembro de 2026
+- Aviso de nova versão redesenhado: aparece **só quando existe versão nova**, em vermelho, logo abaixo do botão "Editar e exportar" (que sobe para abrir espaço), com **Baixar e instalar**, **Ver novidades** e **Agora não**. Quando o programa está atualizado não aparece nada. O botão "Verificar atualização" do topo foi retirado.
+
 ## 3.6.0 — dezembro de 2026
 - Atualização pelo próprio programa (Windows e macOS instalados): ao abrir, o BrUMaRe consulta o último Release no GitHub (uma requisição, sem enviar dados seus). Se houver versão nova, mostra um aviso com **Baixar e instalar**, **Ver novidades** e **Agora não** (vale por 7 dias). O instalador é baixado só de github.com/brunohdmacedo/brumare, conferido com o SHA-256 publicado no Release e aberto (Windows: instalação silenciosa que fecha e reabre o programa; macOS: abre o .dmg). No Linux e na versão portátil o aviso leva à página de download. Botão "Verificar atualização" no topo.
 - Menu do topo no programa instalado: todos os itens do site aparecem e os links da internet abrem no navegador do sistema (antes ficavam escondidos ou abriam dentro da janela). O item **CapivaTeX** abre o CapivaTeX instalado (Windows, macOS ou Linux) e, se não estiver instalado, abre o site.
