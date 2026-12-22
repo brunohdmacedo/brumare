@@ -16,7 +16,7 @@ A interface do site numa janela nativa, sem internet, com recursos que só um pr
     brumare-gui --diagnostico    versões, motor gráfico, dependências e pastas usadas
     brumare-gui --autoteste      verifica a instalação sem abrir janela (código de saída 0 = tudo certo)
 """
-import argparse, base64, contextlib, functools, http.server, io, json, logging, os, platform, queue, subprocess, sys, threading, time, traceback, urllib.request, webbrowser
+import argparse, base64, contextlib, functools, hashlib, http.server, io, json, logging, os, platform, queue, re, shutil, subprocess, sys, tempfile, threading, time, traceback, urllib.request, webbrowser
 
 BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
@@ -192,6 +192,85 @@ def _tk_dialogo(tipo, inicial="", nome=""):
     return res.get("v", [] if tipo != "salvar" else "")
 
 
+# ---- programas irmãos (abrir o CapivaTeX instalado) e atualização do próprio programa ----
+REPO = "brunohdmacedo/brumare"
+URL_DOWNLOAD = f"https://github.com/{REPO}/releases/download/"
+APPS_IRMAOS = {"capivatex": {"nome": "CapivaTeX", "site": "https://brunohdmacedo.tech/capivatex/", "binario": "capivatex"}}
+
+
+def _plataforma():
+    return "win" if sys.platform.startswith("win") else "mac" if sys.platform == "darwin" else "linux"
+
+
+def candidatos_app(chave, plat=None, env=None):
+    """Lugares onde o instalador de cada sistema põe o programa irmão (o primeiro que existir abre)."""
+    plat = plat or _plataforma()
+    env = os.environ if env is None else env
+    nome = APPS_IRMAOS[chave]["nome"]
+    home = env.get("HOME") or env.get("USERPROFILE") or os.path.expanduser("~")
+    if plat == "win":
+        local = env.get("LOCALAPPDATA") or ""
+        raizes = [local, os.path.join(local, "Programs") if local else "", env.get("PROGRAMFILES"), env.get("ProgramFiles(x86)")]
+        return [os.path.join(r, nome, nome + ".exe") for r in raizes if r]
+    if plat == "mac":
+        return [f"/Applications/{nome}.app", os.path.join(home, "Applications", f"{nome}.app")]
+    return [os.path.join(d, APPS_IRMAOS[chave]["binario"]) for d in ("/usr/bin", "/usr/local/bin", "/opt/" + nome + "/bin", os.path.join(home, ".local", "bin"))]
+
+
+def abrir_app_irmao(chave, plat=None, env=None, existe=os.path.exists, lancar=None):
+    """Abre o programa irmão instalado; sem ele, abre o site. Devolve 'app' ou 'site'."""
+    plat = plat or _plataforma()
+    achado = next((c for c in candidatos_app(chave, plat, env) if existe(c)), None)
+    if not achado and plat == "linux" and lancar is None:
+        achado = shutil.which(APPS_IRMAOS[chave]["binario"])
+    if achado:
+        try:
+            if lancar:
+                lancar(achado)
+            elif plat == "mac":
+                subprocess.Popen(["open", achado])
+            elif plat == "win":
+                subprocess.Popen([achado], creationflags=0x00000008 | 0x00000200, close_fds=True)
+            else:
+                subprocess.Popen([achado], start_new_session=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return "app"
+        except Exception:
+            logging.getLogger("brumare").warning("não consegui abrir %s:\n%s", achado, traceback.format_exc())
+    webbrowser.open(APPS_IRMAOS[chave]["site"])
+    return "site"
+
+
+def versao_tupla(v):
+    return tuple(int(x) for x in re.findall(r"\d+", str(v))[:4])
+
+
+def escolher_instalador(assets, plat, instalado=True):
+    """Instalador do sistema entre os arquivos do Release; no Linux e na versão portátil não há instalação automática."""
+    if not instalado:
+        return None
+    pad = {"win": r"^BrUMaRe-Setup-[\d.]+\.exe$", "mac": r"^BrUMaRe-[\d.]+-macOS\.dmg$"}.get(plat)
+    return next((a for a in assets if pad and re.match(pad, a.get("name", ""))), None)
+
+
+def atualizacao_disponivel(atual, plat=None, instalado=True, abrir=None):
+    """Consulta o último Release no GitHub. Devolve None se já está na última versão."""
+    plat = plat or _plataforma()
+    abrir = abrir or (lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "BrUMaRe", "Accept": "application/vnd.github+json"}), timeout=8)))
+    r = abrir(f"https://api.github.com/repos/{REPO}/releases/latest")
+    nova = str(r.get("tag_name", "")).lstrip("v")
+    if not nova or versao_tupla(nova) <= versao_tupla(atual):
+        return None
+    a = escolher_instalador(r.get("assets", []), plat, instalado)
+    url = a.get("browser_download_url", "") if a else ""
+    sha = str(a.get("digest", "")).replace("sha256:", "") if a else ""
+    return {"versao": nova, "pagina": r.get("html_url", f"https://github.com/{REPO}/releases/latest"), "notas": (r.get("body") or "")[:600],
+            "instalavel": bool(a and url.startswith(URL_DOWNLOAD) and re.fullmatch(r"[0-9a-f]{64}", sha)), "url": url, "nome": a.get("name", "") if a else "", "sha256": sha}
+
+
+def instalado_no_windows():
+    return sys.platform.startswith("win") and getattr(sys, "frozen", False) and os.path.exists(os.path.join(os.path.dirname(sys.executable), "unins000.exe"))
+
+
 class Api:
     """Funções chamadas pela página (window.pywebview.api.*), pela ponte do pywebview ou por HTTP local (/api/...)."""
     def __init__(self):
@@ -312,6 +391,60 @@ class Api:
         if isinstance(url, str) and url.startswith(("https://", "http://")) and "127.0.0.1" not in url.split("/")[2]:
             webbrowser.open(url); return True
         return False
+
+    # -- programas irmãos e atualização
+    def abrir_app(self, chave):
+        return abrir_app_irmao(chave) if chave in APPS_IRMAOS else "site"
+
+    def buscar_atualizacao(self):
+        try:
+            plat = _plataforma()
+            instalado = instalado_no_windows() if plat == "win" else (plat == "mac" and getattr(sys, "frozen", False))
+            return atualizacao_disponivel(brumare.VERSAO, plat, instalado)
+        except Exception as e:
+            log.info("verificação de atualização falhou: %s", e)
+            return None
+
+    def instalar_atualizacao(self, url, sha256):
+        """Baixa o instalador (só do Release deste repositório), confere o SHA-256 e abre. Acompanhe por estado_atualizacao()."""
+        if not (isinstance(url, str) and url.startswith(URL_DOWNLOAD) and re.fullmatch(r"[0-9a-f]{64}", str(sha256))):
+            return False
+        self.atu = {"estado": "baixando", "pct": 0, "erro": ""}
+        threading.Thread(target=self._baixar_instalar, args=(url, sha256), daemon=True).start()
+        return True
+
+    def estado_atualizacao(self):
+        return getattr(self, "atu", {"estado": "", "pct": 0, "erro": ""})
+
+    def _baixar_instalar(self, url, sha256):
+        try:
+            pasta = tempfile.mkdtemp(prefix="brumare-atualizacao-")
+            dest = os.path.join(pasta, os.path.basename(url))
+            h = hashlib.sha256()
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BrUMaRe"}), timeout=30) as r, open(dest, "wb") as f:
+                total = int(r.headers.get("Content-Length") or 0)
+                feito = 0
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    f.write(b); h.update(b); feito += len(b)
+                    if total:
+                        self.atu["pct"] = int(100 * feito / total)
+            if h.hexdigest() != sha256:
+                os.remove(dest)
+                raise RuntimeError("o arquivo baixado não confere com o SHA-256 publicado; nada foi instalado")
+            self.atu = {"estado": "instalando", "pct": 100, "erro": ""}
+            if sys.platform.startswith("win"):
+                subprocess.Popen([dest, "/SILENT", "/SUPPRESSMSGBOXES", "/CLOSEAPPLICATIONS", "/RESTARTAPPLICATIONS"], close_fds=True)
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", dest])
+            else:
+                raise RuntimeError("neste sistema a atualização é manual")
+            log.info("instalador de atualização aberto: %s", dest)
+        except Exception as e:
+            log.error("atualização falhou:\n%s", traceback.format_exc())
+            self.atu = {"estado": "erro", "pct": 0, "erro": str(e)}
 
     def vivo(self):
         VIVO["t"] = time.time(); return True
