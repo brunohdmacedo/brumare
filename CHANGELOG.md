@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.6.0 — dezembro de 2026
+- Atualização pelo próprio programa (Windows e macOS instalados): ao abrir, o BrUMaRe consulta o último Release no GitHub (uma requisição, sem enviar dados seus). Se houver versão nova, mostra um aviso com **Baixar e instalar**, **Ver novidades** e **Agora não** (vale por 7 dias). O instalador é baixado só de github.com/brunohdmacedo/brumare, conferido com o SHA-256 publicado no Release e aberto (Windows: instalação silenciosa que fecha e reabre o programa; macOS: abre o .dmg). No Linux e na versão portátil o aviso leva à página de download. Botão "Verificar atualização" no topo.
+- Menu do topo no programa instalado: todos os itens do site aparecem e os links da internet abrem no navegador do sistema (antes ficavam escondidos ou abriam dentro da janela). O item **CapivaTeX** abre o CapivaTeX instalado (Windows, macOS ou Linux) e, se não estiver instalado, abre o site.
+- Menu do topo sem "Laboratório", que passou para a página inicial do site.
+
 ## 3.5.4 — dezembro de 2026
 - Uma só logo: a atual (polvo plano com a linha de Fermi) agora está em todo lugar, inclusive nos PDFs (capa do tutorial em 6 idiomas, teoria completa, manual), no README, nos ícones do Windows, macOS e Linux e na imagem de compartilhamento (`brumare-og.png`). As versões antigas (polvo-robô e as ondas) foram removidas e `tools/logo_png.py` passou a gerar todos os PNG/ICO a partir dos SVG de `assets/`.
 
