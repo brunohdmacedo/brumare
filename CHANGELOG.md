@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.8.0 — dezembro de 2026
+- Indicador de versão **sempre visível**, fixo embaixo ao lado do botão "Editar e exportar" (igual ao do CapivaTeX): verde com "v3.8.0 · atualizado" ou vermelho com a versão nova e **baixar e instalar**; o botão ↻ confere de novo. Na web mostra só a versão.
+- Pop-up ao abrir o programa instalado quando a versão não é a mais nova, com a versão instalada e a nova. "Agora não" some por 7 dias, mas o indicador de baixo continua vermelho. O cartão do 3.7.0 foi retirado.
+
 ## 3.7.0 — dezembro de 2026
 - Aviso de nova versão redesenhado: aparece **só quando existe versão nova**, em vermelho, logo abaixo do botão "Editar e exportar" (que sobe para abrir espaço), com **Baixar e instalar**, **Ver novidades** e **Agora não**. Quando o programa está atualizado não aparece nada. O botão "Verificar atualização" do topo foi retirado.
 
