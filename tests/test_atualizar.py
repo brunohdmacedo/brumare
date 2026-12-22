@@ -10,7 +10,7 @@ def test_candidatos_windows_e_mac():
     w = g.candidatos_app("capivatex", "win", {"LOCALAPPDATA": r"C:\Users\x\AppData\Local", "PROGRAMFILES": r"C:\Program Files"})
     assert any(c.endswith("CapivaTeX.exe") for c in w) and len(w) == 3
     m = g.candidatos_app("capivatex", "mac", {"HOME": "/Users/x"})
-    assert m[0] == "/Applications/CapivaTeX.app" and m[1] == "/Users/x/Applications/CapivaTeX.app"
+    assert m[0] == "/Applications/CapivaTeX.app" and m[1].replace("\\", "/") == "/Users/x/Applications/CapivaTeX.app"
 
 
 def test_abrir_app_instalado_ou_site(monkeypatch):
