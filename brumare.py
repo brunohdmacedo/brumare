@@ -232,7 +232,7 @@ HISTORICO = [
    "Os números da termodinâmica são iguais aos do thermal_properties.yaml do phonopy para o mesmo mesh.yaml, e a página e o Python dão os mesmos valores (testes novos em…",
    "Linha de comando: brumare seed.phonon ou brumare --fonons band.yaml,mesh.yaml, com --fon-unidade (cm-1, THz, meV), --fon-sigma, --fon-fwhm, --fon-tol e --fon-tmax",
    "Guia: tópico Fônons (de quais arquivos, passo a passo no CASTEP e no phonopy, como interpretar os modos imaginários, a ZPE e a correção de ΔH, e os cuidados da…",
-   "AGENTS.md: instruções e estado do projeto para continuar o trabalho no Antigravity (lido desde a versão 1.20.5) e em outros editores com IA (Claude Code, Codex, Cursor)",
+   "AGENTS.md: instruções e estado do projeto para continuar o trabalho no Antigravity (lido desde a versão 1.20.5) e em outros editores com IA (Codex, Cursor)",
    "Artigo para o JOSS (paper/paper.md) atualizado para a 3.2.0"
   ]
  },

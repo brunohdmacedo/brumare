@@ -1,4 +1,4 @@
-# BrUMaRe — instruções para agentes de IA (Antigravity, Claude Code, Codex, Cursor)
+# BrUMaRe — instruções para agentes de IA (Antigravity, Codex, Cursor)
 
 Leia este arquivo inteiro antes de qualquer tarefa. Ele vale para todo o repositório.
 
