@@ -16,7 +16,7 @@ A interface do site numa janela nativa, sem internet, com recursos que só um pr
     brumare-gui --diagnostico    versões, motor gráfico, dependências e pastas usadas
     brumare-gui --autoteste      verifica a instalação sem abrir janela (código de saída 0 = tudo certo)
 """
-import argparse, base64, contextlib, functools, hashlib, http.server, io, json, logging, os, platform, queue, re, shutil, subprocess, sys, tempfile, threading, time, traceback, urllib.request, webbrowser
+import argparse, base64, contextlib, functools, hashlib, http.server, io, json, logging, os, platform, queue, re, shutil, subprocess, sys, tempfile, threading, time, traceback, urllib.error, urllib.request, webbrowser
 
 BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
@@ -252,12 +252,35 @@ def escolher_instalador(assets, plat, instalado=True):
     return next((a for a in assets if pad and re.match(pad, a.get("name", ""))), None)
 
 
-def atualizacao_disponivel(atual, plat=None, instalado=True, abrir=None):
-    """Consulta o último Release no GitHub. Devolve None se já está na última versão."""
+class _SemRedirecionar(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def _tag_pelo_redirecionamento():
+    """Plano B sem a API (que limita 60 consultas por hora por IP): /releases/latest redireciona para /releases/tag/vX.Y.Z."""
+    op = urllib.request.build_opener(_SemRedirecionar)
+    try:
+        op.open(urllib.request.Request(f"https://github.com/{REPO}/releases/latest", headers={"User-Agent": "BrUMaRe"}), timeout=8)
+    except urllib.error.HTTPError as e:
+        loc = e.headers.get("Location", "")
+        m = re.search(r"/releases/tag/v?([\d.]+)$", loc)
+        if m:
+            return m.group(1), loc
+    raise OSError("não consegui ler a última versão no GitHub")
+
+
+def atualizacao_disponivel(atual, plat=None, instalado=True, abrir=None, plano_b=None):
+    """Consulta o último Release no GitHub. Devolve None se já está na última versão.
+    Se a API falhar (limite de consultas, bloqueio), tenta o redirecionamento do site; sem instalador conferível, abre a página de download."""
     plat = plat or _plataforma()
     abrir = abrir or (lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "BrUMaRe", "Accept": "application/vnd.github+json"}), timeout=8)))
-    r = abrir(f"https://api.github.com/repos/{REPO}/releases/latest")
-    nova = str(r.get("tag_name", "")).lstrip("v")
+    try:
+        r = abrir(f"https://api.github.com/repos/{REPO}/releases/latest")
+        nova = str(r.get("tag_name", "")).lstrip("v")
+    except Exception:
+        nova, loc = (plano_b or _tag_pelo_redirecionamento)()
+        r = {"html_url": loc if loc.startswith("http") else "https://github.com" + loc, "assets": [], "body": ""}
     if not nova or versao_tupla(nova) <= versao_tupla(atual):
         return None
     a = escolher_instalador(r.get("assets", []), plat, instalado)
@@ -402,8 +425,8 @@ class Api:
             instalado = instalado_no_windows() if plat == "win" else (plat == "mac" and getattr(sys, "frozen", False))
             return atualizacao_disponivel(brumare.VERSAO, plat, instalado)
         except Exception as e:
-            log.info("verificação de atualização falhou: %s", e)
-            return None
+            log.warning("verificação de atualização falhou: %s", e)
+            return {"erro": f"{type(e).__name__}: {e}"[:200]}
 
     def instalar_atualizacao(self, url, sha256):
         """Baixa o instalador (só do Release deste repositório), confere o SHA-256 e abre. Acompanhe por estado_atualizacao()."""

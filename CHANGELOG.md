@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 3.8.2 — dezembro de 2026
+- Verificação de atualização corrigida: quando a consulta ao GitHub falhava (limite de consultas por IP, rede bloqueada), o indicador mostrava "atualizado" mesmo havendo versão nova. Agora há um plano B que lê a última versão pelo próprio site do GitHub (sem limite de consultas) e, se tudo falhar, o indicador fica **amarelo** ("não consegui verificar · tentar de novo") com o motivo ao passar o mouse.
+- Verificação automática ao abrir, **a cada 30 minutos** e ao voltar para a janela; o botão ↻ confere na hora e abre o pop-up se houver versão nova.
+
+## 3.8.1 — dezembro de 2026
+- Reconstrução do 3.8.0 sem mudanças no programa (corrigiu a publicação).
+
 ## 3.8.0 — dezembro de 2026
 - Indicador de versão **sempre visível**, fixo embaixo ao lado do botão "Editar e exportar" (igual ao do CapivaTeX): verde com "v3.8.0 · atualizado" ou vermelho com a versão nova e **baixar e instalar**; o botão ↻ confere de novo. Na web mostra só a versão.
 - Pop-up ao abrir o programa instalado quando a versão não é a mais nova, com a versão instalada e a nova. "Agora não" some por 7 dias, mas o indicador de baixo continua vermelho. O cartão do 3.7.0 foi retirado.
