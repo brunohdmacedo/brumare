@@ -45,3 +45,29 @@ def test_recusa_url_de_fora_e_hash_ruim():
     api = g.Api()
     assert api.instalar_atualizacao("https://evil.example/x.exe", "a" * 64) is False
     assert api.instalar_atualizacao(g.URL_DOWNLOAD + "v1/x.exe", "curto") is False
+
+
+def test_api_falha_usa_plano_b_e_avisa_nova_versao():
+    def api_quebrada(url):
+        raise OSError("403 rate limit")
+
+    r = g.atualizacao_disponivel("3.8.0", "win", True, abrir=api_quebrada,
+                                 plano_b=lambda: ("3.8.1", "/brunohdmacedo/brumare/releases/tag/v3.8.1"))
+    assert r["versao"] == "3.8.1" and r["instalavel"] is False
+    assert r["pagina"].startswith("https://github.com/") and r["pagina"].endswith("v3.8.1")
+
+
+def test_api_falha_plano_b_na_mesma_versao_nao_avisa():
+    def api_quebrada(url):
+        raise OSError("sem rede")
+
+    assert g.atualizacao_disponivel("3.8.1", "win", True, abrir=api_quebrada, plano_b=lambda: ("3.8.1", "/x/releases/tag/v3.8.1")) is None
+
+
+def test_falha_total_vira_erro_visivel(monkeypatch):
+    def tudo_falha(*a, **k):
+        raise OSError("sem internet")
+
+    monkeypatch.setattr(g, "atualizacao_disponivel", tudo_falha)
+    r = g.Api().buscar_atualizacao()
+    assert "erro" in r and "sem internet" in r["erro"]
