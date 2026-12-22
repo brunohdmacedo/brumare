@@ -16,7 +16,7 @@ A interface do site numa janela nativa, sem internet, com recursos que só um pr
     brumare-gui --diagnostico    versões, motor gráfico, dependências e pastas usadas
     brumare-gui --autoteste      verifica a instalação sem abrir janela (código de saída 0 = tudo certo)
 """
-import argparse, base64, contextlib, functools, hashlib, http.server, io, json, logging, os, platform, queue, re, shutil, subprocess, sys, tempfile, threading, time, traceback, urllib.error, urllib.request, webbrowser
+import argparse, base64, contextlib, functools, hashlib, http.server, io, json, logging, os, platform, queue, re, shutil, subprocess, sys, tempfile, threading, time, traceback, ssl, urllib.error, urllib.request, webbrowser
 
 BASE = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
@@ -252,6 +252,35 @@ def escolher_instalador(assets, plat, instalado=True):
     return next((a for a in assets if pad and re.match(pad, a.get("name", ""))), None)
 
 
+_CTX = None
+
+
+def contexto_ssl():
+    """Contexto HTTPS com certificados de verdade. O Python empacotado (PyInstaller) no macOS vem sem certificados e a verificação
+    falha com CERTIFICATE_VERIFY_FAILED; por isso usamos o certifi (se existir) ou o arquivo de certificados do sistema."""
+    global _CTX
+    if _CTX is None:
+        ctx = ssl.create_default_context()
+        if not ctx.get_ca_certs():
+            fontes = []
+            try:
+                import certifi
+                fontes.append(certifi.where())
+            except Exception:
+                pass
+            fontes += ["/etc/ssl/cert.pem", "/private/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt"]
+            for f in fontes:
+                if os.path.isfile(f):
+                    try:
+                        ctx = ssl.create_default_context(cafile=f)
+                        if ctx.get_ca_certs():
+                            break
+                    except Exception:
+                        continue
+        _CTX = ctx
+    return _CTX
+
+
 class _SemRedirecionar(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k):
         return None
@@ -259,7 +288,7 @@ class _SemRedirecionar(urllib.request.HTTPRedirectHandler):
 
 def _tag_pelo_redirecionamento():
     """Plano B sem a API (que limita 60 consultas por hora por IP): /releases/latest redireciona para /releases/tag/vX.Y.Z."""
-    op = urllib.request.build_opener(_SemRedirecionar)
+    op = urllib.request.build_opener(_SemRedirecionar, urllib.request.HTTPSHandler(context=contexto_ssl()))
     try:
         op.open(urllib.request.Request(f"https://github.com/{REPO}/releases/latest", headers={"User-Agent": "BrUMaRe"}), timeout=8)
     except urllib.error.HTTPError as e:
@@ -274,7 +303,7 @@ def atualizacao_disponivel(atual, plat=None, instalado=True, abrir=None, plano_b
     """Consulta o último Release no GitHub. Devolve None se já está na última versão.
     Se a API falhar (limite de consultas, bloqueio), tenta o redirecionamento do site; sem instalador conferível, abre a página de download."""
     plat = plat or _plataforma()
-    abrir = abrir or (lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "BrUMaRe", "Accept": "application/vnd.github+json"}), timeout=8)))
+    abrir = abrir or (lambda u: json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "BrUMaRe", "Accept": "application/vnd.github+json"}), timeout=8, context=contexto_ssl())))
     try:
         r = abrir(f"https://api.github.com/repos/{REPO}/releases/latest")
         nova = str(r.get("tag_name", "")).lstrip("v")
@@ -444,7 +473,7 @@ class Api:
             pasta = tempfile.mkdtemp(prefix="brumare-atualizacao-")
             dest = os.path.join(pasta, os.path.basename(url))
             h = hashlib.sha256()
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BrUMaRe"}), timeout=30) as r, open(dest, "wb") as f:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BrUMaRe"}), timeout=30, context=contexto_ssl()) as r, open(dest, "wb") as f:
                 total = int(r.headers.get("Content-Length") or 0)
                 feito = 0
                 while True:

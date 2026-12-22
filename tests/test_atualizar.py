@@ -71,3 +71,25 @@ def test_falha_total_vira_erro_visivel(monkeypatch):
     monkeypatch.setattr(g, "atualizacao_disponivel", tudo_falha)
     r = g.Api().buscar_atualizacao()
     assert "erro" in r and "sem internet" in r["erro"]
+
+
+def test_contexto_ssl_usa_arquivo_do_sistema_quando_python_nao_tem_certificados(monkeypatch):
+    import ssl
+
+    real = ssl.create_default_context
+    usados = []
+
+    class Vazio:
+        def get_ca_certs(self):
+            return []
+
+    def falso(*a, **k):
+        if k.get("cafile"):
+            usados.append(k["cafile"])
+            return real(*a, **k)
+        return Vazio()
+
+    monkeypatch.setattr(g.ssl, "create_default_context", falso)
+    monkeypatch.setattr(g, "_CTX", None)
+    ctx = g.contexto_ssl()
+    assert usados and ctx.get_ca_certs()
