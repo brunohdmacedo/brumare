@@ -41,7 +41,7 @@
 \title{\includegraphics[width=0.42\linewidth]{brumare-logo-claro.png}\\[10pt]\textbf{Tutorial do \cp}\\[2pt]\normalsize\texttt{Brillouin-zone Utilities for Materials Research}\\[6pt]\large Estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica\\ a partir de cálculos CASTEP, VASP e SIESTA}
 \author{Bruno H. D. Macedo\thanks{Agradecimento a \textbf{Benedet, R. O.} --- sem ela, isso nunca teria acontecido.}\\[2pt]\small Programa de Pós-Graduação em Física Aplicada (PPGFISA), UNILA, Foz do Iguaçu\\
 \small \url{https://brunohdmacedo.tech/brumare/} \quad ORCID 0000-0002-8152-0950}
-\date{Versão 3.8.3 — dezembro de 2026}
+\date{Versão 3.8.4 — dezembro de 2026}
 
 \begin{document}
 \maketitle
@@ -62,21 +62,24 @@ Este tutorial descreve cada etapa, as fórmulas usadas, as boas práticas e como
 \newpage
 
 \section{Visão geral}
-O \cp{} pode ser usado de quatro formas, que fazem a mesma análise (Tabela~\ref{tab:interfaces}). O princípio central é que \textbf{a energia de Fermi nunca é recalculada}. O valor usado é o que o CASTEP escreveu no \texttt{.bands}, para cada spin; o programa só escolhe o que subtrair do eixo de energia.
+O \cp{} pode ser usado de seis formas, que fazem a mesma análise (Tabela~\ref{tab:interfaces}). O princípio central é que \textbf{a energia de Fermi nunca é recalculada}. O valor usado é o que o CASTEP escreveu no \texttt{.bands}, para cada spin; o programa só escolhe o que subtrair do eixo de energia.
 \begin{table}[h]\centering\small
-\caption{As quatro formas de usar o \cp. Todas têm uma parte ``Sobre'' com autor, links e como citar.}\label{tab:interfaces}
+\caption{As formas de usar o \cp. Todas têm uma parte ``Sobre'' com autor, links e como citar.}\label{tab:interfaces}
 \begin{tabularx}{\linewidth}{lXX}\toprule
 Forma & Para quem & Como começar\\\midrule
 Página web & análise interativa, sem instalar nada & \url{https://brunohdmacedo.tech/brumare/}\\
 Aplicativo de computador & a mesma interface do site, numa janela, sem internet & \texttt{brumare-gui}\\
 Windows & o mesmo aplicativo, sem Python & instalador \texttt{BrUMaRe-Setup.exe}\\
+macOS & o mesmo aplicativo, numa janela do macOS (Apple Silicon) & \texttt{BrUMaRe-<versão>-macOS.dmg}; arraste para Aplicativos\\
+Linux & o mesmo aplicativo, numa janela do Linux (x86\_64) & \texttt{.tar.gz} da versão; \texttt{bash instalar.sh}\\
 Linha de comando & cluster e scripts & \texttt{brumare seed}; \texttt{brumare --comparar A,B}\\\bottomrule
 \end{tabularx}
 \end{table}
+\paragraph{Atualização.} O programa instalado (Windows, macOS e Linux) confere se há versão nova no GitHub ao abrir, a cada 30 minutos e ao voltar para a janela; é uma consulta pública, sem enviar dados do usuário. Embaixo, ao lado de \textit{Editar e exportar}, o indicador mostra \textbf{vX.Y.Z $\cdot$ atualizado} em verde ou, em vermelho, a versão nova com \textit{baixar e instalar}, e um pop-up também avisa. Em amarelo, \textit{não consegui verificar} (o motivo aparece ao passar o mouse); o botão $\circlearrowright$ confere de novo. No Windows e no macOS o instalador é conferido com o SHA-256 publicado antes de abrir; no Linux e na versão portátil abre-se a página de download. A página web mostra só a versão.
 O nome \cp{} junta \textbf{Bru}no \textbf{Ma}cedo e \textbf{Re}nata Benedet, e é também o acrônimo de \textbf{Br}illouin-zone \textbf{U}tilities for \textbf{Ma}terials \textbf{Re}search. Dentro dele está \textit{bruma}, névoa: a nuvem eletrônica que o programa mostra. 
 
 \section{Programas suportados}
-O \cp{} lê as saídas do CASTEP~\cite{clark2005castep}, do VASP~\cite{kresse1996vasp} e do SIESTA~\cite{soler2002siesta} e converte tudo para o mesmo formato interno. Assim, todas as análises e a comparação funcionam igual para os três, inclusive entre programas diferentes (Tabela~\ref{tab:programas}).
+O \cp{} lê as saídas do CASTEP~\cite{clark2005castep}, do VASP~\cite{kresse1996vasp} e do SIESTA~\cite{soler2002siesta} e converte tudo para o mesmo formato interno. Assim, todas as análises e a comparação funcionam igual para os três, inclusive entre programas diferentes (Tabela~\ref{tab:programas}). Além desses três, o programa lê outros 18 (Quantum ESPRESSO, ORCA, CP2K, ABINIT, FHI-aims, Elk, exciting, OpenMX, DFTB+, CRYSTAL, WIEN2k, GPAW, Wannier90, Gaussian, NWChem, Psi4, xtb e Molden), com os arquivos e as palavras-chave de cada um no tutorial da página web e no \texttt{README.md}; fônons e vibrações também são lidos (CASTEP, phonopy, Quantum ESPRESSO, VASP, SIESTA, ABINIT e as moléculas).
 \begin{table}[h]\centering\small
 \caption{Arquivos lidos de cada programa.}\label{tab:programas}
 \begin{tabularx}{\linewidth}{lXX}\toprule

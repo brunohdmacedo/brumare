@@ -237,13 +237,6 @@ footer .frase .rod{margin:10px 0 0;font:500 12px 'JetBrains Mono',Consolas,monos
 if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <style>.embed header,.embed footer,.embed .intro,.embed nav.toc,.embed #i18n-aviso{display:none!important}.embed .tut{grid-template-columns:minmax(0,1fr)!important;padding-top:8px}.embed body{padding-top:0}</style>
 <style>picture{display:contents}</style>
-<link rel="alternate" hreflang="pt-BR" href="https://brunohdmacedo.tech/brumare/tutorial.html">
-<link rel="alternate" hreflang="en" href="https://brunohdmacedo.tech/brumare/tutorial.en.html">
-<link rel="alternate" hreflang="es" href="https://brunohdmacedo.tech/brumare/tutorial.es.html">
-<link rel="alternate" hreflang="fr" href="https://brunohdmacedo.tech/brumare/tutorial.fr.html">
-<link rel="alternate" hreflang="it" href="https://brunohdmacedo.tech/brumare/tutorial.it.html">
-<link rel="alternate" hreflang="la" href="https://brunohdmacedo.tech/brumare/tutorial.la.html">
-<link rel="alternate" hreflang="x-default" href="https://brunohdmacedo.tech/brumare/tutorial.html">
 
 
 
@@ -261,6 +254,13 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
 @media (prefers-color-scheme:light){:root:not([data-theme]):not([data-tema]) .mb-br{color:#151a22}:root:not([data-theme]):not([data-tema]) .mb-um{color:#6A3FE0}
 :root:not([data-theme]):not([data-tema]) .mb-a{color:#D92D45}:root:not([data-theme]):not([data-tema]) .mb-re{color:#D9691A}}
 #links{gap:18px}@media(max-width:1400px){.links{display:none!important}header.o .links{display:flex!important;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:16px 28px;gap:14px;border-bottom:1px solid var(--line)}.bur{display:inline-grid!important}}</style>
+<link rel="alternate" hreflang="pt-BR" href="https://brunohdmacedo.tech/brumare/tutorial.html">
+<link rel="alternate" hreflang="en" href="https://brunohdmacedo.tech/brumare/tutorial.en.html">
+<link rel="alternate" hreflang="es" href="https://brunohdmacedo.tech/brumare/tutorial.es.html">
+<link rel="alternate" hreflang="fr" href="https://brunohdmacedo.tech/brumare/tutorial.fr.html">
+<link rel="alternate" hreflang="it" href="https://brunohdmacedo.tech/brumare/tutorial.it.html">
+<link rel="alternate" hreflang="la" href="https://brunohdmacedo.tech/brumare/tutorial.la.html">
+<link rel="alternate" hreflang="x-default" href="https://brunohdmacedo.tech/brumare/tutorial.html">
 </head>
 <body>
 <header id="hd"><nav class="w">
@@ -347,9 +347,12 @@ if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add(
 <tr><td>Página web</td><td>análise interativa, sem instalar nada</td><td>abra <a href="./">brunohdmacedo.tech/brumare</a> e arraste os arquivos</td></tr>
 <tr><td>Aplicativo de computador</td><td>a <b>mesma interface</b> desta página, numa janela, sem internet</td><td><code>pip install "brumare[gui]"</code> e <code>brumare-gui</code></td></tr>
 <tr><td>Programa para Windows</td><td>o mesmo aplicativo, para quem não usa Python</td><td>instalador <code>BrUMaRe-Setup.exe</code> na <a href="https://github.com/brunohdmacedo/brumare/releases/latest" target="_blank" rel="noopener">página de versões</a></td></tr>
+<tr><td>Programa para macOS</td><td>o mesmo aplicativo, numa janela do macOS (Apple Silicon)</td><td><code>BrUMaRe-&lt;versão&gt;-macOS.dmg</code> na <a href="https://github.com/brunohdmacedo/brumare/releases/latest" target="_blank" rel="noopener">página de versões</a>; arraste para Aplicativos</td></tr>
+<tr><td>Programa para Linux</td><td>o mesmo aplicativo, numa janela do Linux (x86_64)</td><td><code>BrUMaRe-&lt;versão&gt;-Linux-x86_64.tar.gz</code> na página de versões; extraia e rode <code>bash instalar.sh</code></td></tr>
 <tr><td>Linha de comando</td><td>cluster e scripts</td><td><code>pip install brumare</code> ou o <code>brumare.py</code>; depois <code>brumare mgh2_Fe</code></td></tr>
 </table></div>
 <p>O aplicativo de computador e o <code>.exe</code> abrem esta mesma interface, com as mesmas abas e exportações, usando bibliotecas embutidas: funcionam offline. A linha de comando também faz a <b>comparação</b> (<code>brumare --comparar A,B,C</code>) e o <b>relatório da diferença de densidade</b> (<code>--field diff</code>). Todas as formas têm uma parte <b>Sobre</b>, com nome, versão, autor, links e como citar; na linha de comando, use <code>brumare --sobre</code>.</p>
+<p><b>Atualização.</b> O programa instalado (Windows, macOS e Linux) confere se há versão nova no GitHub ao abrir, a cada 30 minutos e ao voltar para a janela; é uma consulta pública, sem enviar dados seus. Embaixo, ao lado de <i>Editar e exportar</i>, o indicador mostra <b>vX.Y.Z · atualizado</b> em verde ou, em vermelho, a versão nova com <i>baixar e instalar</i>, e um pop-up também avisa. Em amarelo, <i>não consegui verificar</i> (passe o mouse para ver o motivo); o botão ↻ confere de novo. No Windows e no macOS o instalador é conferido com o SHA-256 publicado antes de abrir; no Linux e na versão portátil abre-se a página de download. A página web mostra só a versão.</p>
 
 <h2 id="programas">Programas suportados (21)</h2>
 <p>O BrUMaRe lê as saídas de 21 programas — 15 de sólidos e sistemas periódicos e 6 de moléculas — e converte tudo para o mesmo formato interno. Bandas, DOS, PDOS, análise eletrônica, defeitos, termodinâmica, densidade e comparação funcionam igual para todos, e dá para comparar cálculos de programas diferentes na mesma tabela. A energia de Fermi é sempre a que o programa escreveu.</p>
@@ -700,7 +703,7 @@ python3 brumare.py mgh2_Fe --vesta --subtract mgh2_puro.den_fmt --diff-sign puro
 <h2 id="citar">22. Como citar</h2>
 <p>Se o BrUMaRe ajudou no seu trabalho, cite o software e, quando fizer sentido, o TCC e a dissertação do autor. Cite também o CASTEP <a href="#r-clark">[1]</a> e o VESTA <a href="#r-vesta">[15]</a>, se usá-lo. Downloads: <a href="brumare.bib" download>brumare.bib</a> · <a href="CITATION.cff" download>CITATION.cff</a> · <a href="brumare-tutorial.pdf" download>tutorial em PDF</a> · <a href="brumare-tutorial.tex" download>fonte LaTeX</a>.</p>
 <h3>ABNT (NBR 6023)</h3>
-<div class="cite">MACEDO, B. H. D. <b>BrUMaRe</b>: Brillouin-zone Utilities for Materials Research — análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.8.3. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/. Acesso em: [dia mês ano].</div>
+<div class="cite">MACEDO, B. H. D. <b>BrUMaRe</b>: Brillouin-zone Utilities for Materials Research — análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.8.4. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/. Acesso em: [dia mês ano].</div>
 <div class="cite">MACEDO, B. H. D. <b>Influência de defeitos substitucionais nas propriedades estruturais, eletrônicas, termodinâmicas e de armazenamento do hidreto MgH₂</b>: uma abordagem <i>ab initio</i>. 2025. Trabalho de Conclusão de Curso (Bacharelado em Engenharia Física) – Universidade Federal da Integração Latino-Americana, Foz do Iguaçu, 2025. Disponível em: https://dspace.unila.edu.br/handle/123456789/9251.</div>
 <div class="cite">MACEDO, B. H. D.; ZALEWSKI, W. <b>Dataset_Machine_Learning_Exoplanets_2024</b>. Mendeley Data, v. 3, 2024. DOI: 10.17632/wctcv34962.3.</div>
 <div class="cite">MACEDO, B. H. D.; ZALEWSKI, W. Processamento automático de curvas de luz para a identificação de exoplanetas por meio de algoritmos de aprendizado de máquina. <b>Revista Brasileira de Iniciação Científica</b>, v. 11, e024021, 2024.</div>
@@ -710,7 +713,7 @@ python3 brumare.py mgh2_Fe --vesta --subtract mgh2_puro.den_fmt --diff-sign puro
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {{BrUMaRe}: {Brillouin-zone Utilities for Materials Research} --- análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.8.3},
+  version      = {3.8.4},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }</pre></div>

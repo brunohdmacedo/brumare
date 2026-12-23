@@ -65,15 +65,15 @@ brumare si.abo             # ABINIT; também .log/.fchk (Gaussian), .gpw (GPAW),
 - **OpenMX, DFTB+, CRYSTAL, WIEN2k, GPAW, Wannier90, NWChem, Psi4 e xtb** (3.0.2), dos testes do NOMAD, do DFTB+, do Wannier90, do jarvis-tools, do cclib e de pranabdas/openmx: SiC, CrO₂ com spin, TiO₂, NaCl, MgO, Si, Fe, Cu, S₂, H₂O e CH₃Br. O gap HOMO–LUMO do xtb bate com o da saída, o VBM do NaCl com o do CRYSTAL e o `fort.25` com o `DOSS.DAT`.
 - **CP2K, ABINIT, FHI-aims, Elk, exciting, Gaussian e Molden** (3.0.1), dos testes do próprio ABINIT e exciting, do NOMAD, do pymatgen, do aim2dat, do cclib e do iodata: Si, MgB₂, NaCl, Fe com spin, Cs₃Sb com spin–órbita, Al, CeO₂ com spin, GaAs, H₂O e NH₃ (origem em `tests/data/programas/ORIGEM.md`). O gap do GaAs bate com o `INFO.OUT` do Elk e o do NaCl com o da saída do FHI-aims.
 
-## Quatro formas de usar
+## Formas de usar
 
 | Forma | Para quem | Como começar |
 |---|---|---|
 | **Página web** | análise interativa, sem instalar nada | [brunohdmacedo.tech/brumare](https://brunohdmacedo.tech/brumare/): arraste os arquivos |
 | **Aplicativo de computador** (`brumare-gui`) | a **mesma interface do site**, numa janela, **sem internet** | `pip install "brumare[gui]"` e `brumare-gui` |
-| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.8.3-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
-| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.8.3-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
-| **Programa para Linux** (`BrUMaRe`) | o mesmo aplicativo, numa janela do Linux (x86_64, glibc 2.35 ou mais nova) | `BrUMaRe-3.4.6-Linux-x86_64.tar.gz` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): extraia e rode `bash instalar.sh` (sem sudo); abra pelo menu ou com `brumare-gui` |
+| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.8.4-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
+| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.8.4-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
+| **Programa para Linux** (`BrUMaRe`) | o mesmo aplicativo, numa janela do Linux (x86_64, glibc 2.35 ou mais nova) | `BrUMaRe-<versão>-Linux-x86_64.tar.gz` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): extraia e rode `bash instalar.sh` (sem sudo); abra pelo menu ou com `brumare-gui` |
 | **Linha de comando** (`brumare`) | cluster e scripts, sem interface gráfica | `pip install brumare` e `brumare mgh2_Fe` |
 
 Todas têm uma parte **Sobre**, com nome, versão, autor, links e como citar. Na linha de comando, use `brumare --sobre`.
@@ -108,6 +108,16 @@ Se a janela nativa não estiver disponível, o aplicativo abre a mesma interface
 
 **Para quem edita o código:** depois de mudar o `index.html` ou o `tutorial.html`, rode `python3 tools/montar_app.py`, que atualiza a cópia offline em `brumare_app/web`. O `tools/versao.py` e o workflow do Windows já fazem isso sozinhos.
 
+### Atualização do programa
+
+Os programas instalados (Windows, macOS e Linux) conferem sozinhos se há versão nova: ao abrir, a cada 30 minutos e ao voltar para a janela. A consulta é pública (o último Release no GitHub) e não envia dados seus.
+
+- **Indicador fixo embaixo**, ao lado de *Editar e exportar*: verde, `vX.Y.Z · atualizado`; vermelho, a versão nova com *baixar e instalar*; amarelo, *não consegui verificar* (passe o mouse para ver o motivo). O botão ↻ confere de novo.
+- **Pop-up** ao abrir quando a versão instalada não é a mais nova; "Agora não" some por 7 dias, mas o indicador continua vermelho.
+- **Windows (instalado) e macOS:** o instalador é baixado só de `github.com/brunohdmacedo/brumare/releases/download/`, conferido com o SHA-256 publicado e aberto; o BrUMaRe fecha e reabre sozinho. **Linux e versão portátil:** abre a página de download.
+- Se a API do GitHub estiver limitada ou bloqueada, o programa lê a última versão pelo próprio site do GitHub e, nesse caso, abre a página de download em vez de instalar direto.
+- A página web mostra só a versão. Para ver o motivo de uma falha, passe o mouse no indicador amarelo ou abra o arquivo de log da pasta de dados do programa.
+
 ### Linha de comando (cluster)
 
 ```bash
@@ -140,7 +150,7 @@ O workflow `.github/workflows/windows.yml` compila numa máquina Windows do GitH
 - `brumare.exe`: a linha de comando;
 - `BrUMaRe-Setup-<versão>.exe`: o instalador, com atalhos no menu Iniciar, atalho na área de trabalho, opção de pôr o `brumare` no PATH e desinstalador.
 
-Para publicar uma versão: `git tag v3.8.3 && git push --tags`. O workflow monta a interface offline, compila e cria a Release com os três arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
+Para publicar uma versão, use o workflow **Publicar versão** (Actions → Run workflow, com o número da versão): ele atualiza os números, publica no PyPI, compila Windows, macOS e Linux e cria a Release com os arquivos. Para compilar localmente num Windows, use `packaging\windows\build_windows.bat`.
 
 ---
 
@@ -823,14 +833,14 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
-> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.8.3. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.8.4. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.8.3},
+  version      = {3.8.4},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
