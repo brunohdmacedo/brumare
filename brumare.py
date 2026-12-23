@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.8.3  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.8.4  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,18 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.8.3"
+VERSAO = "3.8.4"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.8.4",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Manuais atualizados: README e tutorial (português, inglês, espanhol, francês, italiano e latim) com as linhas de macOS e Linux, a seção Atualização do programa…",
+   "Guia interativo com o novo tópico Atualização do programa",
+   "Os PDFs do tutorial nos 6 idiomas foram refeitos com esse texto"
+  ]
+ },
  {
   "versao": "3.8.3",
   "data": "dezembro de 2026",
