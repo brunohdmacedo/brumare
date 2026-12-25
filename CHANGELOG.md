@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.9.0 — dezembro de 2026
+- Novas opções **Sem rótulo do eixo de energia** e **Sem rótulo do eixo da DOS**, ao lado de "Sem título", no painel de edição da figura (web e programa instalado). Valem para DOS, PDOS, bandas e bandas + DOS; "Restaurar tudo" as desmarca.
+- Na linha de comando: `--sem-rotulo-e` e `--sem-rotulo-dos`, com o mesmo efeito nas figuras do Python.
+
 ## 3.8.4 — dezembro de 2026
 - Manuais atualizados: README e tutorial (português, inglês, espanhol, francês, italiano e latim) com as linhas de macOS e Linux, a seção **Atualização do programa** (indicador verde/vermelho/amarelo, pop-up, verificação a cada 30 minutos, SHA-256, plano B sem a API) e o nome correto do arquivo do Linux; o texto "quatro formas de usar" virou "formas de usar".
 - Guia interativo com o novo tópico **Atualização do programa**.
