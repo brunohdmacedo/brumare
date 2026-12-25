@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.8.4  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.9.0  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,17 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.8.4"
+VERSAO = "3.9.0"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.9.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Novas opções Sem rótulo do eixo de energia e Sem rótulo do eixo da DOS, ao lado de \"Sem título\", no painel de edição da figura (web e programa instalado)",
+   "Na linha de comando: --sem-rotulo-e e --sem-rotulo-dos, com o mesmo efeito nas figuras do Python"
+  ]
+ },
  {
   "versao": "3.8.4",
   "data": "dezembro de 2026",
@@ -1326,6 +1334,7 @@ def write_bands_dat(fn, dist, E, ticks, labels, ef_ev, shifted, ref=0.0):
 # =========================================================================== #
 #                                 GRAFICOS                                    #
 # =========================================================================== #
+SEM_ROT = {"e": False, "d": False}   # --sem-rotulo-e / --sem-rotulo-dos: tira o rotulo do eixo de energia / da DOS
 PREENCHER = [False]          # --preencher: DOS/PDOS preenchidas com a cor da linha a 40 %
 
 
@@ -1460,7 +1469,7 @@ def deco_bands(ax, dist, ticks, labels, ymin, ymax, ylabel=True):
     ax.set_ylim(ymin, ymax)
     ax.set_xticks(ticks); _sem_minor_x(ax)
     ax.set_xticklabels(labels)
-    if ylabel:
+    if ylabel and not SEM_ROT["e"]:
         ax.set_ylabel(r"E $-$ E$_F$ (eV)" if ylabel is True else ylabel)
 
 
@@ -8368,6 +8377,8 @@ def main(argv=None):
     p.add_argument("--log", "--novidades", dest="log", nargs="?", const="todas", metavar="VERSAO", help="mostra o historico de versoes (todas, ou so a VERSAO pedida, ex.: --log 2.0.1), e sai")
     p.add_argument("--sobre", action="store_true", help="mostra autor, links e como citar o BrUMaRe, e sai")
     p.add_argument("--idioma", "--lang", choices=IDIOMAS, help="idioma do --sobre, do rodapé e do como_citar.txt: pt, en, es, fr, it ou la (latim)")
+    p.add_argument("--sem-rotulo-e", action="store_true", help="tira o rótulo do eixo de energia das figuras de bandas, DOS e PDOS")
+    p.add_argument("--sem-rotulo-dos", action="store_true", help="tira o rótulo do eixo da DOS (DOS e PDOS)")
     p.add_argument("--preencher", action="store_true", help="preenche a DOS e a PDOS com a cor de cada linha (opacidade de 40 por cento)")
     p.add_argument("--fonons", metavar="ARQ,ARQ", help="fônons: CASTEP .phonon e/ou band.yaml/mesh.yaml do phonopy (dispersão, DOS, modos imaginários, ZPE, F, S, Cv, IV/Raman)")
     p.add_argument("--fon-unidade", dest="fon_unidade", choices=["cm-1", "THz", "meV"], default="cm-1", help="unidade das frequências de fônons")
@@ -8504,6 +8515,7 @@ def main(argv=None):
     _ajuda_traduzida(p)
     a = p.parse_args(argv)
     PREENCHER[0] = bool(getattr(a, 'preencher', False))
+    SEM_ROT["e"] = bool(getattr(a, 'sem_rotulo_e', False)); SEM_ROT["d"] = bool(getattr(a, 'sem_rotulo_dos', False))
     if getattr(a, "ef_zero", False) and a.fermi_ref == "original":
         a.fermi_ref = "mean"
     if getattr(a, "puro", None):                           # --puro X  ==  --field diff --subtract X[,...]
@@ -8894,7 +8906,8 @@ def main(argv=None):
                 ax.text(0.01, 0.95, tt, transform=ax.transAxes, va="top",
                         fontsize=a.fontsize - 2, fontweight="bold")
         axs[-1].set_xlim(a.ymin, a.ymax)
-        axs[-1].set_xlabel(ylab)
+        if not SEM_ROT["e"]:
+            axs[-1].set_xlabel(ylab)
         for _a in axs:
             _a._eixo_e = "x"
         if title:
@@ -8970,7 +8983,8 @@ def main(argv=None):
     ax2.axvline(0, color="k", lw=0.6)
     ax2.set_xlim(-lim * 1.05 if ns == 2 else 0, lim * 1.05)
     ax2.set_xticks([]); _sem_minor_x(ax2)
-    ax2.set_xlabel("DOS" + ("\n\u2190 down | up \u2192" if ns == 2 else ""))
+    if not SEM_ROT["d"]:
+        ax2.set_xlabel("DOS" + ("\n\u2190 down | up \u2192" if ns == 2 else ""))
     ax2.legend(loc="upper right", fontsize=a.fontsize - 4)
     fig.subplots_adjust(wspace=0.04)
     if not MALHA["v"]:

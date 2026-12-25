@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "brumare"
-version = "3.8.4"
+version = "3.9.0"
 description = "BrUMaRe (Brillouin-zone Utilities for Materials Research): bandas, DOS, PDOS, fônons, densidade de carga, defeitos e termodinâmica a partir de 21 programas de estrutura eletrônica"
 readme = "README.md"
 requires-python = ">=3.9"
