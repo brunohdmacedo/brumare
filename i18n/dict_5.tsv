@@ -184,3 +184,14 @@ Verificar de novo ¦ Check again ¦ Verificar de nuevo ¦ Vérifier à nouveau �
 Sem rótulo do eixo de energia ¦ No energy-axis label ¦ Sin rótulo del eje de energía ¦ Sans légende de l'axe d'énergie ¦ Senza etichetta dell'asse dell'energia ¦ Sine titulo axis energiae
 Sem rótulo do eixo da DOS ¦ No DOS-axis label ¦ Sin rótulo del eje de la DOS ¦ Sans légende de l'axe de la DOS ¦ Senza etichetta dell'asse della DOS ¦ Sine titulo axis DOS
 Cancelar ¦ Cancel ¦ Cancelar ¦ Annuler ¦ Annulla ¦ Cancella
+Eixos: escala e valores ¦ Axes: scale and values ¦ Ejes: escala y valores ¦ Axes : échelle et valeurs ¦ Assi: scala e valori ¦ Axes: scala et valores
+DOS/PDOS: E mín (eV) ¦ DOS/PDOS: E min (eV) ¦ DOS/PDOS: E mín (eV) ¦ DOS/PDOS : E min (eV) ¦ DOS/PDOS: E min (eV) ¦ DOS/PDOS: E min (eV)
+DOS/PDOS: E máx (eV) ¦ DOS/PDOS: E max (eV) ¦ DOS/PDOS: E máx (eV) ¦ DOS/PDOS : E max (eV) ¦ DOS/PDOS: E max (eV) ¦ DOS/PDOS: E max (eV)
+Espaço entre os valores da energia (eV) ¦ Spacing between energy values (eV) ¦ Espacio entre los valores de energía (eV) ¦ Espacement des valeurs d'énergie (eV) ¦ Spaziatura dei valori di energia (eV) ¦ Intervallum inter valores energiae (eV)
+Eixo da DOS: mínimo ¦ DOS axis: minimum ¦ Eje de la DOS: mínimo ¦ Axe de la DOS : minimum ¦ Asse della DOS: minimo ¦ Axis DOS: minimum
+Eixo da DOS: máximo ¦ DOS axis: maximum ¦ Eje de la DOS: máximo ¦ Axe de la DOS : maximum ¦ Asse della DOS: massimo ¦ Axis DOS: maximum
+Espaço entre os valores da DOS ¦ Spacing between DOS values ¦ Espacio entre los valores de la DOS ¦ Espacement des valeurs de la DOS ¦ Spaziatura dei valori della DOS ¦ Intervallum inter valores DOS
+Tamanho dos números dos eixos (pt) ¦ Size of the axis numbers (pt) ¦ Tamaño de los números de los ejes (pt) ¦ Taille des nombres des axes (pt) ¦ Dimensione dei numeri degli assi (pt) ¦ Magnitudo numerorum axium (pt)
+Mostrar os valores do eixo da DOS em Bandas + DOS ¦ Show the DOS axis values in Bands + DOS ¦ Mostrar los valores del eje de la DOS en Bandas + DOS ¦ Afficher les valeurs de l'axe de la DOS dans Bandes + DOS ¦ Mostra i valori dell'asse della DOS in Bande + DOS ¦ Valores axis DOS in Fasciis + DOS ostende
+Voltar ao automático ¦ Back to automatic ¦ Volver a automático ¦ Retour à l'automatique ¦ Torna all'automatico ¦ Ad automaticum redire
+Campos vazios = automático. A janela de energia das bandas é a de E mín / E máx, acima. ¦ Empty fields = automatic. The band energy window is the E min / E max above. ¦ Campos vacíos = automático. La ventana de energía de las bandas es la de E mín / E máx, arriba. ¦ Champs vides = automatique. La fenêtre d'énergie des bandes est celle de E min / E max, ci-dessus. ¦ Campi vuoti = automatico. La finestra di energia delle bande è quella di E min / E max, sopra. ¦ Campi vacui = automaticum. Fenestra energiae fasciarum est E min / E max, supra.
