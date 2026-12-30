@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.10.1  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.11.0  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,18 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.10.1"
+VERSAO = "3.11.0"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.11.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Novo ajuste de eixos (\"Eixos: escala e valores\"): janela de energia só da DOS/PDOS (por exemplo −2 a 6 eV, sem mexer nas bandas), espaço entre os valores da energia e da…",
+   "Valores do eixo da DOS em Bandas + DOS: nova opção para mostrar os números nesse eixo, que antes ficava sem valores",
+   "No Python: --dos-emin, --dos-emax, --passo-e, --passo-dos, --dos-ymin, --dos-ymax, --tam-numeros e --numeros-dos, com o mesmo efeito"
+  ]
+ },
  {
   "versao": "3.10.1",
   "data": "dezembro de 2026",
@@ -1352,6 +1361,9 @@ def write_bands_dat(fn, dist, E, ticks, labels, ef_ev, shifted, ref=0.0):
 # =========================================================================== #
 #                                 GRAFICOS                                    #
 # =========================================================================== #
+# 3.11.0: ajuste dos eixos. passo_e/passo_dos = espacamento dos valores; dmin/dmax = limites do eixo da DOS;
+# tam = tamanho dos numeros dos eixos (pt); dos_num = mostra os valores do eixo da DOS em Bandas + DOS.
+AJ = {"passo_e": None, "passo_dos": None, "dmin": None, "dmax": None, "tam": None, "dos_num": False}
 SEM_ROT = {"e": False, "d": False}   # --sem-rotulo-e / --sem-rotulo-dos: tira o rotulo do eixo de energia / da DOS
 PREENCHER = [False]          # --preencher: DOS/PDOS preenchidas com a cor da linha a 40 %
 
@@ -1398,6 +1410,38 @@ def linha_ef(ax, eixo, rotulo=True):
         else:
             ax.text(0, 0.98, " " + txt, transform=mtr.blended_transform_factory(ax.transData, ax.transAxes),
                     ha="left", va="top", fontsize=8, color="#555555")
+
+
+def _ajusta_eixos(fig):
+    """Aplica o ajuste dos eixos pedido pelo usuario (--passo-e, --passo-dos, --dos-ymin, --dos-ymax, --tam-numeros)."""
+    from matplotlib.ticker import MultipleLocator, FuncFormatter
+    off = EIXO["off"] if EIXO["orig"] else 0.0
+    for ax in fig.axes:
+        e = getattr(ax, "_aj_e", None)          # eixo da energia: "x" ou "y"
+        d = getattr(ax, "_aj_d", None)          # eixo da DOS: "x" ou "y"
+        if e and AJ["passo_e"]:
+            eixo = ax.yaxis if e == "y" else ax.xaxis
+            lo, hi = ax.get_ylim() if e == "y" else ax.get_xlim()
+            if EIXO["orig"]:
+                n0, n1 = int(np.ceil((lo + off) / AJ["passo_e"] - 1e-9)), int(np.floor((hi + off) / AJ["passo_e"] + 1e-9))
+                ts = [k * AJ["passo_e"] for k in range(n0, n1 + 1)]
+                (ax.set_yticks if e == "y" else ax.set_xticks)([t - off for t in ts])
+                (ax.set_yticklabels if e == "y" else ax.set_xticklabels)([f"{t:g}" for t in ts])
+            else:
+                eixo.set_major_locator(MultipleLocator(AJ["passo_e"]))
+        if d:
+            lo, hi = ax.get_ylim() if d == "y" else ax.get_xlim()
+            if AJ["dmax"] is not None:
+                hi = AJ["dmax"]
+                if AJ["dmin"] is None and lo < 0:
+                    lo = -hi
+            if AJ["dmin"] is not None:
+                lo = AJ["dmin"]
+            (ax.set_ylim if d == "y" else ax.set_xlim)(lo, hi)
+            if AJ["passo_dos"]:
+                (ax.yaxis if d == "y" else ax.xaxis).set_major_locator(MultipleLocator(AJ["passo_dos"]))
+        if AJ["tam"]:
+            ax.tick_params(labelsize=AJ["tam"])
 
 
 def _eixo_original(fig):
@@ -1455,6 +1499,7 @@ def _gravar_jxl(fig, caminho, kw):
 
 def _savefig(self, *args, **kw):
     _eixo_original(self)
+    _ajusta_eixos(self)
     alvo = args[0] if args else kw.get("fname")
     if not isinstance(alvo, (str, os.PathLike)):
         return _savefig_original(self, *args, **kw)
@@ -1485,6 +1530,7 @@ def deco_bands(ax, dist, ticks, labels, ymin, ymax, ylabel=True):
     linha_ef(ax, "y")
     ax.set_xlim(dist[0], dist[-1])
     ax.set_ylim(ymin, ymax)
+    ax._aj_e = "y"
     ax.set_xticks(ticks); _sem_minor_x(ax)
     ax.set_xticklabels(labels)
     if ylabel and not SEM_ROT["e"]:
@@ -8463,6 +8509,14 @@ def main(argv=None):
     p.add_argument("--de", type=float, default=0.005, help="passo da DOS (eV)")
     p.add_argument("--ymin", type=float, default=-6.0)
     p.add_argument("--ymax", type=float, default=5.0)
+    p.add_argument("--dos-emin", type=float, default=None, help="janela de energia so da DOS/PDOS: minimo (eV); padrao: --ymin")
+    p.add_argument("--dos-emax", type=float, default=None, help="janela de energia so da DOS/PDOS: maximo (eV); padrao: --ymax")
+    p.add_argument("--passo-e", type=float, default=None, help="espacamento dos valores do eixo de energia (eV)")
+    p.add_argument("--passo-dos", type=float, default=None, help="espacamento dos valores do eixo da DOS")
+    p.add_argument("--dos-ymin", type=float, default=None, help="minimo do eixo da DOS (estados/eV)")
+    p.add_argument("--dos-ymax", type=float, default=None, help="maximo do eixo da DOS (estados/eV)")
+    p.add_argument("--tam-numeros", type=float, default=None, help="tamanho dos numeros dos eixos (pt)")
+    p.add_argument("--numeros-dos", action="store_true", help="mostra os valores do eixo da DOS na figura Bandas + DOS")
     p.add_argument("--zona-brillouin", nargs="?", const="", default=None, metavar="REDE",
                    help="1a zona de Brillouin, pontos de alta simetria e caminho k (CASTEP, VASP, QE, SIESTA). Sem valor usa a celula do calculo; "
                    "com valor: 'fcc 5.431', 'bcc a', 'sc a', 'hex a c', 'tet a c', 'orc a b c' ou 'a b c alfa beta gama'")
@@ -8577,6 +8631,7 @@ def main(argv=None):
     _ajuda_traduzida(p)
     a = p.parse_args(argv)
     PREENCHER[0] = bool(getattr(a, 'preencher', False))
+    AJ.update(passo_e=a.passo_e, passo_dos=a.passo_dos, dmin=a.dos_ymin, dmax=a.dos_ymax, tam=a.tam_numeros, dos_num=bool(a.numeros_dos))
     SEM_ROT["e"] = bool(getattr(a, 'sem_rotulo_e', False)); SEM_ROT["d"] = bool(getattr(a, 'sem_rotulo_dos', False))
     if getattr(a, "ef_zero", False) and a.fermi_ref == "original":
         a.fermi_ref = "mean"
@@ -8924,6 +8979,9 @@ def main(argv=None):
                   sites, a)
 
     win = (egrid >= a.ymin) & (egrid <= a.ymax)
+    dlo = a.dos_emin if a.dos_emin is not None else a.ymin
+    dhi = a.dos_emax if a.dos_emax is not None else a.ymax
+    win_d = (egrid >= dlo) & (egrid <= dhi)                          # janela so da DOS/PDOS
     sign = [1, -1]
     efx = 0 if shifted else ef_ev[0]
     elements = [g["el"] for g in groups if g["cat"] == "el"]
@@ -8932,15 +8990,16 @@ def main(argv=None):
     def panel(ax, curves, fill=True, rotulo_ef=True):
         """curves: lista de (array_por_spin, label, cor). up +, down -."""
         lim = 0
+        ax._aj_e = "x"; ax._aj_d = "y"
         for ys, lab, col in curves:
             for s in range(ns):
                 sg = sign[s] if ns == 2 else 1
-                yy = sg * ys[s][win]
+                yy = sg * ys[s][win_d]
                 lim = max(lim, np.abs(yy).max())
-                ax.plot(egrid[win], yy, color=col, lw=1.2,
+                ax.plot(egrid[win_d], yy, color=col, lw=1.2,
                         label=lab if s == 0 else None)
                 if fill:
-                    ax.fill_between(egrid[win], 0, yy, color=col, alpha=0.4, lw=0)   # mesma cor da linha, 40 %
+                    ax.fill_between(egrid[win_d], 0, yy, color=col, alpha=0.4, lw=0)   # mesma cor da linha, 40 %
         lim = lim * 1.1 if lim > 0 else 1
         ax.set_ylim(-lim if ns == 2 else 0, lim)
         if EIXO["orig"]:
@@ -8967,7 +9026,7 @@ def main(argv=None):
             if tt:
                 ax.text(0.01, 0.95, tt, transform=ax.transAxes, va="top",
                         fontsize=a.fontsize - 2, fontweight="bold")
-        axs[-1].set_xlim(a.ymin, a.ymax)
+        axs[-1].set_xlim(dlo, dhi)
         if not SEM_ROT["e"]:
             axs[-1].set_xlabel(ylab)
         for _a in axs:
@@ -9048,7 +9107,9 @@ def main(argv=None):
     linha_ef(ax2, "y", rotulo=False)
     ax2.axvline(0, color="k", lw=0.6)
     ax2.set_xlim(-lim * 1.05 if ns == 2 else 0, lim * 1.05)
-    ax2.set_xticks([]); _sem_minor_x(ax2)
+    ax2._aj_d = "x"
+    if not AJ["dos_num"]:
+        ax2.set_xticks([]); _sem_minor_x(ax2)
     if not SEM_ROT["d"]:
         ax2.set_xlabel("DOS" + ("\n\u2190 down | up \u2192" if ns == 2 else ""))
     ax2.legend(loc="upper right", fontsize=a.fontsize - 4)

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.11.0 — dezembro de 2026
+- **Novo ajuste de eixos ("Eixos: escala e valores"):** janela de energia só da DOS/PDOS (por exemplo −2 a 6 eV, sem mexer nas bandas), espaço entre os valores da energia e da DOS, mínimo e máximo do eixo da DOS e tamanho dos números dos eixos. Campo vazio é automático e um botão volta tudo ao automático.
+- **Valores do eixo da DOS em Bandas + DOS:** nova opção para mostrar os números nesse eixo, que antes ficava sem valores.
+- No Python: `--dos-emin`, `--dos-emax`, `--passo-e`, `--passo-dos`, `--dos-ymin`, `--dos-ymax`, `--tam-numeros` e `--numeros-dos`, com o mesmo efeito.
+
 ## 3.10.1 — dezembro de 2026
 - **Janela "Enviar ao CapivaTeX" sem cortes:** os campos e o trecho de código agora cabem na largura da janela (computador e celular), a janela fica centralizada e rola na vertical quando a tela é baixa.
 - **Lembra o último projeto:** o projeto do CapivaTeX escolhido ou usado no último envio já vem selecionado na próxima vez (se ele ainda estiver aberto no CapivaTeX).

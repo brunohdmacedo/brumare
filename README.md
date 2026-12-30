@@ -71,8 +71,8 @@ brumare si.abo             # ABINIT; também .log/.fchk (Gaussian), .gpw (GPAW),
 |---|---|---|
 | **Página web** | análise interativa, sem instalar nada | [brunohdmacedo.tech/brumare](https://brunohdmacedo.tech/brumare/): arraste os arquivos |
 | **Aplicativo de computador** (`brumare-gui`) | a **mesma interface do site**, numa janela, **sem internet** | `pip install "brumare[gui]"` e `brumare-gui` |
-| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.10.1-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
-| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.10.1-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
+| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.11.0-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
+| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.11.0-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
 | **Programa para Linux** (`BrUMaRe`) | o mesmo aplicativo, numa janela do Linux (x86_64, glibc 2.35 ou mais nova) | `BrUMaRe-<versão>-Linux-x86_64.tar.gz` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): extraia e rode `bash instalar.sh` (sem sudo); abra pelo menu ou com `brumare-gui` |
 | **Linha de comando** (`brumare`) | cluster e scripts, sem interface gráfica | `pip install brumare` e `brumare mgh2_Fe` |
 
@@ -297,6 +297,11 @@ sbatch plot.slurm
 | `--castep`, `-c/--cell`, `--pdos` | `<seed>.*` | caminhos alternativos dos arquivos |
 | `--sem-rotulo-e` | não | tira o rótulo do eixo de energia (bandas, DOS e PDOS) |
 | `--sem-rotulo-dos` | não | tira o rótulo do eixo da DOS |
+| `--dos-emin`, `--dos-emax` | `--ymin`, `--ymax` | janela de energia só da DOS/PDOS (eV) |
+| `--passo-e`, `--passo-dos` | auto | espaço entre os valores do eixo de energia (eV) e do eixo da DOS |
+| `--dos-ymin`, `--dos-ymax` | auto | mínimo e máximo do eixo da DOS |
+| `--tam-numeros` | auto | tamanho dos números dos eixos (pt) |
+| `--numeros-dos` | não | mostra os valores do eixo da DOS em Bandas + DOS |
 | `--no-fatbands` | não | não gera bandas projetadas |
 | `--fat-scale` | `6` | espessura máxima das *fat bands* (pt) |
 | `--no-split` | não | não escreve `_up.bands` e `_down.bands` |
@@ -837,14 +842,14 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
-> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.10.1. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.11.0. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.10.1},
+  version      = {3.11.0},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
