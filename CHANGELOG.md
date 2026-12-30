@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 3.10.1 — dezembro de 2026
+- **Janela "Enviar ao CapivaTeX" sem cortes:** os campos e o trecho de código agora cabem na largura da janela (computador e celular), a janela fica centralizada e rola na vertical quando a tela é baixa.
+- **Lembra o último projeto:** o projeto do CapivaTeX escolhido ou usado no último envio já vem selecionado na próxima vez (se ele ainda estiver aberto no CapivaTeX).
+- O botão "Cancelar" dessa janela agora é traduzido.
+
 ## 3.10.0 — dezembro de 2026
 - **Cores iguais às da estrutura 3D (VESTA) em bandas, DOS, PDOS e bandas projetadas.** Cada elemento usa a cor que ele tem na estrutura 3D; os orbitais s, p, d e f são tons dessa cor (do mais claro, s, ao mais escuro, f), as camadas n e as componentes m (px, py, pz, dxy…) abrem uma gama dentro do tom do orbital, e t₂g/e_g também. A mesma regra vale na web e no Python (`cor_elemento`, `cor_orbital`), e um teste compara as duas.
 - **Envio ao CapivaTeX em pastas separadas:** a figura vai para `brumare/figure/` e o `.tex` para `brumare/tex/`, e o `.tex` lê a imagem de `brumare/figure/` (CapivaTeX 1.16 ou mais novo; com um CapivaTeX instalado mais antigo, o BrUMaRe mantém o caminho antigo). Arquivo com o mesmo nome enviado de novo substitui o anterior.
