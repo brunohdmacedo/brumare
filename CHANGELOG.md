@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 3.10.3 — dezembro de 2026
+- **Padrão para artigo (2 figuras por linha):** o gráfico já vem em 800 × 800, com moldura grossa, texto em negrito, legenda dentro (20), números dos eixos grandes (22) e títulos dos eixos (24). Testado reduzido a duas figuras lado a lado. O botão "Padrão para artigo" aplica de novo e "Restaurar tudo" volta a ele.
+- **Texto em negrito** (títulos, números e legenda) também na imagem exportada (PNG, JPG, WEBP, JXL e SVG).
+- **Números dos eixos x e y com tamanhos separados.**
+- **Texto da energia de Fermi com tamanho próprio e posição livre:** arraste-o no gráfico; só o texto se move, o valor continua vindo dos dados. Há um botão para voltar à posição automática.
+- No Python: `--tam-numeros-x`, `--tam-numeros-y`, `--tam-ef`, `--pos-ef X,Y`, `--negrito` e `--artigo` (8 × 8 pol., moldura grossa, negrito e números grandes; as proporções de cada figura do Python continuam as de cada tipo).
+
 ## 3.10.2 — dezembro de 2026
 - **Novo ajuste de eixos ("Eixos: escala e valores"):** janela de energia só da DOS/PDOS (por exemplo −2 a 6 eV, sem mexer nas bandas), espaço entre os valores da energia e da DOS, mínimo e máximo do eixo da DOS e tamanho dos números dos eixos. Campo vazio é automático e um botão volta tudo ao automático.
 - **Valores do eixo da DOS em Bandas + DOS:** nova opção para mostrar os números nesse eixo, que antes ficava sem valores.

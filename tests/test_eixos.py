@@ -40,3 +40,18 @@ def test_moldura_marcas_e_texto():
     assert not ax.spines["top"].get_visible() and not ax.spines["right"].get_visible()
     assert ax.xaxis.get_major_ticks()[0].tick1line.get_markersize() == 9.0
     assert [t.get_text() for t in ax.texts] == ["↑ spin up"]
+
+
+def test_numeros_por_eixo_ef_e_negrito():
+    fig, ax = plt.subplots()
+    ax.axhline(0); ax._ef_txt = ax.text(0.9, 0, "EF = 1.837 eV"); ax._aj_e = "y"
+    antigo = dict(B.AJ)
+    B.AJ.update(tam_x=18.0, tam_y=30.0, tam_ef=22.0, pos_ef=(40.0, 60.0))
+    try:
+        B._ajusta_eixos(fig)
+    finally:
+        B.AJ.clear(); B.AJ.update(antigo)
+    assert ax.xaxis.get_majorticklabels()[0].get_fontsize() == 18.0
+    assert ax.yaxis.get_majorticklabels()[0].get_fontsize() == 30.0
+    assert ax._ef_txt.get_fontsize() == 22.0 and ax._ef_txt.get_position() == (0.4, 0.6)
+    assert ax._ef_txt.get_text() == "EF = 1.837 eV"                # o valor não muda
