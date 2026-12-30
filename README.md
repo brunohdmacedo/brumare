@@ -189,6 +189,8 @@ Para publicar uma versão, use o workflow **Publicar versão** (Actions → Run 
 
 Além disso, a PDOS pode ser feita **por átomo**, por exemplo o Fe1 e os H ligados a ele.
 
+**Cores.** Cada elemento usa a cor que tem na estrutura 3D (a do VESTA); os orbitais *s*, *p*, *d* e *f* são tons dessa cor, do mais claro (*s*) ao mais escuro (*f*), e as camadas, as componentes *m* e t<sub>2g</sub>/e<sub>g</sub> abrem uma gama dentro do tom do orbital. A regra é a mesma na página e no Python.
+
 **Bandas projetadas (*fat bands*).** O peso de cada orbital aparece sobre cada banda.
 
 **Arquivos `.dat`** prontos para Origin, Excel, gnuplot e xmgrace.
@@ -293,6 +295,8 @@ sbatch plot.slurm
 | `--dos-seed` | — | seed de um cálculo de DOS separado |
 | `--down-negative` | não | spin down com sinal negativo nos `.dat` de DOS |
 | `--castep`, `-c/--cell`, `--pdos` | `<seed>.*` | caminhos alternativos dos arquivos |
+| `--sem-rotulo-e` | não | tira o rótulo do eixo de energia (bandas, DOS e PDOS) |
+| `--sem-rotulo-dos` | não | tira o rótulo do eixo da DOS |
 | `--no-fatbands` | não | não gera bandas projetadas |
 | `--fat-scale` | `6` | espessura máxima das *fat bands* (pt) |
 | `--no-split` | não | não escreve `_up.bands` e `_down.bands` |
