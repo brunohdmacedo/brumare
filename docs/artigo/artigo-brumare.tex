@@ -1,0 +1,75 @@
+% BrUMaRe 3.20.0 — artigo de apresentação do software (em inglês, formato de duas colunas).
+% Compile com: xelatex artigo-brumare && bibtex artigo-brumare && xelatex artigo-brumare ×2
+% Figuras: geradas pelo próprio BrUMaRe com o "Padrão para artigo" (800 × 800, moldura grossa, negrito).
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Termes}\setsansfont{TeX Gyre Heros}\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=1.9cm,columnsep=0.7cm]{geometry}
+\usepackage{graphicx,booktabs,array,caption,subcaption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}\definecolor{bmc}{HTML}{0A8F78}
+\usepackage[colorlinks=true,linkcolor=bmc,citecolor=bmc,urlcolor=bmc]{hyperref}
+\usepackage{xurl,microtype,enumitem}\setlist{itemsep=1pt,topsep=3pt}
+\newcommand{\BMR}{\textsf{BrUMa\textcolor[HTML]{B26B00}{Re}}}
+\newcommand{\eF}{E_\mathrm{F}}\newcommand{\code}[1]{\texttt{#1}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{2pt}\emergencystretch=3em
+\title{\BMR: a browser-based and Python tool for band structures, densities of states and charge densities from 21 electronic-structure codes}
+\author{Bruno Henrique Dourado Macedo\thanks{Acknowledgement to \textbf{Benedet, R. O.} --- without her, this would never have happened.}\\
+{\small PPGFISA, Federal University of Latin American Integration (UNILA), Foz do Iguaçu, Brazil}\\
+{\small ORCID 0000-0002-8152-0950 \;·\; \url{https://brunohdmacedo.tech/brumare/}}}
+\date{Version 3.20.0 · December 2026}
+\begin{document}
+\twocolumn[\maketitle
+\begin{abstract}
+\noindent\BMR\ (\emph{Brillouin-zone Utilities for Materials Research}) reads the output files of 21 electronic-structure programs and produces band structures, densities of states (DOS), orbital-projected bands, band gaps, charge-density maps and related analyses. The same code runs in the browser, with no installation and no upload of data, and as a Python command-line and graphical program. Figures can be exported as PNG, JPEG, WebP, JPEG~XL and SVG, and a publication preset produces square panels designed to be placed two per row in a two-column article. The Fermi energy is always the value written by the program that ran the calculation. We compare \BMR\ with established tools on the same files.
+\end{abstract}\vspace{4pt}]
+
+\section{Introduction}
+Density-functional theory \cite{hohenberg1964,kohn1965} codes write their results in very different files, and each community uses its own plotting scripts. \BMR\ reads those files directly and gives the same figures and numbers whatever the program. The Fermi energy $\eF$ of each spin is never recalculated: it is the value the program wrote, and it can be moved on the plot (as text) without changing the number.
+
+\section{Design}
+The web application is a single HTML page whose JavaScript runs entirely in the browser; the Python program implements the same algorithms. The two implementations are compared by automated tests, which run the JavaScript in Node and the Python on the same files. Because the page does not upload anything, calculations of unpublished systems stay on the user's computer. There are also Windows, macOS and Linux applications of the same system.
+
+\section{Supported programs and files}
+The user can drop single files or a whole folder; \BMR\ chooses the right files of each program and ignores the rest. Table~\ref{tab:prog} lists the programs and the main files read.
+
+\begin{table}[t]\centering\small
+\caption{Programs and main files read by \BMR\ 3.20.0.}\label{tab:prog}
+\begin{tabular}{@{}p{2.1cm}p{5.4cm}@{}}\toprule
+Program & Files \\\midrule
+CASTEP \cite{clark2005castep} & \code{.bands}, \code{.pdos\_bin}, \code{.castep}, \code{.cell}, \code{.den\_fmt} \\
+VASP \cite{kresse1996vasp} & \code{vasprun.xml}, \code{KPOINTS}, \code{POSCAR}, \code{CHGCAR} \\
+SIESTA \cite{soler2002siesta} & \code{.bands}, \code{.EIG}, \code{.KP}, \code{.PDOS}, \code{.STRUCT\_OUT}, \code{.XV}, \code{.RHO}, \code{.out} \\
+Quantum ESPRESSO \cite{giannozzi2009,giannozzi2017} & \code{data-file-schema.xml}, projwfc \code{.out} \\
+CP2K, ABINIT & \code{.bs}, \code{.pdos}, \code{.out}; \code{.abo} \\
+FHI-aims, Elk, exciting & \code{band*.out}, \code{control.in}, \code{geometry.in}; \code{EIGVAL.OUT}, \code{EFERMI.OUT}, \code{INFO.OUT}; \code{bandstructure.dat}, \code{input.xml} \\
+OpenMX, DFTB+, CRYSTAL, WIEN2k, Wannier90, GPAW & \code{.BANDDAT1}; \code{band.out}, \code{detailed.out}; \code{BAND.DAT}, \code{DOSS.DAT}; \code{.struct}, \code{.scf}, \code{.energy}; \code{.win}, \code{\_band.dat}; \code{.gpw} \\
+ORCA \cite{neese2020}, Gaussian, NWChem, Psi4, xtb, Molden & \code{.out}, \code{.log}, \code{.fchk}, \code{.molden} \\
+\bottomrule\end{tabular}\end{table}
+
+\section{Figures for articles}
+The default figure is a $800\times800$ square with a thick frame, bold text, the legend inside the panel and large tick numbers, so that two panels fit side by side in a two-column article (Fig.~\ref{fig:par}). The sizes of the x and y tick numbers, of the legend and of the Fermi-energy text can be set separately, and free text (for instance \emph{spin up} and \emph{spin down}) can be placed and dragged inside the plot. Default file names follow the pattern \code{fig-dos-Mg-H-Fe}, with the elements of the system, and the figure can be sent to the CapivaTeX editor together with a ready-made \code{figure} environment.
+
+\begin{figure}[t]\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig-dos-Mg-H-Fe.png}\caption{DOS}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{fig-bands-Mg-H-Fe.png}\caption{Bands}\end{subfigure}
+\caption{MgH$_2$:Fe (CASTEP, 162 atoms) exported with the article preset. The dash-dotted line marks $\eF$ as written by CASTEP.}\label{fig:par}
+\end{figure}
+
+\section{Validation}
+We compared \BMR\ with pymatgen \cite{ong2013pymatgen}, sumo \cite{ganose2018sumo}, sisl, cclib \cite{oboyle2008cclib} and pybader on the same output files (Table~\ref{tab:bench}). Gaps, Fermi energies and magnetic moments agree to the precision of the files. The cases that differ are explained in the project documentation; the electron effective mass and the Bader charges depend on the method of each tool.
+
+\input{../comparacao/comparacao.tex}
+
+On the test machine the complete analysis of a calculation took from 1.5\,s (Bi$_2$Se$_3$) to 7.6\,s (SrTiO$_3$); the Bader analysis of the 162-atom MgH$_2$:Fe density took 0.13\,s on the grid and 0.66\,s with refinement.
+
+\section{Availability}
+\BMR\ is free software (GPL-3.0-or-later). The web application is at \url{https://brunohdmacedo.tech/brumare/} and the source code at \url{https://github.com/brunohdmacedo/brumare}. Please cite the software \cite{macedo2026brumare} and the program that produced the calculation.
+
+\vspace{4pt}\begin{center}\small\itshape «Scientia, bonum commune generis humani, ab hominibus nata est ut universam naturam describeret: quod ab omnibus creatur, omnibus reddendum est.»\end{center}
+
+\bibliographystyle{unsrtnat}
+\bibliography{../teoria/teoria}
+\end{document}

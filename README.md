@@ -39,7 +39,7 @@ brumare calc_cp2k/         # CP2K, FHI-aims, Elk, exciting, OpenMX, DFTB+, CRYST
 brumare si.abo             # ABINIT; também .log/.fchk (Gaussian), .gpw (GPAW), .molden e saídas de NWChem, Psi4 e xtb
 ```
 
-**No navegador**, arraste a pasta inteira ou use **Abrir pasta**. No VASP, o nome da pasta vira o nome do cálculo. Dá para comparar cálculos de programas diferentes na aba **Comparação**.
+**No navegador**, arraste a pasta inteira ou use **Abrir pasta**/**Escolher pasta**: o BrUMaRe escolhe sozinho os arquivos de cada programa (no CASTEP: `.cell`, `.bands`, `.pdos_bin`, `.castep`, `.den_fmt`) e ignora o resto; o nome padrão das figuras é `fig-dos-Mg-H-Fe` (tipo + elementos). No VASP, o nome da pasta vira o nome do cálculo. Dá para comparar cálculos de programas diferentes na aba **Comparação**.
 
 **Diferenças entre os programas:**
 
@@ -71,8 +71,8 @@ brumare si.abo             # ABINIT; também .log/.fchk (Gaussian), .gpw (GPAW),
 |---|---|---|
 | **Página web** | análise interativa, sem instalar nada | [brunohdmacedo.tech/brumare](https://brunohdmacedo.tech/brumare/): arraste os arquivos |
 | **Aplicativo de computador** (`brumare-gui`) | a **mesma interface do site**, numa janela, **sem internet** | `pip install "brumare[gui]"` e `brumare-gui` |
-| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.10.3-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
-| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.10.3-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
+| **Programa para Windows** (`BrUMaRe.exe`) | o mesmo aplicativo, para quem não usa Python | `BrUMaRe-3.20.0-Windows-portatil.zip` ou o instalador em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest) |
+| **Programa para macOS** (`BrUMaRe.app`) | o mesmo aplicativo, numa janela do macOS (Apple Silicon) | `BrUMaRe-3.20.0-macOS.dmg` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): arraste para Aplicativos; se o macOS disser que está danificado, rode `xattr -cr /Applications/BrUMaRe.app` no Terminal |
 | **Programa para Linux** (`BrUMaRe`) | o mesmo aplicativo, numa janela do Linux (x86_64, glibc 2.35 ou mais nova) | `BrUMaRe-<versão>-Linux-x86_64.tar.gz` em [Releases](https://github.com/brunohdmacedo/brumare/releases/latest): extraia e rode `bash instalar.sh` (sem sudo); abra pelo menu ou com `brumare-gui` |
 | **Linha de comando** (`brumare`) | cluster e scripts, sem interface gráfica | `pip install brumare` e `brumare mgh2_Fe` |
 
@@ -303,7 +303,7 @@ sbatch plot.slurm
 | `--tam-numeros` | auto | tamanho dos números dos eixos (pt) |
 | `--numeros-dos` | não | mostra os valores do eixo da DOS em Bandas + DOS |
 | `--tam-numeros-x`, `--tam-numeros-y` | auto | tamanho só dos números do eixo x ou do y (pt) |
-| `--tam-ef`, `--pos-ef X,Y` | auto | tamanho e posição (em %) do texto do E_F; o valor não muda |
+| `--tam-ef`, `--fonte-ef`, `--pos-ef X,Y` | auto | tamanho, fonte e posição (em %) do texto do E_F; o valor não muda |
 | `--negrito` | não | texto em negrito |
 | `--artigo` | não | padrão para artigo (2 figuras por linha): 8 × 8 pol., moldura grossa, negrito, números grandes |
 | `--moldura`, `--moldura-aberta` | auto | espessura da moldura; moldura só à esquerda e embaixo |
@@ -850,14 +850,14 @@ Os títulos do TCC e da dissertação foram tirados do portfólio e estão marca
 
 ## Como citar
 
-> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.10.3. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
+> MACEDO, B. H. D. **BrUMaRe**: análise de estrutura de bandas, DOS, PDOS, densidade de carga, defeitos e termodinâmica a partir de cálculos CASTEP, VASP e SIESTA. Versão 3.20.0. Foz do Iguaçu, 2026. Software. Disponível em: https://brunohdmacedo.tech/brumare/.
 
 ```bibtex
 @misc{macedo2026brumare,
   author       = {Macedo, Bruno Henrique Dourado},
   title        = {BrUMaRe: análise de estrutura de bandas, {DOS}, {PDOS}, densidade de carga, defeitos e termodinâmica a partir de cálculos {CASTEP}, {VASP} e {SIESTA}},
   year         = {2026},
-  version      = {3.10.3},
+  version      = {3.20.0},
   howpublished = {\url{https://brunohdmacedo.tech/brumare/}},
   note         = {Código-fonte: \url{https://github.com/brunohdmacedo/brumare}}
 }
