@@ -40,7 +40,7 @@ VERSAO = "3.10.2"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
  {
-  "versao": "3.11.0",
+  "versao": "3.10.2",
   "data": "dezembro de 2026",
   "itens": [
    "Novo ajuste de eixos (\"Eixos: escala e valores\"): janela de energia só da DOS/PDOS (por exemplo −2 a 6 eV, sem mexer nas bandas), espaço entre os valores da energia e da…",
@@ -1362,7 +1362,7 @@ def write_bands_dat(fn, dist, E, ticks, labels, ef_ev, shifted, ref=0.0):
 # =========================================================================== #
 #                                 GRAFICOS                                    #
 # =========================================================================== #
-# 3.11.0: ajuste dos eixos. passo_e/passo_dos = espacamento dos valores; dmin/dmax = limites do eixo da DOS;
+# 3.10.2: ajuste dos eixos. passo_e/passo_dos = espacamento dos valores; dmin/dmax = limites do eixo da DOS;
 # tam = tamanho dos numeros dos eixos (pt); dos_num = mostra os valores do eixo da DOS em Bandas + DOS.
 AJ = {"passo_e": None, "passo_dos": None, "dmin": None, "dmax": None, "tam": None, "dos_num": False,
       "moldura": None, "marca_comp": None, "marca_larg": None, "fora": False, "aberta": False, "tam_titulo": None, "textos": []}
