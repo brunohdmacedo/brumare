@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 3.20.0 — dezembro de 2026
+- **Leitura de pasta:** conferida com a pasta de cada um dos 21 programas (botão **Escolher pasta** na tela inicial e arrastar a pasta). O BrUMaRe escolhe sozinho os arquivos de cada programa e ignora o resto. No CASTEP, o `seed-out.cell` deixou de aparecer como um cálculo separado e vazio.
+- **Tela inicial:** quadro novo com os 21 programas aceitos e os formatos de cada um, separados em sólidos, moléculas e densidade eletrônica, e uma dica para usar a pasta.
+- **Nome da figura com os elementos:** ao baixar ou enviar ao CapivaTeX, o nome já vem como `fig-dos-Mg-H-Fe` (tipo + elementos, na ordem da fórmula).
+- **Texto da energia de Fermi:** além de tamanho e posição, agora tem fonte própria (no Python, `--fonte-ef`). O valor nunca muda.
+- **Artigo:** novo `docs/artigo/artigo-brumare.tex` (apresentação do software, em inglês, duas colunas) com as figuras exportadas pelo padrão de artigo.
+
 ## 3.10.3 — dezembro de 2026
 - **Padrão para artigo (2 figuras por linha):** o gráfico já vem em 800 × 800, com moldura grossa, texto em negrito, legenda dentro (20), números dos eixos grandes (22) e títulos dos eixos (24). Testado reduzido a duas figuras lado a lado. O botão "Padrão para artigo" aplica de novo e "Restaurar tudo" volta a ele.
 - **Texto em negrito** (títulos, números e legenda) também na imagem exportada (PNG, JPG, WEBP, JXL e SVG).

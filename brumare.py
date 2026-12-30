@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.10.3  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.20.0  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,20 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.10.3"
+VERSAO = "3.20.0"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.20.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Leitura de pasta: conferida com a pasta de cada um dos 21 programas (botão Escolher pasta na tela inicial e arrastar a pasta)",
+   "Tela inicial: quadro novo com os 21 programas aceitos e os formatos de cada um, separados em sólidos, moléculas e densidade eletrônica, e uma dica para usar a pasta",
+   "Nome da figura com os elementos: ao baixar ou enviar ao CapivaTeX, o nome já vem como fig-dos-Mg-H-Fe (tipo + elementos, na ordem da fórmula)",
+   "Texto da energia de Fermi: além de tamanho e posição, agora tem fonte própria (no Python, --fonte-ef). O valor nunca muda",
+   "Artigo: novo docs/artigo/artigo-brumare.tex (apresentação do software, em inglês, duas colunas) com as figuras exportadas pelo padrão de artigo"
+  ]
+ },
  {
   "versao": "3.10.3",
   "data": "dezembro de 2026",
@@ -1376,7 +1387,7 @@ def write_bands_dat(fn, dist, E, ticks, labels, ef_ev, shifted, ref=0.0):
 # 3.10.2: ajuste dos eixos. passo_e/passo_dos = espacamento dos valores; dmin/dmax = limites do eixo da DOS;
 # tam = tamanho dos numeros dos eixos (pt); dos_num = mostra os valores do eixo da DOS em Bandas + DOS.
 AJ = {"passo_e": None, "passo_dos": None, "dmin": None, "dmax": None, "tam": None, "dos_num": False,
-      "tam_x": None, "tam_y": None, "tam_ef": None, "pos_ef": None, "negrito": False,
+      "tam_x": None, "tam_y": None, "tam_ef": None, "fonte_ef": None, "pos_ef": None, "negrito": False,
       "moldura": None, "marca_comp": None, "marca_larg": None, "fora": False, "aberta": False, "tam_titulo": None, "textos": []}
 SEM_ROT = {"e": False, "d": False}   # --sem-rotulo-e / --sem-rotulo-dos: tira o rotulo do eixo de energia / da DOS
 PREENCHER = [False]          # --preencher: DOS/PDOS preenchidas com a cor da linha a 40 %
@@ -1480,6 +1491,8 @@ def _ajusta_eixos(fig):
         if t_ef is not None:
             if AJ["tam_ef"]:
                 t_ef.set_fontsize(AJ["tam_ef"])
+            if AJ["fonte_ef"]:
+                t_ef.set_fontfamily(AJ["fonte_ef"])
             if AJ["pos_ef"]:
                 t_ef.set_transform(ax.transAxes); t_ef.set_position((AJ["pos_ef"][0] / 100.0, AJ["pos_ef"][1] / 100.0))
                 t_ef.set_ha("center"); t_ef.set_va("center")
@@ -8586,6 +8599,7 @@ def main(argv=None):
     p.add_argument("--tam-numeros-x", type=float, default=None, help="tamanho so dos numeros do eixo x (pt)")
     p.add_argument("--tam-numeros-y", type=float, default=None, help="tamanho so dos numeros do eixo y (pt)")
     p.add_argument("--tam-ef", type=float, default=None, help="tamanho do texto do E_F (pt)")
+    p.add_argument("--fonte-ef", default=None, help="familia da fonte do texto do E_F (ex.: 'Times New Roman', serif)")
     p.add_argument("--pos-ef", metavar="X,Y", default=None, help="posicao do texto do E_F em %% do painel (0-100); o valor nao muda")
     p.add_argument("--negrito", action="store_true", help="texto em negrito (titulos, numeros e legenda)")
     p.add_argument("--artigo", action="store_true", help="padrao para artigo (2 figuras por linha): 8 x 8 pol., moldura grossa, negrito, numeros grandes, E_F 13 pt")
@@ -8716,7 +8730,7 @@ def main(argv=None):
         a.width, a.height, a.fontsize = 8.0, 8.0, 15
         a.moldura = a.moldura or 2.6; a.marca_comp = a.marca_comp or 8; a.marca_larg = a.marca_larg or 2.0
         a.negrito = True; a.tam_numeros = a.tam_numeros or 16; a.tam_titulo_eixos = a.tam_titulo_eixos or 17; a.tam_ef = a.tam_ef or 13
-    AJ.update(tam_x=a.tam_numeros_x, tam_y=a.tam_numeros_y, tam_ef=a.tam_ef, negrito=bool(a.negrito),
+    AJ.update(tam_x=a.tam_numeros_x, tam_y=a.tam_numeros_y, tam_ef=a.tam_ef, fonte_ef=a.fonte_ef, negrito=bool(a.negrito),
               pos_ef=tuple(float(v) for v in a.pos_ef.split(",")) if a.pos_ef else None)
     AJ.update(passo_e=a.passo_e, passo_dos=a.passo_dos, dmin=a.dos_ymin, dmax=a.dos_ymax, tam=a.tam_numeros, dos_num=bool(a.numeros_dos),
               moldura=a.moldura, marca_comp=a.marca_comp, marca_larg=a.marca_larg, fora=bool(a.marcas_fora), aberta=bool(a.moldura_aberta),

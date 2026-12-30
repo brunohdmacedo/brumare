@@ -46,7 +46,7 @@ def test_numeros_por_eixo_ef_e_negrito():
     fig, ax = plt.subplots()
     ax.axhline(0); ax._ef_txt = ax.text(0.9, 0, "EF = 1.837 eV"); ax._aj_e = "y"
     antigo = dict(B.AJ)
-    B.AJ.update(tam_x=18.0, tam_y=30.0, tam_ef=22.0, pos_ef=(40.0, 60.0))
+    B.AJ.update(tam_x=18.0, tam_y=30.0, tam_ef=22.0, pos_ef=(40.0, 60.0), fonte_ef="serif")
     try:
         B._ajusta_eixos(fig)
     finally:
@@ -54,4 +54,5 @@ def test_numeros_por_eixo_ef_e_negrito():
     assert ax.xaxis.get_majorticklabels()[0].get_fontsize() == 18.0
     assert ax.yaxis.get_majorticklabels()[0].get_fontsize() == 30.0
     assert ax._ef_txt.get_fontsize() == 22.0 and ax._ef_txt.get_position() == (0.4, 0.6)
+    assert ax._ef_txt.get_fontfamily() == ["serif"]
     assert ax._ef_txt.get_text() == "EF = 1.837 eV"                # o valor não muda
