@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Ajuste dos eixos, moldura, marcas e textos no gráfico (3.11.0)."""
+"""Ajuste dos eixos, moldura, marcas e textos no gráfico (3.10.2)."""
 import os, sys
 import matplotlib
 matplotlib.use("Agg")

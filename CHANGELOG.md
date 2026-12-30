@@ -1,6 +1,6 @@
 # Histórico de versões
 
-## 3.11.0 — dezembro de 2026
+## 3.10.2 — dezembro de 2026
 - **Novo ajuste de eixos ("Eixos: escala e valores"):** janela de energia só da DOS/PDOS (por exemplo −2 a 6 eV, sem mexer nas bandas), espaço entre os valores da energia e da DOS, mínimo e máximo do eixo da DOS e tamanho dos números dos eixos. Campo vazio é automático e um botão volta tudo ao automático.
 - **Valores do eixo da DOS em Bandas + DOS:** nova opção para mostrar os números nesse eixo, que antes ficava sem valores.
 - No Python: `--dos-emin`, `--dos-emax`, `--passo-e`, `--passo-dos`, `--dos-ymin`, `--dos-ymax`, `--tam-numeros` e `--numeros-dos`, com o mesmo efeito.
