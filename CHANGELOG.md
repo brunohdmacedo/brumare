@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.10.0 — dezembro de 2026
+- **Cores iguais às da estrutura 3D (VESTA) em bandas, DOS, PDOS e bandas projetadas.** Cada elemento usa a cor que ele tem na estrutura 3D; os orbitais s, p, d e f são tons dessa cor (do mais claro, s, ao mais escuro, f), as camadas n e as componentes m (px, py, pz, dxy…) abrem uma gama dentro do tom do orbital, e t₂g/e_g também. A mesma regra vale na web e no Python (`cor_elemento`, `cor_orbital`), e um teste compara as duas.
+- **Envio ao CapivaTeX em pastas separadas:** a figura vai para `brumare/figure/` e o `.tex` para `brumare/tex/`, e o `.tex` lê a imagem de `brumare/figure/` (CapivaTeX 1.16 ou mais novo; com um CapivaTeX instalado mais antigo, o BrUMaRe mantém o caminho antigo). Arquivo com o mesmo nome enviado de novo substitui o anterior.
+
 ## 3.9.0 — dezembro de 2026
 - Novas opções **Sem rótulo do eixo de energia** e **Sem rótulo do eixo da DOS**, ao lado de "Sem título", no painel de edição da figura (web e programa instalado). Valem para DOS, PDOS, bandas e bandas + DOS; "Restaurar tudo" as desmarca.
 - Na linha de comando: `--sem-rotulo-e` e `--sem-rotulo-dos`, com o mesmo efeito nas figuras do Python.
