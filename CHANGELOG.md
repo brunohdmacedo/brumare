@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 3.20.1 — dezembro de 2026
+- **Texto da energia de Fermi no menu "Editar gráfico":** tamanho, fonte, cor própria, ocultar e voltar à posição automática ficam agora junto das demais edições do gráfico (antes estavam só no painel lateral). Arrastar o texto no gráfico continua valendo e o valor nunca muda.
+- **Enviar ao CapivaTeX:** o campo "Nome da figura" (e o exemplo cinza) já vêm com o tipo e os elementos do cálculo, como `fig-dos-Mg-H-Fe`.
+
 ## 3.20.0 — dezembro de 2026
 - **Leitura de pasta:** conferida com a pasta de cada um dos 21 programas (botão **Escolher pasta** na tela inicial e arrastar a pasta). O BrUMaRe escolhe sozinho os arquivos de cada programa e ignora o resto. No CASTEP, o `seed-out.cell` deixou de aparecer como um cálculo separado e vazio.
 - **Tela inicial:** quadro novo com os 21 programas aceitos e os formatos de cada um, separados em sólidos, moléculas e densidade eletrônica, e uma dica para usar a pasta.
