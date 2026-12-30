@@ -44,7 +44,8 @@ HISTORICO = [
   "data": "dezembro de 2026",
   "itens": [
    "Cores iguais às da estrutura 3D (VESTA) em bandas, DOS, PDOS e bandas projetadas.: Cada elemento usa a cor que ele tem na estrutura 3D",
-   "Envio ao CapivaTeX em pastas separadas: a figura vai para brumare/figure/ e o .tex para brumare/tex/, e o .tex lê a imagem de brumare/figure/ (CapivaTeX 1.16 ou mais novo"
+   "Envio ao CapivaTeX em pastas separadas: a figura vai para brumare/figure/ e o .tex para brumare/tex/, e o .tex lê a imagem de brumare/figure/ (CapivaTeX 1.16 ou mais novo",
+   "Documentação atualizada: tutorial nos 6 idiomas (e os PDFs), README e Guia interativo com as cores dos orbitais, as opções de rótulo dos eixos e as pastas do envio ao…"
   ]
  },
  {
