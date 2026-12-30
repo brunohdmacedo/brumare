@@ -302,6 +302,10 @@ sbatch plot.slurm
 | `--dos-ymin`, `--dos-ymax` | auto | mínimo e máximo do eixo da DOS |
 | `--tam-numeros` | auto | tamanho dos números dos eixos (pt) |
 | `--numeros-dos` | não | mostra os valores do eixo da DOS em Bandas + DOS |
+| `--moldura`, `--moldura-aberta` | auto | espessura da moldura; moldura só à esquerda e embaixo |
+| `--marca-comp`, `--marca-larg`, `--marcas-fora` | auto | comprimento, espessura e direção das marcas dos eixos |
+| `--tam-titulo-eixos` | auto | tamanho do título dos eixos (pt) |
+| `--texto 'X,Y,TEXTO,TAM,COR'` | — | texto dentro do gráfico (X e Y em %, do primeiro painel); pode repetir |
 | `--no-fatbands` | não | não gera bandas projetadas |
 | `--fat-scale` | `6` | espessura máxima das *fat bands* (pt) |
 | `--no-split` | não | não escreve `_up.bands` e `_down.bands` |

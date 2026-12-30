@@ -45,7 +45,8 @@ HISTORICO = [
   "itens": [
    "Novo ajuste de eixos (\"Eixos: escala e valores\"): janela de energia só da DOS/PDOS (por exemplo −2 a 6 eV, sem mexer nas bandas), espaço entre os valores da energia e da…",
    "Valores do eixo da DOS em Bandas + DOS: nova opção para mostrar os números nesse eixo, que antes ficava sem valores",
-   "No Python: --dos-emin, --dos-emax, --passo-e, --passo-dos, --dos-ymin, --dos-ymax, --tam-numeros e --numeros-dos, com o mesmo efeito"
+   "No Python: --dos-emin, --dos-emax, --passo-e, --passo-dos, --dos-ymin, --dos-ymax, --tam-numeros e --numeros-dos, com o mesmo efeito",
+   "Edição estilo Origin: no editor do gráfico, *Moldura e marcas* (espessura da moldura, comprimento, espessura e direção das marcas, moldura aberta, tamanho do título dos…"
   ]
  },
  {
@@ -1363,7 +1364,8 @@ def write_bands_dat(fn, dist, E, ticks, labels, ef_ev, shifted, ref=0.0):
 # =========================================================================== #
 # 3.11.0: ajuste dos eixos. passo_e/passo_dos = espacamento dos valores; dmin/dmax = limites do eixo da DOS;
 # tam = tamanho dos numeros dos eixos (pt); dos_num = mostra os valores do eixo da DOS em Bandas + DOS.
-AJ = {"passo_e": None, "passo_dos": None, "dmin": None, "dmax": None, "tam": None, "dos_num": False}
+AJ = {"passo_e": None, "passo_dos": None, "dmin": None, "dmax": None, "tam": None, "dos_num": False,
+      "moldura": None, "marca_comp": None, "marca_larg": None, "fora": False, "aberta": False, "tam_titulo": None, "textos": []}
 SEM_ROT = {"e": False, "d": False}   # --sem-rotulo-e / --sem-rotulo-dos: tira o rotulo do eixo de energia / da DOS
 PREENCHER = [False]          # --preencher: DOS/PDOS preenchidas com a cor da linha a 40 %
 
@@ -1412,6 +1414,21 @@ def linha_ef(ax, eixo, rotulo=True):
                     ha="left", va="top", fontsize=8, color="#555555")
 
 
+def _parse_texto(spec, tam_padrao):
+    """'x,y,texto[,tam[,cor]]' -> (x, y, texto, tam, cor); o texto pode ter virgulas se tam/cor forem dados no fim."""
+    partes = spec.split(",")
+    if len(partes) < 3:
+        raise SystemExit(f"--texto precisa de X,Y,TEXTO: {spec!r}")
+    x, y = float(partes[0]), float(partes[1])
+    resto = partes[2:]
+    cor, tam = "black", tam_padrao
+    if len(resto) >= 3 and re.fullmatch(r"#?[0-9A-Za-z]+", resto[-1].strip()) and re.fullmatch(r"\d+(\.\d+)?", resto[-2].strip()):
+        cor, tam, resto = resto[-1].strip(), float(resto[-2]), resto[:-2]
+    elif len(resto) >= 2 and re.fullmatch(r"\d+(\.\d+)?", resto[-1].strip()):
+        tam, resto = float(resto[-1]), resto[:-1]
+    return x, y, ",".join(resto), tam, cor
+
+
 def _ajusta_eixos(fig):
     """Aplica o ajuste dos eixos pedido pelo usuario (--passo-e, --passo-dos, --dos-ymin, --dos-ymax, --tam-numeros)."""
     from matplotlib.ticker import MultipleLocator, FuncFormatter
@@ -1442,6 +1459,32 @@ def _ajusta_eixos(fig):
                 (ax.yaxis if d == "y" else ax.xaxis).set_major_locator(MultipleLocator(AJ["passo_dos"]))
         if AJ["tam"]:
             ax.tick_params(labelsize=AJ["tam"])
+        # moldura e marcas (estilo Origin)
+        if AJ["moldura"]:
+            for sp in ax.spines.values():
+                sp.set_linewidth(AJ["moldura"])
+        if AJ["aberta"]:
+            for nome in ("top", "right"):
+                ax.spines[nome].set_visible(False)
+        kw = {}
+        if AJ["marca_comp"] is not None:
+            kw["length"] = AJ["marca_comp"]
+        if AJ["marca_larg"] is not None:
+            kw["width"] = AJ["marca_larg"]
+        if AJ["fora"]:
+            kw["direction"] = "out"
+        if kw:
+            ax.tick_params(which="major", **kw)
+            if "length" in kw:
+                ax.tick_params(which="minor", length=kw["length"] / 2)
+        if AJ["tam_titulo"]:
+            ax.xaxis.label.set_size(AJ["tam_titulo"]); ax.yaxis.label.set_size(AJ["tam_titulo"])
+    # textos livres (x e y em % do primeiro painel; uma vez por figura)
+    if AJ["textos"] and fig.axes and not getattr(fig, "_textos_feitos", False):
+        fig._textos_feitos = True
+        ax0 = fig.axes[0]
+        for x, y, t, tam, cor in AJ["textos"]:
+            ax0.text(x / 100.0, y / 100.0, t, transform=ax0.transAxes, ha="center", va="center", fontsize=tam, color=cor)
 
 
 def _eixo_original(fig):
@@ -8516,6 +8559,14 @@ def main(argv=None):
     p.add_argument("--dos-ymin", type=float, default=None, help="minimo do eixo da DOS (estados/eV)")
     p.add_argument("--dos-ymax", type=float, default=None, help="maximo do eixo da DOS (estados/eV)")
     p.add_argument("--tam-numeros", type=float, default=None, help="tamanho dos numeros dos eixos (pt)")
+    p.add_argument("--moldura", type=float, default=None, help="espessura da moldura dos graficos")
+    p.add_argument("--moldura-aberta", action="store_true", help="moldura so na esquerda e embaixo")
+    p.add_argument("--marca-comp", type=float, default=None, help="comprimento das marcas dos eixos")
+    p.add_argument("--marca-larg", type=float, default=None, help="espessura das marcas dos eixos")
+    p.add_argument("--marcas-fora", action="store_true", help="marcas dos eixos para fora")
+    p.add_argument("--tam-titulo-eixos", type=float, default=None, help="tamanho do titulo dos eixos (pt)")
+    p.add_argument("--texto", action="append", default=[], metavar="X,Y,TEXTO[,TAM[,COR]]",
+                   help="texto dentro do grafico; X e Y em %% do primeiro painel (0-100), ex.: --texto '50,90,↑ spin up,14'. Pode repetir")
     p.add_argument("--numeros-dos", action="store_true", help="mostra os valores do eixo da DOS na figura Bandas + DOS")
     p.add_argument("--zona-brillouin", nargs="?", const="", default=None, metavar="REDE",
                    help="1a zona de Brillouin, pontos de alta simetria e caminho k (CASTEP, VASP, QE, SIESTA). Sem valor usa a celula do calculo; "
@@ -8631,7 +8682,9 @@ def main(argv=None):
     _ajuda_traduzida(p)
     a = p.parse_args(argv)
     PREENCHER[0] = bool(getattr(a, 'preencher', False))
-    AJ.update(passo_e=a.passo_e, passo_dos=a.passo_dos, dmin=a.dos_ymin, dmax=a.dos_ymax, tam=a.tam_numeros, dos_num=bool(a.numeros_dos))
+    AJ.update(passo_e=a.passo_e, passo_dos=a.passo_dos, dmin=a.dos_ymin, dmax=a.dos_ymax, tam=a.tam_numeros, dos_num=bool(a.numeros_dos),
+              moldura=a.moldura, marca_comp=a.marca_comp, marca_larg=a.marca_larg, fora=bool(a.marcas_fora), aberta=bool(a.moldura_aberta),
+              tam_titulo=a.tam_titulo_eixos, textos=[_parse_texto(t, a.fontsize) for t in a.texto])
     SEM_ROT["e"] = bool(getattr(a, 'sem_rotulo_e', False)); SEM_ROT["d"] = bool(getattr(a, 'sem_rotulo_dos', False))
     if getattr(a, "ef_zero", False) and a.fermi_ref == "original":
         a.fermi_ref = "mean"
