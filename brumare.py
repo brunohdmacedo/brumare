@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 ##############################################################################
-#  BrUMaRe 3.9.0  -  Brillouin-zone Utilities for Materials Research          #
+#  BrUMaRe 3.10.0  -  Brillouin-zone Utilities for Materials Research          #
 #  Bandas, DOS, PDOS, densidade de carga, defeitos e termodinamica a partir  #
 #  de calculos CASTEP, VASP e SIESTA.                                        #
 #                                                                            #
@@ -36,9 +36,17 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------- #
 NOME = "BrUMaRe"
 SUBTITULO = "Brillouin-zone Utilities for Materials Research"
-VERSAO = "3.9.0"
+VERSAO = "3.10.0"
 # <historico> gerado por tools/log_build.py a partir do CHANGELOG.md: não edite à mão
 HISTORICO = [
+ {
+  "versao": "3.10.0",
+  "data": "dezembro de 2026",
+  "itens": [
+   "Cores iguais às da estrutura 3D (VESTA) em bandas, DOS, PDOS e bandas projetadas.: Cada elemento usa a cor que ele tem na estrutura 3D",
+   "Envio ao CapivaTeX em pastas separadas: a figura vai para brumare/figure/ e o .tex para brumare/tex/, e o .tex lê a imagem de brumare/figure/ (CapivaTeX 1.16 ou mais novo"
+  ]
+ },
  {
   "versao": "3.9.0",
   "data": "dezembro de 2026",
@@ -2949,6 +2957,50 @@ CPKC = dict(H="#d9d9d9", Mg="#8aff00", Fe="#e06633", Ni="#50d050", Co="#f090a0",
 # cores do esquema 'VESTA' do pymatgen (vis/ElementColorSchemes.yaml, MIT), derivado do VESTA (Momma e Izumi, 2011)
 VESTA_COLORS = dict(Ac="#70ABFA", Ag="#C0C0C0", Al="#81B2D6", Am="#545CF2", Ar="#CFFEC4", As="#74D057", At="#754F45", Au="#FFD123", B="#1FA20F", Ba="#00C900", Be="#5ED77B", Bh="#E00038", Bi="#9E4FB5", Bk="#8A4FE3", Br="#7E3102", C="#4C4C4C", Ca="#5A96BD", Cd="#FFD98F", Ce="#FFFFC7", Cf="#A136D4", Cl="#31FC02", Cm="#785CE3", Co="#0000AF", Cr="#00009E", Cs="#57178F", Cu="#2247DC", Db="#D1004F", Dy="#1FFFC7", Er="#00E675", Es="#B31FD4", Eu="#61FFC7", F="#B0B9E6", Fe="#B57100", Fm="#B31FBA", Fr="#420066", Ga="#9EE373", Gd="#45FFC7", Ge="#7E6EA6", H="#FFCCCC", He="#FCE8CE", Hf="#4DC2FF", Hg="#B8B8D0", Ho="#00FF9C", Hs="#E6002E", I="#940094", In="#A67573", Ir="#175487", K="#A121F6", Kr="#FAC1F3", La="#5AC449", Li="#86DF73", Lr="#C70066", Lu="#00AB24", Md="#B30DA6", Mg="#FB7B15", Mn="#A7089D", Mo="#54B5B5", Mt="#EB0026", N="#B0B9E6", Na="#F9DC3C", Nb="#73C2C9", Nd="#C7FFC7", Ne="#FE37B5", Ni="#B7BBBD", No="#BD0D87", Np="#0080FF", O="#FE0300", Os="#266696", P="#C09CC2", Pa="#00A1FF", Pb="#575961", Pd="#006985", Pm="#A3FFC7", Po="#AB5C00", Pr="#D9FFC7", Pt="#D0D0E0", Pu="#006BFF", Ra="#007D00", Rb="#702EB0", Re="#267DAB", Rf="#CC0059", Rh="#0A7D8C", Rn="#428296", Ru="#248F8F", S="#FFFA00", Sb="#9E63B5", Sc="#B563AB", Se="#9AEF0F", Sg="#D90045", Si="#1B3BFA", Sm="#8FFFC7", Sn="#9A8EB9", Sr="#00FF00", Ta="#4DA6FF", Tb="#30FFC7", Tc="#3B9E9E", Te="#D47A00", Th="#00BAFF", Ti="#78CAFF", Tl="#A6544D", Tm="#00D452", U="#008FFF", V="#E51900", W="#2194D6", Xe="#429EB0", Y="#94FFFF", Yb="#00BF38", Zn="#8F8F81", Zr="#00FF00")
 CPKC.update(VESTA_COLORS)   # 3.4.1: estruturas com as cores do VESTA
+
+
+# 3.10.0: cores de elementos e orbitais iguais as da estrutura 3D (VESTA). O elemento usa a cor do VESTA; os orbitais s, p, d, f sao tons
+# dessa cor (mesmo matiz, claro -> escuro) e as componentes m e as camadas n abrem uma gama dentro do orbital. A mesma regra existe em
+# index.html (elCor, orbCor); os testes comparam as duas.
+ORB_TOM = {"s": (0.26, -16), "p": (0.08, 0), "d": (-0.11, 16), "f": (-0.27, 32), "g": (-0.36, 44)}   # (delta de luminosidade, delta de matiz em graus)
+
+
+def _hex2hsl(h):
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    mx, mn = max(r, g, b), min(r, g, b)
+    l, d = (mx + mn) / 2, mx - mn
+    hh = ss = 0.0
+    if d > 0:
+        ss = d / (2 - mx - mn) if l > 0.5 else d / (mx + mn)
+        hh = ((g - b) / d + (6 if g < b else 0)) if mx == r else (b - r) / d + 2 if mx == g else (r - g) / d + 4
+        hh *= 60
+    return hh, ss, l
+
+
+def _hsl2hex(hh, ss, l):
+    hh = ((hh % 360) + 360) % 360
+    c = (1 - abs(2 * l - 1)) * ss
+    x = c * (1 - abs((hh / 60) % 2 - 1))
+    m = l - c / 2
+    rgb = ((c, x, 0) if hh < 60 else (x, c, 0) if hh < 120 else (0, c, x) if hh < 180
+           else (0, x, c) if hh < 240 else (x, 0, c) if hh < 300 else (c, 0, x))
+    return "#" + "".join(f"{int((v + m) * 255 + 0.5):02X}" for v in rgb)
+
+
+def cor_elemento(el):
+    """Cor do elemento: a do VESTA, com a luminosidade limitada (0,34 a 0,56) para a linha aparecer em fundo branco."""
+    h, s_, l = _hex2hsl(VESTA_COLORS.get(el, "#888888"))
+    L = min(0.56, max(0.34, l))
+    den = 1 - abs(2 * L - 1)                       # mantem a intensidade (croma) da cor ao mudar a luminosidade
+    return _hsl2hex(h, min(1.0, s_ * (1 - abs(2 * l - 1)) / den), L)
+
+
+def cor_orbital(el, orb, k=0, kmax=1, span=0.18):
+    """Tom do orbital (s, p, d, f) do elemento; k de kmax abre uma gama dentro do orbital (camadas n, componentes m)."""
+    h, s_, l = _hex2hsl(cor_elemento(el))
+    dl, dh = ORB_TOM.get(orb, ORB_TOM["p"])
+    sh = (k / (kmax - 1) - 0.5) * span if kmax > 1 else 0
+    return _hsl2hex(h + dh, s_, min(0.85, max(0.12, l + dl + sh)))
 
 
 def voronoi_report(seed, a, G, st, fn, delta=None):
@@ -8865,7 +8917,7 @@ def main(argv=None):
     sign = [1, -1]
     efx = 0 if shifted else ef_ev[0]
     elements = [g["el"] for g in groups if g["cat"] == "el"]
-    ecolor = {el: COLORS[i % len(COLORS)] for i, el in enumerate(elements)}
+    ecolor = {el: cor_elemento(el) for el in elements}              # 3.10.0: cor do VESTA
 
     def panel(ax, curves, fill=True, rotulo_ef=True):
         """curves: lista de (array_por_spin, label, cor). up +, down -."""
@@ -8923,12 +8975,17 @@ def main(argv=None):
                                                    for el in elements])])
     # 2) PDOS por elemento resolvida em l
     dos_figure("pdos_elementos", [
-        (el, [gcurve(i, ORB_COLORS[groups[i]["name"].split("_")[-1]])
+        (el, [gcurve(i, cor_orbital(el, groups[i]["name"].split("_")[-1]))
               for i in sel("l") if groups[i]["el"] == el]) for el in elements])
+    def _k_mesmo_l(el, i):
+        """(posicao, total) da camada i entre as camadas do mesmo elemento e do mesmo l."""
+        irm = [j for j in sel("shell") if groups[j]["el"] == el and groups[j]["l"] == groups[i]["l"]]
+        return irm.index(i), len(irm), 0.16
+
     # 3) PDOS por camada (n,l): ex Mg 2s, 3s, 2p, 3p
     dos_figure("pdos_camadas", [
-        (el, [gcurve(i, COLORS[k % len(COLORS)])
-              for k, i in enumerate(j for j in sel("shell") if groups[j]["el"] == el)])
+        (el, [gcurve(i, cor_orbital(el, groups[i]["shell"][-1], *_k_mesmo_l(el, i)))
+              for i in (j for j in sel("shell") if groups[j]["el"] == el)])
         for el in elements])
     # 4) Componentes m: uma figura por elemento, um painel por camada p/d/f
     for el in elements:
@@ -8937,7 +8994,7 @@ def main(argv=None):
                                 if groups[i]["el"] == el):
             ii = [i for i in sel("lm") if groups[i]["el"] == el
                   and groups[i]["shell"] == sh]
-            pans.append((f"{el} {sh}", [gcurve(i, M_COLORS[k % 7],
+            pans.append((f"{el} {sh}", [gcurve(i, cor_orbital(el, sh[-1], k, len(ii), 0.26),
                                                PRETTY.get(groups[i]["m"], groups[i]["m"]))
                                         for k, i in enumerate(ii)]))
         dos_figure(f"pdos_{el}_orbitais_m", pans)
@@ -8947,15 +9004,14 @@ def main(argv=None):
             pans = []
             for sh in dict.fromkeys(groups[i]["shell"] for i in ii):
                 jj = [i for i in ii if groups[i]["shell"] == sh]
-                pans.append((f"{el} {sh}", [gcurve(i, "#D92D45" if groups[i]["m"] ==
-                                                   "t2g" else "#2F6FD6",
+                pans.append((f"{el} {sh}", [gcurve(i, cor_orbital(el, "d", 0 if groups[i]["m"] == "t2g" else 1, 2, 0.24),
                                                    PRETTY[groups[i]["m"]]) for i in jj]))
             dos_figure(f"pdos_{el}_t2g_eg", pans)
     # 5) Sitios individuais
     pans = []
     for st in dict.fromkeys(groups[i]["site"] for i in sel("site")):
         cur = [gcurve(gidx[("site", st)], "k", f"{st} total")]
-        cur += [gcurve(i, ORB_COLORS[ORB_NAMES[groups[i]["l"]]])
+        cur += [gcurve(i, cor_orbital(groups[i]["el"], ORB_NAMES[groups[i]["l"]]))
                 for i in sel("site_l") if groups[i]["site"] == st]
         pans.append((st, cur))
     dos_figure("pdos_sitios", pans)
@@ -9079,14 +9135,14 @@ def main(argv=None):
                     plt.close(fig)
 
             fat_fig("fatbands", fat_l,
-                    [ORB_COLORS[ORB_NAMES[groups[i]["l"]]] for i in fat_l],
+                    [cor_orbital(groups[i]["el"], ORB_NAMES[groups[i]["l"]]) for i in fat_l],
                     [groups[i]["label"] for i in fat_l])
             for el in elements:
                 ii = [i for i in fat_m if groups[i]["el"] == el]
                 if ii:
                     fat_fig(f"fatbands_{el}_orbitais_m", ii,
-                            [M_COLORS[k % 7] if groups[i]["cat"] == "lm" else
-                             ("#D92D45" if groups[i]["m"] == "t2g" else "#2F6FD6")
+                            [cor_orbital(el, groups[i]["shell"][-1], k, len(ii), 0.26) if groups[i]["cat"] == "lm" else
+                             cor_orbital(el, "d", 0 if groups[i]["m"] == "t2g" else 1, 2, 0.24)
                              for k, i in enumerate(ii)],
                             [groups[i]["label"] for i in ii])
 
